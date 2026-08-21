@@ -28,7 +28,8 @@ This is gameplay/reachability proof paired with an exact replacement log. One de
 - [Runtime-index issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8) and [merged PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10)
 - [Completed Zeke canary issue #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11#issuecomment-5369235109)
 - [Runtime-bundle issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12#issuecomment-5369234942) and [merged PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13)
-- [Rigged-character pipeline issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) — pending, read-only-first scope
+- [Rigged-character pipeline issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) — phase 1 report merged; full conversion remains open
+- [Completed character-report issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) and [merged PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15)
 
 ## Host replacement bundles — xpp-tool 1.6.0
 
@@ -71,6 +72,15 @@ The one-record Zeke gate is complete. Next, identify what descriptor 1 visibly c
 - **Why:** multiple records increase lookup, host upload, memory, cache-lifetime, and visual-validation demands. Content identification is necessary for meaningful matched screenshots.
 - **What the next test proves:** controlled batches reveal the first scale or content boundary while keeping the last known-good bundle recoverable.
 
-## Rigged models remain a separate pending problem
+## Rigged models — read-only compatibility phase merged
 
-[Issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) still scopes read-only character hierarchy, skeleton, skin weights, mesh streams, material slots, texture references, and owned external-export compatibility before any importer. Implementation is **not done**; models are not just textures.
+`xpp-tool` 1.7.0 adds `character-report`, the first fail-closed phase of [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475). It inventories proven retail skinned-XPP topology, validates an owned Fallout 4/76 NIF's container and skin ownership, and writes a deterministic comparison report. [Issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) is closed through merged [PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15).
+
+### RR — Really Readable rundown
+
+- **What happened:** the tool can now read the parts of a retail Zeke model and an owned Fallout 76 model that are actually understood, prove their structural counts, and name every missing conversion contract.
+- **What it means:** the research has moved from a plan to a reproducible compatibility report. It has **not** produced an injectable model; `injection_authorized=false` is the correct result.
+- **Why:** a rigged model is geometry attached to bones through weights, palettes, transforms, materials, and wrappers. Matching a skeleton-shaped structure is not enough to preserve animation safely.
+- **What the next test proves:** decoding and hashing one complete retail character vertex stream before and after the game's decoder will establish the numeric rule and semantic binding needed for the first safe mapping step.
+
+Owner-corpus proof stayed local: retail Zeke closes **16/16** topology contracts with **10,143 triangles**, **7,453 descriptor-local vertices**, and **48 packed streams**; the owned Fallout 76 Wanamingo NIF closes **97 blocks**, **2 shapes/skin instances**, and **84 unique bones**. Two report runs were byte-identical at **49,584 bytes**, SHA-256 `11c12d7d49985a9b83f8fc093ae89af8649764b79e449e93407e0343de804720`. No source asset or report bytes are published here.

@@ -11,6 +11,7 @@
 - [Strict profile validator #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6)
 - [Runtime hash index #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8)
 - [Rigged-character research #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9)
+- [Character compatibility reports #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14)
 - [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Host replacement bundles #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
@@ -18,6 +19,7 @@
 - [Strict validator PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7)
 - [Runtime-index PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10)
 - [Runtime-bundle PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13)
+- [Character-report PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository

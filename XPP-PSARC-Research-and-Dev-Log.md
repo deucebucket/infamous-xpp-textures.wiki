@@ -552,24 +552,69 @@ The invalid old 4× file at `/home/deck/infamous-hd/xpp-hd/male_base_Zeke.xpp` d
 - **Why:** a **descriptor** is the texture's instruction record. Its two mip-count fields, dimensions, format, heap range, and encoded bytes must agree. Runtime matching then answers the separate question of whether the scene actually reached those bytes.
 - **What the next test proves:** controlled multi-record widening shows whether the same strict mapping remains stable at scale and helps identify each descriptor's visible content.
 
-## Rigged-character research scope — implementation pending
+## 2026-08-21 — xpp-tool 1.7.0 rigged-character compatibility reports merged
 
-[Issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) defines a read-only-first path for character hierarchy, skeleton, skin weights, vertex/index streams, bone palettes, material slots, texture references, and bounds. It also covers compatibility reporting for owned external exports, including Fallout 76 assets. No importer has been implemented.
+[Issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) is closed through merged [PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15), merge commit [`381bf07e0c868600b5275c95a53d911c97a09e32`](https://github.com/deucebucket/infamous-xpp-textures/commit/381bf07e0c868600b5275c95a53d911c97a09e32). The source commit is [`a41b7b70e6533a4cea2ac13f83d323afd294f1b6`](https://github.com/deucebucket/infamous-xpp-textures/commit/a41b7b70e6533a4cea2ac13f83d323afd294f1b6). This completes the bounded report phase of [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475); issue #9 remains open for decoded semantics, conversion, round-trip proof, and controlled runtime validation.
 
 ### RR — Really Readable rundown
 
-- **What happened:** the repository now has a strict research contract for rigged character conversion, separate from the working texture path.
-- **What it means:** a model is not “just textures.” It is geometry tied to a skeleton through skin weights and bone palettes, with materials pointing at textures.
-- **Why:** a template-based importer can only be safe after the retail hierarchy and streams are understood and a retail export/import round trip preserves their meaning. Pointers, stream widths, index ranges, bone references, palettes, and bounds all need fail-closed validation.
-- **What the next test proves:** a deterministic read-only retail inventory and semantic round trip prove the target template before any owned external mesh is mapped into it.
+- **What happened:** `character-report` can inventory the proven topology of a retail inFAMOUS skinned XPP and validate the container, shapes, skin instances, and bone references of an owned Fallout 4/76 NIF. It produces the same sorted JSON report for the same inputs.
+- **What it means:** there is now a reproducible checklist showing what both model formats prove and what still blocks conversion. The command deliberately returns `injection_authorized=false`; it does not build an injectable character.
+- **Why:** **NIF** is Bethesda's model container, **glTF** is the neutral interchange format planned between source and target, and the retail **XPP template** owns inFAMOUS-specific pointers, streams, materials, skeleton bindings, wrappers, and fixups. A safe importer must translate meaning across all three, not merely copy triangles.
+- **What the next test proves:** one complete retail vertex stream, hashed both in packed XPP form and after the game's decoder, will prove its numeric decoding rule and which values represent positions, normals, UVs, or weights. That is the next gate before model mapping.
+
+### Real owner-corpus evidence — hashes and counts only
+
+No owner asset, generated report, or report fragment is committed or attached to this wiki.
+
+| Local input or result | Evidence |
+|---|---|
+| Retail `male_base_Zeke.xpp` | SHA-256 `c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c`; **16/16 topology contracts**, **10,143 triangles**, **7,453 descriptor-local vertices**, **48 packed streams** |
+| Owned Fallout 76 Wanamingo NIF | SHA-256 `cf9e3dc4d31f176ed6669fa9f5c4ae7ea675ef00a8bf5ff050158bc6670fbffa`; **97 blocks**, **2 shapes / skin instances**, **84 unique referenced bones** |
+| Deterministic compatibility report | **49,584 bytes**; SHA-256 `11c12d7d49985a9b83f8fc093ae89af8649764b79e449e93407e0343de804720`; two independent runs byte-identical |
+
+A **topology contract** connects a recognized geometry record to validated triangle indices, descriptor-local vertex counts, and the byte extents of its packed streams. It proves those structures are internally consistent; it does not yet name the numeric meaning of every stream.
+
+### Six blockers kept fail-closed
+
+The real comparison contains exactly these unresolved gates:
+
+1. Target stream-zero numeric reconstruction is not proved.
+2. Target packed-stream position, normal, UV, and weight semantics are not proved.
+3. Target mesh-local joint palette and per-vertex skin weights are not proved.
+4. Target hierarchy binding and inverse-bind direction are not revalidated here.
+5. Target material, wrapper, LOD, and runtime-visibility ownership are not proved.
+6. No deterministic external-bone-to-target-joint mapping is proved.
+
+Because animation-critical meaning is still missing, the report status is `blocked-unproved-target-semantics` and `injection_authorized=false`. This is an enforced safety boundary, not a packaging error.
+
+### Intended conversion chain
+
+1. Validate the owned external NIF.
+2. Normalize the rig and mesh as skinned glTF 2.0.
+3. Map the normalized data onto a preserved retail inFAMOUS character XPP template.
+4. Rebuild target streams, pointers, chunks, fixups, materials, and wrapper ownership.
+5. Prove a strict semantic export/import round trip.
+6. Validate animation, visibility, and bounds in a controlled runtime scene.
+
+The immediate next gate is narrower than conversion: capture and hash one complete decoded retail character vertex stream, prove its numeric rule and semantic binding against the packed XPP record, then proceed to palette, weight, hierarchy, and material mapping.
+
+### Tool release proof
+
+- Package: `xpp-tool` **1.7.0**
+- Automated suite: **36 passing tests**
+- Additional checks: targeted Ruff, `compileall`, and diff-check all pass
+- Tracking: [issue #9 phase comment](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475), [closed issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14), [merged PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15)
+- Data policy: no game data, owned NIF, or generated compatibility report is committed
 
 ## Tooling proof
 
-Current package version: `1.6.0`; runtime-bundle merge: [`6cf0129e7cb7a0c804c357fbcd6b5799d4d7f6ca`](https://github.com/deucebucket/infamous-xpp-textures/commit/6cf0129e7cb7a0c804c357fbcd6b5799d4d7f6ca)
+Current package version: `1.7.0`; character-report merge: [`381bf07e0c868600b5275c95a53d911c97a09e32`](https://github.com/deucebucket/infamous-xpp-textures/commit/381bf07e0c868600b5275c95a53d911c97a09e32)
 
 | Check | Result |
 |---|---:|
-| Automated tests | **30 passed** |
+| Automated tests | **36 passed** |
+| Character-report checks | **Targeted Ruff, compileall, and diff-check passed** |
 | Retail source packages processed | **204** |
 | Retained derived outputs checked | **408** (204 1× + 204 2×) |
 | Retained derived outputs byte-identical | **408 / 408** |
@@ -577,7 +622,7 @@ Current package version: `1.6.0`; runtime-bundle merge: [`6cf0129e7cb7a0c804c357
 | Zero-replacement runtime control | Opening comic reached |
 | Safe enhanced-1× runtime control | Controllable rooftop gameplay reached |
 
-[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). [PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) merged strict preflight, JSON reporting, and observed startup-bound policy, closing [issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6). [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10) merged deterministic runtime identities and BCn mip-prefix allowlists, closing [issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8). [PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13) merged strict atomic host-replacement bundles, closing [issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12). The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
+[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). [PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) merged strict preflight, JSON reporting, and observed startup-bound policy, closing [issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6). [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10) merged deterministic runtime identities and BCn mip-prefix allowlists, closing [issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8). [PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13) merged strict atomic host-replacement bundles, closing [issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12). [PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15) merged deterministic fail-closed character compatibility reports, closing [issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) and advancing [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9). The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
 
 ### RR — Really Readable rundown
 
@@ -679,7 +724,7 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 5. Generate a strict multi-record bundle with `runtime-bundle`; do not commit or distribute its game-derived manifest, metadata, or payloads.
 6. Require exact candidate log matches, foreground screenshots, longer traversal, pause/unpause, controlled movement, focused metrics, and a clean fallback to the one-record bundle.
 7. Stop at the first load failure, visual defect, missing candidate identity, or memory regression; widen only in controlled batches.
-8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) read-only until retail semantic and round-trip gates pass.
+8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: next prove one complete decoded retail vertex stream and its semantic binding before any conversion or injection work.
 
 ## Dev-log update standard
 
