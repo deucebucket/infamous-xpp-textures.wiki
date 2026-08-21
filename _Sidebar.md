@@ -6,10 +6,12 @@
 ## Tracking
 
 - [Texture tooling issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1)
-- [A21 residency threshold #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3)
+- [A21 startup-path isolation #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3)
 - [Audited profile pipeline #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4)
+- [Strict profile validator #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
 - [Profile pipeline PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5)
+- [Strict validator PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository
