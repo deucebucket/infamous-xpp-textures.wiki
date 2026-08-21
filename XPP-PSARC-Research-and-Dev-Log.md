@@ -239,13 +239,74 @@ PNG is the editing interchange format, but the game continues to read XPP packag
 
 The PSARC writer preserves entry order, manifest bytes, uppercase-path MD5 lookup values, and all entries that were not selected for replacement. Output replacement is atomic.
 
+## Merged xpp-tool 1.3.0 profile pipeline
+
+[Issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4) is closed through merged [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5), merge commit [`1b8c7f570f3624a61b00f62734e9314aafea35d7`](https://github.com/deucebucket/infamous-xpp-textures/commit/1b8c7f570f3624a61b00f62734e9314aafea35d7).
+
+### RR — Really Readable rundown
+
+- **What happened:** version 1.3.0 joins the complete profile workflow: extract both retail archives, edit only chosen XPP packages, place finished replacements in one directory, then build and audit both output archives together.
+- **What it means:** a mod author no longer has to remember which replacement belongs in install1 or install2 or manually prove that untouched files survived. `xpp-tool` routes and checks them. Existing scripts using `if1-tex` keep working because it remains a compatible alias for the same command set.
+- **Why:** a **manifest** is the archive's ordered path list, and the uppercase-path **MD5** is the name fingerprint used for PSARC entry lookup. The pipeline checks those, every changed payload, and every unchanged payload. It builds in a hidden staging area and performs an **atomic publication**—both verified outputs appear together, or neither is published.
+- **What the next test proves:** using the workflow with the next 21-record replacement set will prove that the candidate archives were built from the protected sources, contain only the intended byte changes, and are ready for the separate foreground gameplay gate.
+
+### Full chain
+
+1. **Profile extract:** open both protected retail PSARCs and write every `.xpp`/`.xpps` package into a workspace while recording source and entry hashes in `workspace.json`.
+
+   ```console
+   xpp-tool profile-extract \
+     --install1 ./retail/install1/infamous1.psarc_s \
+     --install2 ./retail/install2/infamous2.psarc_s \
+     --outdir ./workspace
+   ```
+
+2. **Edit replacement set:** use `extract`, `pack`, `derive`, and `verify` on selected packages, then place only finished replacements in one directory. `xpp-tool` and `if1-tex` expose the same compatible commands.
+
+   ```console
+   xpp-tool extract --xpp ./workspace/xpp/install1/textures/A21.xpp --outdir ./png
+   xpp-tool pack --xpp ./workspace/xpp/install1/textures/A21.xpp \
+     --from-dir ./png --out ./replacements/A21.xpp
+   xpp-tool verify --xpp ./replacements/A21.xpp
+   ```
+
+3. **Profile build:** route each replacement to its owning source archive, build both PSARCs in staging, reopen them, run the full byte audit, write `profile.json`, and publish the pair only after every check passes.
+
+   ```console
+   xpp-tool profile-build \
+     --install1 ./retail/install1/infamous1.psarc_s \
+     --install2 ./retail/install2/infamous2.psarc_s \
+     --xpp-dir ./replacements \
+     --outdir ./profile
+   ```
+
+The workflow fails closed on duplicate or unknown package names, malformed replacement XPPs, incomplete source pairs, an existing output directory, or any audit mismatch.
+
+### Real two-archive proof
+
+- `profile-extract` wrote **2,296 XPP/XPPS files** from **2,298 total PSARC entries**, the difference being the two archive manifests.
+- `profile-build` consumed **203 replacement packages**.
+- Both outputs byte-match the known-good `a21one2x` archives.
+
+| Archive | Source bytes | Output bytes | Entries | Manifest paths | Replaced | Unchanged |
+|---|---:|---:|---:|---:|---:|---:|
+| install1 | 290,273,263 | 289,023,811 | 493 | 492 | 30 | 462 |
+| install2 | 688,075,775 | 682,643,678 | 1,805 | 1,804 | 173 | 1,631 |
+
+| Archive | Retail SHA-256 | Output SHA-256 |
+|---|---|---|
+| install1 | `0dcf47869f6755a5cd596e67481d6f4574e81a2c2494c87b1e801a1b39c0abbb` | `10d0b1f492ff64b5dbfa2c15e3a1d8a43bc88004cc6aa75a9e8881996aee551d` |
+| install2 | `6aa4fc3c1cd6d7c0f6e7c9bddf54bdf9039693bb52fc5dc0fa888c7be60a4c4e` | `0f1e193a425e56d5b2448b03c49399d44b726b5b2667e6705511b2ec372cb8d3` |
+
+The audit preserves exact manifest bytes and order, entry-name MD5s, all 203 supplied replacement payloads, and all 2,093 unchanged payloads across the pair. **18 tests pass.** No retail archives, transformed textures, generated PSARCs, or workspace manifests are committed to the repository.
+
 ## Tooling proof
 
-Current package version: `1.2.0`; main merge: [`adcdd25`](https://github.com/deucebucket/infamous-xpp-textures/commit/adcdd25)
+Current package version: `1.3.0`; pipeline merge: [`1b8c7f570f3624a61b00f62734e9314aafea35d7`](https://github.com/deucebucket/infamous-xpp-textures/commit/1b8c7f570f3624a61b00f62734e9314aafea35d7)
 
 | Check | Result |
 |---|---:|
-| Synthetic unit tests | **12 passed** |
+| Automated tests | **18 passed** |
 | Retail source packages processed | **204** |
 | Retained derived outputs checked | **408** (204 1× + 204 2×) |
 | Retained derived outputs byte-identical | **408 / 408** |
@@ -253,7 +314,7 @@ Current package version: `1.2.0`; main merge: [`adcdd25`](https://github.com/deu
 | Zero-replacement runtime control | Opening comic reached |
 | Safe enhanced-1× runtime control | Controllable rooftop gameplay reached |
 
-[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
+[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
 
 ### RR — Really Readable rundown
 

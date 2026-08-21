@@ -27,7 +27,19 @@ The archive/container workflow is no longer the blocker. A zero-replacement PSAR
 - [Tooling issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) — closed payload-relative writer and archive workflow
 - [Tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) — merged writer, derivation, tests, and PSARC rebuild support
 - [A21 threshold issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3) — active record-count bisection and evidence tracking
+- [Pipeline issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4) and [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) — closed/merged audited `xpp-tool` 1.3.0 profile workflow
 - [Format documentation issue #576](https://github.com/deucebucket/infamous-decomp/issues/576) and [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597) — closed/merged format contract
+
+## Tooling pipeline — xpp-tool 1.3.0
+
+### RR — Really Readable rundown
+
+- **What happened:** `xpp-tool` can now unpack both retail install archives into one organized workspace, accept only the finished replacement XPPs, then rebuild and audit both install archives as one profile.
+- **What it means:** the full “unpack → edit selected textures → build an installable mod” path is one repeatable workflow instead of several manually connected commands. The original `if1-tex` command name still works as a compatible alias.
+- **Why:** the tool checks the PSARC manifest, entry order, name fingerprints, every replacement byte, and every untouched retail payload byte before publishing anything. Both outputs are staged together, so a failed audit cannot leave half of a profile installed.
+- **What the next test proves:** a newly edited replacement set can be rebuilt from the owner's own archives and must reproduce the expected audit/hashes before foreground gameplay validation.
+
+Release proof: [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4), [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5), merge [`1b8c7f5`](https://github.com/deucebucket/infamous-xpp-textures/commit/1b8c7f570f3624a61b00f62734e9314aafea35d7). The real two-archive run extracted **2,296 XPP/XPPS files**, audited **2,298 PSARC entries including the two manifests**, applied **203 replacements**, and reproduced the known-good `a21one2x` archive pair byte for byte. **18 tests pass.** No retail or transformed game data was committed.
 
 ## Profile status
 
