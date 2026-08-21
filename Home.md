@@ -6,71 +6,71 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current result — startup pass is not scene coverage
+## Current result — runtime-proven Zeke replacement passed
 
-A focused rooftop trace matched **43 unique A21 uploads** and **30 unique retail-Zeke uploads**, with no overlap. The promoted A21 descriptor 19 matched **zero** uploads. A21 one-record and 21-record profiles therefore prove startup-path compatibility only; they do not prove those promoted textures rendered.
+`xpp-tool` 1.6.0 built a one-record host-replacement bundle for Zeke descriptor 1. The private RPCS3 runtime matched the exact retail 256×256 BC1 upload and supplied the bundle's validated 512×512 BC1 payload as a larger host Vulkan image. Zeke rendered, the scene advanced through pause/unpause, and controlled rooftop gameplay continued.
 
-![Focused rooftop observer run with Cole, Zeke, and the tutorial HUD](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-runtime-observer-foreground-gameplay.jpg)
+![Zeke rendered during the accepted one-record host replacement](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-host-replacement-zeke-live.jpg)
 
-This screenshot proves the run reached the scene. It is **not visual HD proof**, because the promoted A21 descriptor was not observed at the GPU-upload boundary.
+This is gameplay/reachability proof paired with an exact replacement log. One descriptor may not create a dramatic screenshot difference, so this is **not** a subjective visual-quality claim.
 
 ### RR — Really Readable rundown
 
-- **What happened:** the trace recognized exact retail-sized texture bytes used around Cole and Zeke, but did not recognize the promoted A21 record that had been called the canary.
-- **What it means:** “the game reached the rooftop” and “the enlarged texture was used” are separate claims. The first is proven; the second is not.
-- **Why:** `xpp-tool runtime-index` makes SHA-256 fingerprints of validated encoded texture chains. A matching fingerprint proves those exact bytes reached the observed upload boundary. A miss can mean the texture was not requested or was transformed before upload.
-- **What the next test proves:** choose a retail hash already proven in the scene, change that exact descriptor, and require the candidate hash to appear before claiming visual or runtime safety.
+- **What happened:** one retail texture fingerprint and shape matched at runtime, and the mapped 2× candidate bytes were uploaded on the host without enlarging the guest archive.
+- **What it means:** the one-record Zeke canary is genuinely scene-proven, not merely present in a package that booted. [Issue #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11#issuecomment-5369235109) is complete.
+- **Why:** the bundle binds both sides: exact retail GPU-visible prefix identity and shape, plus exact candidate dimensions, mips, pitch, byte count, payload name, and SHA-256. A live log line confirms the mapping.
+- **What the next test proves:** a small controlled group of scene-proven records will show whether the same guarantees hold as the bundle widens and will help identify which actual texture content each descriptor controls.
 
 ## Follow the work
 
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log) — complete format findings, screenshots, audits, failures, and reproduction
-- [A21 investigation issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3) and [observer correction](https://github.com/deucebucket/infamous-xpp-textures/issues/3#issuecomment-5368928300)
+- [A21 investigation issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3) and [runtime correction](https://github.com/deucebucket/infamous-xpp-textures/issues/3#issuecomment-5368928300)
 - [Runtime-index issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8) and [merged PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10)
-- [Rigged-character pipeline issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9)
-- [Runtime-proven Zeke canary issue #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
-- [Pipeline issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4) and [merged PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) — audited `xpp-tool` 1.3.0 workflow
-- [Validator issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6) and [merged PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) — strict `xpp-tool` 1.4.0 preflight
+- [Completed Zeke canary issue #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11#issuecomment-5369235109)
+- [Runtime-bundle issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12#issuecomment-5369234942) and [merged PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13)
+- [Rigged-character pipeline issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) — pending, read-only-first scope
 
-## Runtime identity — xpp-tool 1.5.0
+## Host replacement bundles — xpp-tool 1.6.0
 
 ### RR — Really Readable rundown
 
-- **What happened:** `runtime-index` now makes deterministic JSON records and a compact SHA-256 allowlist for every validated descriptor, face chain, mip, and leading mip prefix.
-- **What it means:** broad emulator logs can be reduced to exact package identities, making scene coverage measurable without distributing game data.
-- **Why:** RPCS3 can omit the smallest BCn tail mips when uploading. For example, a 512×512 DXT1 XPP chain stores 10 mips in **174,776 bytes**, while the observed upload uses 8 mips and **174,760 bytes**—an exact 16-byte tail difference. Hashing leading prefixes covers that real boundary.
-- **What the next test proves:** a changed descriptor whose retail prefix is already observed can show whether the candidate bytes truly reach the same scene.
+- **What happened:** `runtime-bundle` now compares exact retail and candidate XPPs, selects explicit descriptor indices, derives the real BCn runtime mip prefix, and atomically publishes a strict TSV manifest plus hashed payload files.
+- **What it means:** the runtime receives only self-consistent records. One line identifies the exact retail upload it may replace and the exact host payload it may use.
+- **Why:** the tool validates full XPP structure and retail compatibility, refuses duplicate runtime identities, checks source/candidate shape and pitch, confines the payload to a basename, and hashes every emitted byte. A failed build cannot leave a partial bundle.
+- **What the next test proves:** widening from one record to a small, known set tests multi-record stability while preserving an exact evidence trail per texture.
 
-Release proof: [issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8), [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10), merge [`17c9477`](https://github.com/deucebucket/infamous-xpp-textures/commit/17c9477d6ceb0207930434e6842e8cd5dcbe6d35), source [`9fbfb28`](https://github.com/deucebucket/infamous-xpp-textures/commit/9fbfb28b3ad236a1799eea9de960041ef487d072). **27 game-data-free tests pass.** No game archive, texture payload, runtime index, or hash allowlist is shipped as a mod payload.
+Release proof: [issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12), [PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13), merge [`6cf0129`](https://github.com/deucebucket/infamous-xpp-textures/commit/6cf0129e7cb7a0c804c357fbcd6b5799d4d7f6ca), source [`dffbe10`](https://github.com/deucebucket/infamous-xpp-textures/commit/dffbe108b228e99a5ab9cc13872976ccd81f1344). The post-merge local suite passes **30/30 game-data-free tests**.
 
-## Profile status
+Local one-record evidence fingerprints:
 
-| Profile | Runtime evidence | Decision |
+- TSV manifest SHA-256: `cbe824d8564df398fa3387b99aec485a03b8091697187c2d31cead41eabf71a3`
+- `bundle.json` SHA-256: `7a7c0d7bd0eca56e743f92a3ce59f10edb03e46be043ddd25d3fdb5c1d550a69`
+- Candidate payload SHA-256: `053faf659a4495397146254c5feec6a3078c408f226e6c3e7aa47fe00593a430`
+
+The generated bundle remains local. No game archive, texture payload, generated manifest, or bundle metadata is committed or distributed from the repository or wiki.
+
+## Exact accepted canary
+
+| Property | Retail descriptor 1 | True-2× host candidate |
 |---|---|---|
-| Retail | Reaches gameplay; control baseline | Protected control |
-| Safe enhanced 1× | Reaches rooftop; retail dimensions retained | Current reproducible profile |
-| A21 one-record 2× | Reaches rooftop; promoted index 19 had zero exact hits in focused trace | Startup-path compatibility only |
-| A21 21-record 2× | Reaches rooftop; promoted-record scene coverage not established | Startup-path compatibility only |
-| A21 42-record 2× | Logo stall through 6:00 | Startup allocation/load failure; not sampled-render evidence |
-| Zeke runtime canary | 30/31 retail descriptors have unique exact rooftop matches | Next controlled candidate in issue #11 |
+| Runtime SHA-256 | `3fb4415a866040c3ae3c7141aae6bd0efdfb13567e23d6d69486b0e16f23a42d` | `053faf659a4495397146254c5feec6a3078c408f226e6c3e7aa47fe00593a430` |
+| Runtime shape | 256×256 BC1, 7 mips | 512×512 BC1, 8 mips |
+| Runtime bytes | 43,688 | 174,760 |
+| Candidate pitch | — | 1,024 bytes |
 
-## Next texture gate — runtime-proven Zeke canary
+Foreground six-sample result: **26.682 mean / 26.670 median FPS**, **1,797,856–1,797,900 KiB RSS**, coarse **96–100% GPU busy**, and active RPCS3 PipeWire **48 kHz stereo**.
 
-Retail Zeke has **31 descriptors**, with **30 unique exact runtime matches** in the rooftop trace. Enhanced 1× and true 2× are structurally valid and both change the same **22/31 descriptors**; true 2× adds **7,806,976 texture-chain bytes**. The old 4× `male_base_Zeke.xpp` is rejected because descriptor 1 says **11 explicit mips but 9 embedded mips**—exactly the inconsistency strict validation is meant to catch.
+## Next texture gate — controlled widening
 
-### RR — Really Readable rundown
-
-- **What happened:** Zeke supplies many hashes proven in the scene, while the prior A21 canary supplied none.
-- **What it means:** count-only A21 bisection is paused. The next useful canary starts with one changed Zeke record whose retail identity is actually visible to the observer.
-- **Why:** structural validation proves a package is internally legal; runtime identity proves the scene reached exact bytes. Both gates are required.
-- **What the next test proves:** candidate rather than retail hashes, a matched screenshot, and stable metrics would prove the chosen changed texture actually reached the rooftop scene.
-
-## Rigged models are a separate format problem
-
-[Issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) scopes read-only character hierarchy, skeleton, skin weights, mesh streams, material slots, and texture-reference inventory before any import work. Implementation is **not done**.
+The one-record Zeke gate is complete. Next, identify what descriptor 1 visibly controls, select a few additional records with retail identities already proven in the target scene, generate a strict bundle, and widen only after exact candidate matches and longer traversal pass.
 
 ### RR — Really Readable rundown
 
-- **What happened:** a research contract now covers owned external rigged assets, including Fallout 76 exports, without pretending a character model is just another texture.
-- **What it means:** textures supply surface images; a rigged model also needs compatible hierarchy, bones, weights, vertex/index streams, material bindings, and animation-facing semantics.
-- **Why:** importing before retail semantic and round-trip proof risks bad pointers, invalid bounds, broken bone palettes, or a model that packs but cannot animate safely.
-- **What the next test proves:** a read-only retail inventory and export/import round trip must preserve hierarchy and validated streams before a template-based external importer begins.
+- **What happened:** the smallest scene-proven host replacement works end to end.
+- **What it means:** the next risk is scale and content identification, not whether one replacement can work at all.
+- **Why:** multiple records increase lookup, host upload, memory, cache-lifetime, and visual-validation demands. Content identification is necessary for meaningful matched screenshots.
+- **What the next test proves:** controlled batches reveal the first scale or content boundary while keeping the last known-good bundle recoverable.
+
+## Rigged models remain a separate pending problem
+
+[Issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) still scopes read-only character hierarchy, skeleton, skin weights, mesh streams, material slots, texture references, and owned external-export compatibility before any importer. Implementation is **not done**; models are not just textures.
