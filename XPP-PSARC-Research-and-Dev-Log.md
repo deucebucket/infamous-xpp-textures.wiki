@@ -8,6 +8,13 @@ The corrected tooling can produce XPP packages and PSARC install archives that t
 
 True-2× promotion is now a record-count residency experiment. One promoted record inside startup-resident `A21.xpp` reaches gameplay, while the 42 lowest-added-memory records and the whole A21 package both stall at the logo. The proven bracket is now **1 pass / 42 fail**, with **21 records** as the next midpoint. The failure is a cumulative size/residency threshold, not a categorical rejection of resized descriptors or an invalid container.
 
+### RR — Really Readable rundown
+
+- **What happened:** the mod works with one A21 texture record enlarged to true 2×, but fails when 42 low-cost A21 records are enlarged.
+- **What it means:** true 2× is possible in this game, but only within a limited startup memory budget that has not yet been located precisely.
+- **Why:** **residency** means texture data that must stay available in the PS3's limited working memory. A valid file can still stall if too much startup-needed texture data must be resident at once.
+- **What the next test proves:** the 21-record midpoint will narrow the highest gameplay-safe A21 selection.
+
 ## Gameplay proof — safe 203-package enhanced-1× profile
 
 - Date: 2026-08-21
@@ -27,6 +34,13 @@ Screenshot SHA-256: `dff13a4645fd2947f6f454c26848d53faf693bc83627988620cea768e1e
 
 This proves that rebuilt install archives containing the corrected enhanced packages can cross the former loading boundary. The short measurement is a regression check, not a claim of smooth overall emulation performance.
 
+### RR — Really Readable rundown
+
+- **What happened:** 203 upscaled packages kept their original retail dimensions, Zeke stayed retail, and the game reached the rooftop tutorial.
+- **What it means:** this is the protected working HD profile and the comparison point for every true-2× experiment.
+- **Why:** **enhanced 1×** keeps the original width and height while using improved source texels; it seeks visual cleanup without increasing the top mip's memory footprint.
+- **What the next test proves:** a new profile must cross the same opening boundary before it can be considered safer or better than this control.
+
 ## Retail control
 
 - Result: rooftop tutorial reached in foreground Gaming Mode; controls and active Cubeb/PipeWire stereo stream confirmed
@@ -42,6 +56,13 @@ Screenshot SHA-256: `46f315852adb2117ec0c9ae18e4401210e04e595f52c40cec73617588a7
 
 The safe profile's 1.970 flips/s versus retail's 1.969 flips/s shows no measurable texture-profile penalty in this short matched scene. Longer gameplay windows remain necessary before making a stability claim.
 
+### RR — Really Readable rundown
+
+- **What happened:** untouched retail data reached the same rooftop scene and produced nearly the same short flip cadence as safe enhanced 1×.
+- **What it means:** the safe texture replacements did not show an extra slowdown in this small matched sample.
+- **Why:** **CPU percent** can exceed 100% because a process can use several CPU threads; about 580% means roughly 5.8 logical cores' worth of scheduled work. **GPU busy** says how continuously the graphics hardware is occupied. A **flip** is a completed image presentation, used here as a simple cadence measure.
+- **What the next test proves:** a longer matched run would show whether the near-equal cadence holds beyond this short rooftop sample.
+
 ## Zero-replacement archive control
 
 A PSARC rebuilt with retail content reached the opening comic. This control separates archive construction from texture-content residency: the game accepts the rebuilt table of contents, entry lookup, manifest, and payload layout.
@@ -49,6 +70,13 @@ A PSARC rebuilt with retail content reached the opening comic. This control sepa
 ![Zero-replacement PSARC accepted by the game](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-zero-repack-opening-comic.jpg)
 
 Screenshot SHA-256: `15c921aec0ec069dfc7ed50d878b5dbea5d013a04f04f6647a65c3564ca60b0e`
+
+### RR — Really Readable rundown
+
+- **What happened:** the PSARC writer rebuilt an install archive while keeping all game payloads retail, and the game accepted it through the opening comic.
+- **What it means:** rebuilding the archive itself is not what causes the later HD loading stalls.
+- **Why:** a **PSARC** is a cabinet-like archive of many game files. Its **manifest** is the stored list/lookup information that helps the game find those entries. Preserving entry order, names, hashes, and untouched bytes makes this a clean archive control.
+- **What the next test proves:** replacing selected texture content in the same accepted archive structure isolates memory/content effects from container effects.
 
 ## Completed Genesis2x test — targeted A21 true-2×
 
@@ -81,6 +109,13 @@ Restore screenshot SHA-256: `4aff381bb511917411a47cef22ace435e2dd7b432c7f8224647
 ### Diagnosis after Genesis2x
 
 True-2× failure is not specific to Zeke. A full true-2× promotion of startup-resident `A21.xpp` also stalls even though both PSARCs pass complete entry audits and FIOS opens the intended byte-exact files. The next useful experiment is texture-record bisection inside `A21.xpp`, starting with a small promoted subset and growing only after the same foreground transition passes.
+
+### RR — Really Readable rundown
+
+- **What happened:** enlarging the complete A21 texture package left the game at its logo for six minutes, even though every archive entry checked out.
+- **What it means:** true-2× failure is broader than one character package and can affect another package needed during startup.
+- **Why:** FIOS is the game's file-opening layer. Its log proved the game opened the exact intended PSARCs, so a wrong file path or stale archive is not the explanation supported by this test.
+- **What the next test proves:** a much smaller A21 selection can show whether the game rejects all A21 resizing or only crosses a cumulative memory limit.
 
 ## Positive A21 canary — one descriptor at true 2×
 
@@ -123,6 +158,13 @@ RPCS3's stereo 48 kHz PipeWire stream remained active on the Steam Deck speaker.
 
 The writer's descriptor resize is accepted by the game. The one-record canary is the demonstrated lower bound for A21 true-2× residency, while whole-package A21 true 2× is the failing upper bound. The next step is to expand the promoted record count by bisection, retaining exact record indexes and the same foreground transition proof for each midpoint. That search is tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
 
+### RR — Really Readable rundown
+
+- **What happened:** A21 texture **descriptor** 19—its metadata record describing dimensions, mip count, format, and data location—grew from 1×1/mip1 to 2×2/mip2 and still reached gameplay.
+- **What it means:** the game accepts a correctly rewritten descriptor, relocated texture bytes, and rebuilt PSARC.
+- **Why:** a **mip** is a smaller copy of a texture used at distance. Adding the 2×2 top mip grew the XPP by only 16 bytes and the compressed archive by 18 bytes, staying far below the failing whole-package increase.
+- **What the next test proves:** increasing the number of promoted descriptors locates when cumulative added texture memory begins to block startup.
+
 ## A21 42-record midpoint — failure
 
 - Date: 2026-08-21
@@ -153,7 +195,21 @@ At the six-minute gate, the main process was still active at approximately **255
 
 This failure keeps the cumulative-residency diagnosis intact and cuts the search interval roughly in half. The next profile must use the 21 lowest-added-memory records while keeping the other 202 safe enhanced-1× packages, retail Zeke, and audited safe install2 unchanged. Work remains tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
 
+### RR — Really Readable rundown
+
+- **What happened:** even the 42 A21 records with the smallest added-memory cost stalled at the logo for six minutes.
+- **What it means:** the safe threshold is below 42 records for this size-ranked ordering.
+- **Why:** the XPP layout check and 493-entry PSARC audit passed, while CPU activity and display flips continued. That combination supports a live loading stall rather than a corrupt file or crashed process.
+- **What the next test proves:** 21 records will tell whether the threshold lies from 2–21 or from 22–41 records.
+
 ## Format findings
+
+### RR — Really Readable rundown
+
+- **What happened:** the working writer learned the exact relationship among XPP headers, texture descriptors, mip chains, chunks, segments, and the surrounding PSARC.
+- **What it means:** edited PNG images can be returned to the format the unmodified game already reads.
+- **Why:** an **XPP descriptor** is a texture's instruction card; its offsets are relative to the XPP payload, not the start of the file. A **PSARC manifest** and entry table tell the game which packaged file to open. Every linked size, offset, mip count, and lookup value must still agree after a resize.
+- **What the next test proves:** runtime bisection now tests memory limits while the established layout checks continue ruling out malformed packages.
 
 ### Descriptor pointers are payload-relative
 
@@ -199,6 +255,13 @@ Current package version: `1.2.0`; main merge: [`adcdd25`](https://github.com/deu
 
 [PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
 
+### RR — Really Readable rundown
+
+- **What happened:** automated tests, hundreds of byte comparisons, complete archive audits, and foreground game runs all checked different layers of the workflow.
+- **What it means:** “the tool made a file” is not treated as enough proof; structure, unchanged content, and game acceptance are checked separately.
+- **Why:** a SHA-256 hash is a fingerprint for one exact file, while a 493/493 audit opens and compares every expected archive entry. These proofs catch different mistakes.
+- **What the next test proves:** each bisection profile can reuse the same checks so only the chosen texture set changes between pass and fail.
+
 ## Profile and experiment matrix
 
 | Profile | install1 size | install2 size | Result | Decision |
@@ -214,6 +277,13 @@ Current package version: `1.2.0`; main merge: [`adcdd25`](https://github.com/deu
 | Global 2× corpus | package set retained | package set retained | Exceeds practical resident budget | Research artifact only |
 
 Archive byte size is not a direct measure of resident texture memory because compression differs. Runtime boundary tests determine whether a profile is accepted.
+
+### RR — Really Readable rundown
+
+- **What happened:** the matrix keeps retail, working profiles, and failed experiments visible together.
+- **What it means:** the safe 1× profile is the control, one A21 record is the current true-2× pass, and 42 A21 records are the current fail.
+- **Why:** compressed PSARC size is storage size, while **resident memory** is what expanded texture data occupies when loaded. A small archive-byte increase can represent a different in-memory cost.
+- **What the next test proves:** adding the 21-record result will move either the passing lower bound or failing upper bound without changing the other controls.
 
 ### Revised true-2× conclusion
 
@@ -269,6 +339,13 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 
 ## Next experiments
 
+### RR — Really Readable rundown
+
+- **What happened:** the search interval has been reduced from one-versus-whole-package to one-versus-42 records.
+- **What it means:** the remaining work is a bounded threshold search rather than an open-ended repacking problem.
+- **Why:** testing the midpoint repeatedly is faster and gives a documented pass/fail bracket at every step.
+- **What the next test proves:** the 21-record result determines which half of the current interval contains the largest gameplay-safe selection.
+
 1. Preserve `safe` as the known-good enhanced-1× profile and keep the separate retail launcher protected.
 2. Test the **21 lowest-added-memory A21 records** as the next midpoint between the one-record pass and 42-record failure in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
 3. Record the exact included record indexes, XPP/PSARC size deltas, archive audit, foreground boundary, screenshot, and resource sample for every midpoint.
@@ -278,3 +355,5 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 ## Dev-log update standard
 
 Each material profile test should add its date, exact package selection, manifest hashes, PSARC sizes/hashes, foreground screenshot, runtime boundary reached, short matched performance sample, and keep/reject decision. Structural validity and runtime safety are separate claims and must be reported separately.
+
+Every new major result must also include an `RR — Really Readable rundown` answering what happened, what it means, why, and what the next test proves before the exact technical evidence.

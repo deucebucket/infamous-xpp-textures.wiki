@@ -4,6 +4,8 @@ Last updated: **2026-08-21**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture workflow.
 
+Every major result includes an **RR — Really Readable rundown** first, followed by the exact archive audits, measurements, screenshots, hashes, and tracking links.
+
 ## Current result
 
 **A targeted true-2× canary now reaches the rooftop tutorial in foreground Steam Gaming Mode.** The `a21one2x` profile keeps 202 other packages at safe enhanced 1× and Zeke at retail, while promoting only A21 descriptor index 19 from 1×1/mip1 to 2×2/mip2. This proves that a corrected descriptor resize is accepted in gameplay; the full-A21 failure is cumulative rather than categorical.
@@ -11,6 +13,13 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 ![A21 one-record true-2× canary in gameplay](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-a21-one2x-foreground-gameplay.png)
 
 The archive/container workflow is no longer the blocker. A zero-replacement PSARC rebuild, the safe enhanced-1× profile, and the one-record A21 true-2× canary all reach gameplay. The 42-record A21 midpoint and whole-package A21 both stall despite valid audited archives, narrowing the active bracket to **1 record passing / 42 records failing**.
+
+### RR — Really Readable rundown
+
+- **What happened:** one enlarged texture record inside A21 works in gameplay, but the carefully chosen 42-record set does not get past the logo.
+- **What it means:** the file format and resizing method work; the game hits a limit only after enough larger texture data is present together.
+- **Why:** an **XPP** is one game package containing textures and their metadata. A **PSARC** is the larger installed archive that holds many XPPs. The passing and failing PSARCs both pass byte audits, so the difference follows texture size/residency rather than a broken archive.
+- **What the next test proves:** testing 21 records will show which half of the current `1 pass / 42 fail` range contains the practical limit.
 
 ## Follow the work
 
@@ -37,3 +46,10 @@ The archive/container workflow is no longer the blocker. A zero-replacement PSAR
 ## Next texture gate
 
 Keep the safe 1× profile as the protected control and `a21one2x` as the accepted true-2× lower bound. The current bracket is **1 pass / 42 fail**; test **21 records** next, tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
+
+### RR — Really Readable rundown
+
+- **What happened:** the search now has one known passing size and one known failing size.
+- **What it means:** it no longer needs to try every possible record count one by one.
+- **Why:** **bisection** tests the midpoint of a passing/failing range, then keeps only the half containing the boundary.
+- **What the next test proves:** a 21-record pass would move the safe lower bound up to 21; a failure would move the failing upper bound down to 21.
