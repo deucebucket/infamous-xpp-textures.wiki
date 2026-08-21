@@ -6,7 +6,7 @@ Last updated: **2026-08-21**
 
 The corrected tooling can produce XPP packages and PSARC install archives that the retail game consumes. The current reproducible mod profile—203 enhanced packages at retail dimensions with retail Zeke textures—reaches controllable rooftop gameplay in foreground Steam Gaming Mode.
 
-True-2× promotion is now treated as a per-package residency experiment. The full 2× corpus is structurally valid but too large for the practical PS3-era texture budget, while both tested profiles containing true-2× `male_base_Zeke.xpp` stall at the post-opening loading boundary.
+True-2× promotion is now treated as a record-subset residency experiment. The full 2× corpus is structurally valid but too large for the practical PS3-era texture budget. True-2× `male_base_Zeke.xpp` stalls at the post-opening boundary, and an independent true-2× test of the whole startup-resident `A21.xpp` now stalls at the inFAMOUS logo as well. The failure is broader than Zeke and is not explained by an invalid container.
 
 ## Gameplay proof — safe 203-package enhanced-1× profile
 
@@ -49,6 +49,38 @@ A PSARC rebuilt with retail content reached the opening comic. This control sepa
 ![Zero-replacement PSARC accepted by the game](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-zero-repack-opening-comic.jpg)
 
 Screenshot SHA-256: `15c921aec0ec069dfc7ed50d878b5dbea5d013a04f04f6647a65c3564ca60b0e`
+
+## Completed Genesis2x test — targeted A21 true-2×
+
+- Date: 2026-08-21
+- Composition: 202 enhanced-1× packages, whole `A21.xpp` at true 2×, retail `male_base_Zeke.xpp`
+- Foreground path: Steam Gaming Mode; FIOS opened the exact audited profile archives
+- Runtime result: remained at the inFAMOUS logo through **6:00**
+- Decision: **rejected as a gameplay profile; safe profile restored**
+
+Archive audit before launch:
+
+| Archive | Entries audited | Replaced | Unchanged | Bytes |
+|---|---:|---:|---:|---:|
+| `install1/infamous1.psarc_s` | **493 / 493** | **30** | **463** | **301,122,672** |
+| `install2/infamous2.psarc_s` | **1,805 / 1,805** | **173** | **1,632** | **682,643,678** |
+
+![Genesis2x still at the inFAMOUS logo after six minutes](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-genesis2x-foreground-logo-6m.png)
+
+At 6:00 the main process was still active at approximately **257% CPU** with **1,447,692 KiB (1,413.8 MiB) RSS**. RPCS3's internal total-CPU metric averaged **46.32%** over the final minute. Minutes 5–6 produced 90 flips over 59.210 seconds, or **1.503 flips/s**, while visible progress remained stalled at the logo.
+
+- Screenshot SHA-256: `fa6ef5f20895be853d89101c57491ec9e58c048a8b31b5a0d757fad8ccb745ca`
+- [Compressed RPCS3 log](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-genesis2x-rpcs3-6m.log.gz) SHA-256: `237896300d47456f1b9ae48ccf7bed35141a9387f6ba9438f5559e0589fc71bd`
+
+The HD shortcut was returned to the known-good `safe` profile after the controlled exit:
+
+![Foreground Gaming Mode after restoring the safe profile](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-genesis2x-after-safe-restore.png)
+
+Restore screenshot SHA-256: `4aff381bb511917411a47cef22ace435e2dd7b432c7f8224647c1648d79d2353`
+
+### Diagnosis after Genesis2x
+
+True-2× failure is not specific to Zeke. A full true-2× promotion of startup-resident `A21.xpp` also stalls even though both PSARCs pass complete entry audits and FIOS opens the intended byte-exact files. The next useful experiment is texture-record bisection inside `A21.xpp`, starting with a small promoted subset and growing only after the same foreground transition passes.
 
 ## Format findings
 
@@ -103,16 +135,16 @@ Current package version: `1.2.0`; main merge: [`adcdd25`](https://github.com/deu
 | Retail | 290,273,263 | 688,075,775 | Reaches rooftop gameplay | Protected control |
 | Zero repack | rebuilt retail content | rebuilt retail content | Reaches opening comic | Archive-writer control passed |
 | **Safe 1×** | **289,023,793** | **682,643,678** | **Reaches rooftop gameplay** | **Current reproducible profile** |
-| Genesis 2× | 301,122,672 | 682,643,678 | Built; `A21.xpp` promoted | Foreground validation pending |
+| Genesis 2× | 301,122,672 | 682,643,678 | Whole `A21.xpp` true 2×; logo stall through 6:00 | Rejected; bisect A21 records |
 | Previous hybrid | 305,079,063 | 715,722,022 | Stalls after opening | Rejected as gameplay profile |
 | Zeke 2× | 305,465,051 | 687,134,369 | Stalls after opening | Rejected |
 | Global 2× corpus | package set retained | package set retained | Exceeds practical resident budget | Research artifact only |
 
 Archive byte size is not a direct measure of resident texture memory because compression differs. Runtime boundary tests determine whether a profile is accepted.
 
-### Revised Zeke conclusion
+### Revised true-2× conclusion
 
-Earlier mixed-profile testing suggested the corrected Zeke package could reach gameplay. The latest controlled sequence—retail, zero repack, minimal Zeke 2×, previous hybrid, and safe 1×—isolates a consistent post-opening stall whenever the enlarged Zeke package is present. The dev log therefore treats Zeke 2× as unproven/rejected until a new matched foreground test disproves the current result.
+Earlier mixed-profile testing suggested the corrected Zeke package could reach gameplay. The controlled sequence—retail, zero repack, minimal Zeke 2×, previous hybrid, safe 1×, and Genesis2x—now isolates stalls with two different enlarged startup-resident packages. The dev log therefore treats whole-package true-2× startup promotions as unsafe until texture-subset tests prove a smaller resident set can cross into controllable gameplay.
 
 ## Reproduce the tooling checks
 
@@ -165,10 +197,10 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 ## Next experiments
 
 1. Preserve `safe` as the known-good enhanced-1× profile and keep the separate retail launcher protected.
-2. Validate `genesis2x` (`A21.xpp` true 2×) in foreground Gaming Mode against the same rooftop boundary.
-3. If it passes, record a matched screenshot and short cadence/resource sample, then test a longer gameplay window.
-4. Promote one visible package at a time; revert immediately on a post-opening stall or memory regression.
-5. Revisit Zeke only with smaller record selections and explicit resident-memory evidence.
+2. Bisect the true-2× texture records inside `A21.xpp`, beginning with the smallest useful subset.
+3. Record the exact included record indexes, archive audit, foreground boundary, screenshot, and resource sample for every subset.
+4. Grow only a subset that reaches controllable gameplay; revert immediately on a post-opening stall or memory regression.
+5. Revisit Zeke only with similarly small record selections and explicit resident-memory evidence.
 
 ## Dev-log update standard
 

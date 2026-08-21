@@ -10,7 +10,7 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 ![Safe 203-package profile in gameplay](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-safe203-foreground-gameplay.jpg)
 
-The archive/container workflow is no longer the blocker. A zero-replacement PSARC rebuild is accepted by the game, and the safe profile reaches controllable gameplay. Current failures follow enlarged true-2× residency: tested profiles containing true-2× Zeke textures stall after the opening, and a global true-2× corpus exceeds the practical PS3-era texture budget.
+The archive/container workflow is no longer the blocker. A zero-replacement PSARC rebuild is accepted by the game, and the safe profile reaches controllable gameplay. Current failures follow enlarged true-2× residency more broadly: both true-2× Zeke and the independently tested startup-resident `A21.xpp` stall after the opening despite audited valid archives. A global true-2× corpus exceeds the practical PS3-era texture budget.
 
 ## Follow the work
 
@@ -28,9 +28,9 @@ The archive/container workflow is no longer the blocker. A zero-replacement PSAR
 | **Safe 1×** | 203 enhanced 1× packages; retail Zeke | **Reaches controllable rooftop gameplay** |
 | Zeke 2× | Retail-content repack plus true-2× Zeke | Stalls after opening; rejected |
 | Previous hybrid | Enhanced 1× globally plus true-2× Zeke | Stalls after opening; rejected |
-| Genesis 2× | Safe 1× base plus targeted `A21.xpp` 2× | Built; foreground gameplay validation pending |
+| Genesis 2× | 202 enhanced 1× packages; true-2× `A21.xpp`; retail Zeke | Stalled at the inFAMOUS logo through 6:00; rejected |
 | Global 2× | All corrected packages at true 2× | Structurally valid; over practical resident-texture budget |
 
 ## Next texture gate
 
-Keep the safe 1× profile as the reproducible working mod, then test one visible package at true 2× at a time. Each promotion must cross the post-opening load boundary and reach controllable gameplay before it joins the safe profile.
+Keep the safe 1× profile as the reproducible working mod. Bisect the texture records inside `A21.xpp` to find which true-2× subset crosses the post-opening load boundary. No promotion joins the safe profile until it reaches controllable gameplay.
