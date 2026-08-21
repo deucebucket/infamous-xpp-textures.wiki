@@ -6,20 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current result — runtime-proven Zeke replacement passed
+## Current result — visible Zeke draw and five raw attributes bound
 
-`xpp-tool` 1.6.0 built a one-record host-replacement bundle for Zeke descriptor 1. The private RPCS3 runtime matched the exact retail 256×256 BC1 upload and supplied the bundle's validated 512×512 BC1 payload as a larger host Vulkan image. Zeke rendered, the scene advanced through pause/unpause, and controlled rooftop gameplay continued.
+`xpp-tool` 1.9.0 connected one exact retail Zeke triangle list to the captured draw that consumed it. Version 2.0.0 then decoded that draw's active RSX vertex descriptors and bound all five raw attributes to exact captured memory extents. The foreground screenshot shows the positive-control frame: Zeke is visibly seated beside Cole.
 
-![Zeke rendered during the accepted one-record host replacement](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-host-replacement-zeke-live.jpg)
+![Zeke visibly seated beside Cole in the captured rooftop frame](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-zeke-visible-rsx-draw.png)
 
-This is gameplay/reachability proof paired with an exact replacement log. One descriptor may not create a dramatic screenshot difference, so this is **not** a subjective visual-quality claim.
+This proves a visible scene, an exact topology record, its draw command, and five structural vertex bindings. It does **not** prove which attribute means position, normal, UV, bone index, or skin weight.
 
 ### RR — Really Readable rundown
 
-- **What happened:** one retail texture fingerprint and shape matched at runtime, and the mapped 2× candidate bytes were uploaded on the host without enlarging the guest archive.
-- **What it means:** the one-record Zeke canary is genuinely scene-proven, not merely present in a package that booted. [Issue #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11#issuecomment-5369235109) is complete.
-- **Why:** the bundle binds both sides: exact retail GPU-visible prefix identity and shape, plus exact candidate dimensions, mips, pitch, byte count, payload name, and SHA-256. A live log line confirms the mapping.
-- **What the next test proves:** a small controlled group of scene-proven records will show whether the same guarantees hold as the bundle widens and will help identify which actual texture content each descriptor controls.
+- **What happened:** an automatic capture taken immediately after a texture replacement loaded contained **zero** exact Zeke topology matches. A separate manual capture taken while Zeke was visibly beside Cole contained the exact 24-triangle / 26-vertex record and the draw that used it.
+- **What it means:** “loaded or uploaded” and “visibly drawn in this frame” are different claims. The manual positive control closes the visible-draw gate; the automatic negative control prevents the earlier load event from being overstated.
+- **Why:** a texture upload can happen well before a character is submitted for drawing. Exact triangle-list identity plus the consuming draw command is the stronger model-visibility boundary.
+- **What the next test proves:** decoding the five raw attribute values and round-tripping them against the retail packed streams can assign semantics without guessing.
+
+Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices**, 144-byte index SHA-256 `d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f`, location 0 address `0x00850400`, replay command **47,555**, method word `0x00041808` (`NV4097_SET_BEGIN_END`, offset `0x1808`), value `0`.
 
 ## Follow the work
 
@@ -30,6 +32,8 @@ This is gameplay/reachability proof paired with an exact replacement log. One de
 - [Runtime-bundle issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12#issuecomment-5369234942) and [merged PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13)
 - [Rigged-character pipeline issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) — phase 1 report merged; full conversion remains open
 - [Completed character-report issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) and [merged PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15)
+- [Completed draw-binding issue #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18) and [merged PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19)
+- [Completed vertex-descriptor issue #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20) and [merged PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21)
 
 ## Host replacement bundles — xpp-tool 1.6.0
 
