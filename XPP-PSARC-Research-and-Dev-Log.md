@@ -6,14 +6,42 @@ Last updated: **2026-08-21**
 
 The corrected tooling can produce XPP packages and PSARC install archives that the retail game consumes. The safe enhanced-1× profile, `a21one2x`, and A21x21 all reach the controllable rooftop tutorial through the observed startup route.
 
-The A21x21 result is **startup-path observed pass only**, not a universal safety claim. Some promoted textures may not have been requested. The failing 42-minus-21 set includes broad environment textures and purple normal maps that are more plausible startup dependencies, so record identity and scene use now matter more than count alone.
+Focused runtime tracing now sharpens that result: the rooftop run matched **43 unique A21 hashes**, but promoted A21 descriptor 19 matched **zero**. The one-record and 21-record passes are therefore startup-path compatibility only. The 42-record stall still proves a startup allocation/load failure for that profile, but it is not evidence that a sampled promoted texture failed while rendering. Count-only A21 bisection is paused until a retail hash proven in the scene is selected.
 
 ### RR — Really Readable rundown
 
-- **What happened:** 21 promoted A21 records crossed the startup route, while 42 promoted records stalled at the logo.
-- **What it means:** the opening accepts the 21-record package, but that does not prove every promoted texture was loaded or is safe in its real scene.
-- **Why:** **residency** begins when a texture is requested and kept in limited PS3 memory. A texture that was never requested cannot demonstrate either safe residency or visual correctness.
-- **What the next test proves:** isolating the 42-minus-21 environment/normal-map records identifies the startup-toxic requested record or group; deliberate scene coverage then proves the passing textures when actually used.
+- **What happened:** 21 promoted A21 records crossed the startup route and 42 stalled, but the focused trace found no exact upload for promoted descriptor 19.
+- **What it means:** package startup success does not prove a promoted texture was requested or displayed. The 42-record result remains a load/allocation failure, not a sampled-render failure.
+- **Why:** **scene coverage** asks whether exact texture bytes reached the GPU-upload boundary in the scene being claimed. A package can contain valid enlarged records that the current scene never calls.
+- **What the next test proves:** selecting a retail Zeke hash already observed on the rooftop, then requiring the changed candidate hash to appear, proves actual use rather than package presence.
+
+## Focused rooftop scene coverage — A21 canary not observed
+
+- Date: 2026-08-21
+- Foreground path: Steam Game Mode, controllable rooftop tutorial
+- Focused allowlist: **1,958 unique SHA-256 hashes**
+- Exact unique observer hits: **73**
+- A21 matches: **43**
+- Retail-Zeke matches: **30**
+- Cross-package overlap: **0**
+- Promoted A21 descriptor 19 matches: **0**
+
+![Focused rooftop scene with Cole, Zeke, and the tutorial HUD](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-runtime-observer-foreground-gameplay.jpg)
+
+Screenshot: **138,288 bytes**, SHA-256 `36d31ef1c9be113feb18c62631ea79b37fc63c6b3496508737abec182a3a23b7`
+
+[Focused observer log](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-runtime-observer-focused.log.gz): **352,317 bytes**, SHA-256 `d2854b4f9f0f982f550ad00f7ecc4c392f52683ea98461857b8ef197c3b91e98`
+
+The screenshot proves scene reachability and that Cole, Zeke, and the tutorial were present. It is **not a before/after or visual-HD proof**, because the promoted A21 descriptor produced no exact observer hit.
+
+The authoritative correction is recorded in [issue #3 comment `5368928300`](https://github.com/deucebucket/infamous-xpp-textures/issues/3#issuecomment-5368928300). A runtime miss alone cannot distinguish “not requested” from “transformed before upload,” but it does mean these exact promoted bytes were not proven at this upload boundary.
+
+### RR — Really Readable rundown
+
+- **What happened:** the observer reduced a broad trace to 73 exact package matches and found no match for the promoted A21 canary.
+- **What it means:** A21 one-record and 21-record gameplay passes show that those packages survive startup, not that their promoted images were displayed.
+- **Why:** SHA-256 is a full byte fingerprint. An exact match connects validated on-disk encoded texels to the observed upload; no match means the claimed connection is absent in this trace.
+- **What the next test proves:** a candidate built from a retail Zeke descriptor already seen in this scene can require candidate hashes—not merely a successful boot—before promotion.
 
 ## Gameplay proof — safe 203-package enhanced-1× profile
 
@@ -230,7 +258,7 @@ RPCS3 screenshot: **1,235,533 bytes**, SHA-256 `15fc4a7adde108232aca569c85022e4f
 - **What happened:** the audited 21-record profile reached the rooftop and produced a short six-sample resource record.
 - **What it means:** this package works along the route that was tested. It does **not** prove all 21 textures were requested, rendered, or safe everywhere in the game.
 - **Why:** CPU percent can exceed 100% because RPCS3 uses multiple threads; RSS is the process's resident memory; GPU busy shows the graphics processor was occupied; title FPS is RPCS3's sampled guest-frame counter. These measurements describe this observed scene, not universal profile safety.
-- **What the next test proves:** tests that isolate likely startup-requested textures can explain the logo stall, while later scene coverage must intentionally display the 21 promoted textures to prove their real use.
+- **What the next test proves:** selecting a retail identity already observed in the scene, then requiring the changed candidate identity to appear, proves real use; the 42-record stall remains separate startup allocation/load evidence.
 
 ### What the two contact sheets show
 
@@ -246,7 +274,7 @@ The extra 21 records present in failing A21x42 include several purple normal map
 
 42-minus-21 contact sheet: **632,044 bytes**, SHA-256 `70c63cf722dda3dd77eb9c5b7955576f8cf6c8223d52cd112d76ba185f7becaa`
 
-That visible difference makes the delta records plausible startup dependencies, not proven culprits. The next strategy is to split and test those environment/normal-map records until the startup-toxic requested record or group is isolated. After that, deliberate scene coverage must exercise each promoted passing texture before the profile can be called gameplay-safe.
+That visible difference makes the delta records plausible startup dependencies, not proven culprits. It originally motivated another count split; the later focused observer result supersedes that plan. Do not split by count alone. Select only a record whose retail runtime identity is proven in the target scene, then require the candidate identity to appear.
 
 ### Corrected startup-path bounds
 
@@ -256,7 +284,7 @@ That visible difference makes the delta records plausible startup dependencies, 
 | Observed pass | **21** | **+608,288 raw chain bytes** | Rooftop reached; textures may not all have been requested |
 | Observed fail | **42** | **+2,705,440 raw chain bytes** | Logo stall through six minutes |
 
-These are evidence from one startup path, not universal pass/fail budgets. They can guide preflight warnings and controlled experiments, but only requested-texture isolation and scene coverage can establish runtime safety. Work remains tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
+These are evidence from one startup path, not universal pass/fail budgets. They can guide preflight warnings, but only runtime identities already proven in a target scene should seed the next candidate. The corrected interpretation remains tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3#issuecomment-5368928300).
 
 ## Format findings
 
@@ -365,7 +393,7 @@ The audit preserves exact manifest bytes and order, entry-name MD5s, all 203 sup
 - **What happened:** version 1.4.0 adds a strict XPP validator and a whole-profile preflight before either PSARC is built.
 - **What it means:** every texture descriptor must be understood and internally consistent; malformed, skipped, overlapping, out-of-bounds, truncated, or retail-incompatible records now stop the build instead of becoming a warning that could be missed.
 - **Why:** structural correctness and runtime safety are different. The validator proves that metadata, mip chains, heap layout, and retail comparison are sound, while startup-path bounds report only what was observed when the game actually ran.
-- **What the next test proves:** preflighting isolated 42-minus-21 subgroups proves each candidate is structurally valid and quantifies its memory growth; the foreground run then proves whether that requested group triggers the logo stall.
+- **What the next test proves:** preflighting a scene-proven retail/candidate pair proves structural validity and exact growth; the focused runtime trace then proves whether the changed candidate bytes actually reach the scene.
 
 ### What is checked
 
@@ -400,13 +428,65 @@ xpp-tool profile-validate \
 
 The full real **203-replacement A21x21 profile** passes strict preflight. The validator reports its **21 promoted records** and **+608,288 raw chain bytes**. The A21x42 candidate reports **42 promoted records** and **+2,705,440 raw chain bytes**; `--fail-on-budget` exits `2` at the configured observed startup-fail bound. **24 tests pass.** `if1-tex` remains a compatible alias, and no game data is included in the source repository.
 
+## Merged xpp-tool 1.5.0 runtime identity index
+
+[Issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8) is closed through merged [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10), merge commit [`17c9477d6ceb0207930434e6842e8cd5dcbe6d35`](https://github.com/deucebucket/infamous-xpp-textures/commit/17c9477d6ceb0207930434e6842e8cd5dcbe6d35). The source commit is [`9fbfb28b3ad236a1799eea9de960041ef487d072`](https://github.com/deucebucket/infamous-xpp-textures/commit/9fbfb28b3ad236a1799eea9de960041ef487d072).
+
+### RR — Really Readable rundown
+
+- **What happened:** `runtime-index` now turns a strictly validated XPP into deterministic JSON plus a plain SHA-256 allowlist covering full descriptors, individual faces, individual mips, and every leading mip prefix.
+- **What it means:** a small focused runtime log can answer whether exact encoded bytes reached the observed GPU-upload boundary, without distributing the texture payload itself.
+- **Why:** RPCS3's BCn upload path can omit the smallest sub-4×4 tail mips. A 512×512 DXT1 record stores **10 mips / 174,776 bytes** in XPP, while the runtime upload can contain **8 mips / 174,760 bytes**. The missing 16 bytes are the final 2×2 and 1×1 DXT1 blocks, so the leading-prefix hash is the identity that actually appears.
+- **What the next test proves:** indexing a scene-proven retail record and its candidate makes candidate-hash appearance a required runtime gate instead of inferring use from a successful boot.
+
+Example:
+
+```console
+xpp-tool runtime-index \
+  --xpp ./replacements/male_base_Zeke.xpp \
+  --label Zeke-candidate \
+  --json-out ./trace/Zeke.json \
+  --allowlist-out ./trace/Zeke.sha256
+```
+
+The JSON includes descriptor index, dimensions, format, face, mip, byte count, full SHA-256, source SHA-256, and the limit of what a miss proves. Output order and allowlist order are deterministic. **27 game-data-free tests pass.** No retail archive, texture payload, generated runtime index, or observer allowlist is committed or distributed as a mod payload.
+
+## Zeke commonality and next runtime-proven canary
+
+- Retail `male_base_Zeke.xpp`: **31 descriptors**
+- Focused rooftop trace: **30 unique exact retail-Zeke matches**
+- Enhanced 1×: structurally valid; changes encoded payloads for the same **22 / 31 descriptors**
+- True 2×: structurally valid; changes the same **22 / 31 descriptors** and adds **7,806,976 texture-chain bytes**
+- Old 4× file: rejected; descriptor 1 has **11 explicit mips versus 9 embedded mips**
+- Tracking: [issue #11 — Build a runtime-proven Zeke texture canary](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
+
+The invalid old 4× file at `/home/deck/infamous-hd/xpp-hd/male_base_Zeke.xpp` demonstrates the validator's benefit: a stale embedded mip count is caught before the package reaches a PSARC or runtime test.
+
+### RR — Really Readable rundown
+
+- **What happened:** Zeke provides 30 exact rooftop identities, and both valid enhancement families change the same 22 descriptor payloads. The old 4× artifact fails metadata consistency before launch.
+- **What it means:** Zeke is a stronger controlled canary than the unobserved A21 descriptor because the target scene already proves most retail Zeke texture identities reach the upload boundary.
+- **Why:** a **descriptor** is the texture's instruction record. Its two mip-count fields, dimensions, format, heap range, and encoded bytes must agree. Runtime matching then answers the separate question of whether the scene actually reached those bytes.
+- **What the next test proves:** choose one changed Zeke descriptor with a known retail rooftop hash, build the smallest valid candidate, and require its candidate prefix hash plus a matched screenshot before expanding the set.
+
+## Rigged-character research scope — implementation pending
+
+[Issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) defines a read-only-first path for character hierarchy, skeleton, skin weights, vertex/index streams, bone palettes, material slots, texture references, and bounds. It also covers compatibility reporting for owned external exports, including Fallout 76 assets. No importer has been implemented.
+
+### RR — Really Readable rundown
+
+- **What happened:** the repository now has a strict research contract for rigged character conversion, separate from the working texture path.
+- **What it means:** a model is not “just textures.” It is geometry tied to a skeleton through skin weights and bone palettes, with materials pointing at textures.
+- **Why:** a template-based importer can only be safe after the retail hierarchy and streams are understood and a retail export/import round trip preserves their meaning. Pointers, stream widths, index ranges, bone references, palettes, and bounds all need fail-closed validation.
+- **What the next test proves:** a deterministic read-only retail inventory and semantic round trip prove the target template before any owned external mesh is mapped into it.
+
 ## Tooling proof
 
-Current package version: `1.4.0`; validator merge: [`b9ea2eda2aae8b851949cf8caecc63b9389732ce`](https://github.com/deucebucket/infamous-xpp-textures/commit/b9ea2eda2aae8b851949cf8caecc63b9389732ce)
+Current package version: `1.5.0`; runtime-index merge: [`17c9477d6ceb0207930434e6842e8cd5dcbe6d35`](https://github.com/deucebucket/infamous-xpp-textures/commit/17c9477d6ceb0207930434e6842e8cd5dcbe6d35)
 
 | Check | Result |
 |---|---:|
-| Automated tests | **24 passed** |
+| Automated tests | **27 passed** |
 | Retail source packages processed | **204** |
 | Retained derived outputs checked | **408** (204 1× + 204 2×) |
 | Retained derived outputs byte-identical | **408 / 408** |
@@ -414,14 +494,14 @@ Current package version: `1.4.0`; validator merge: [`b9ea2eda2aae8b851949cf8caec
 | Zero-replacement runtime control | Opening comic reached |
 | Safe enhanced-1× runtime control | Controllable rooftop gameplay reached |
 
-[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). [PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) merged strict preflight, JSON reporting, and observed startup-bound policy, closing [issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6). The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
+[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). [PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) merged strict preflight, JSON reporting, and observed startup-bound policy, closing [issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6). [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10) merged deterministic runtime identities and BCn mip-prefix allowlists, closing [issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8). The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
 
 ### RR — Really Readable rundown
 
-- **What happened:** automated tests, hundreds of byte comparisons, complete archive audits, and foreground game runs all checked different layers of the workflow.
-- **What it means:** “the tool made a file” is not treated as enough proof; structure, unchanged content, and game acceptance are checked separately.
-- **Why:** a SHA-256 hash is a fingerprint for one exact file, while a 493/493 audit opens and compares every expected archive entry. These proofs catch different mistakes.
-- **What the next test proves:** each targeted subgroup can reuse the same checks so only the chosen texture set changes between pass and fail.
+- **What happened:** automated tests, hundreds of byte comparisons, complete archive audits, runtime hash identities, and foreground game runs check different layers of the workflow.
+- **What it means:** “the tool made a file” is not enough proof; structure, unchanged content, startup acceptance, and exact scene use are checked separately.
+- **Why:** a file SHA-256 proves one exact artifact, a 493/493 audit proves every archive entry, and a runtime mip-prefix match connects encoded texture bytes to an observed upload. These proofs catch different mistakes.
+- **What the next test proves:** the Zeke canary can reuse all structural and archive gates, then add the missing requirement that candidate hashes appear in the claimed scene.
 
 ## Profile and experiment matrix
 
@@ -430,10 +510,10 @@ Current package version: `1.4.0`; validator merge: [`b9ea2eda2aae8b851949cf8caec
 | Retail | 290,273,263 | 688,075,775 | Reaches rooftop gameplay | Protected control |
 | Zero repack | rebuilt retail content | rebuilt retail content | Reaches opening comic | Archive-writer control passed |
 | **Safe 1×** | **289,023,793** | **682,643,678** | **Reaches rooftop gameplay** | **Current reproducible profile** |
-| **A21 one-record 2×** | **289,023,811** | **682,643,678** | Descriptor 19 true 2×; reaches rooftop gameplay | **Accepted startup-path canary** |
-| **A21 21-record 2×** | **289,428,595** | **682,643,678** | 21 exact indices; reaches rooftop on observed startup path | **Observed pass; scene coverage pending** |
-| A21 42-record 2× | 290,838,405 | 682,643,678 | 42 lowest-added-memory records; logo stall through 6:00 | Observed startup-path failure |
-| Genesis 2× | 301,122,672 | 682,643,678 | Whole `A21.xpp` true 2×; logo stall through 6:00 | Rejected; bisect A21 records |
+| **A21 one-record 2×** | **289,023,811** | **682,643,678** | Reaches rooftop; promoted descriptor 19 had zero exact focused-trace hits | **Startup compatibility only** |
+| **A21 21-record 2×** | **289,428,595** | **682,643,678** | Reaches rooftop; promoted-record scene coverage not established | **Startup compatibility only** |
+| A21 42-record 2× | 290,838,405 | 682,643,678 | 42 lowest-added-memory records; logo stall through 6:00 | Startup allocation/load failure |
+| Genesis 2× | 301,122,672 | 682,643,678 | Whole `A21.xpp` true 2×; logo stall through 6:00 | Rejected; allocation/load failure |
 | Previous hybrid | 305,079,063 | 715,722,022 | Stalls after opening | Rejected as gameplay profile |
 | Zeke 2× | 305,465,051 | 687,134,369 | Stalls after opening | Rejected |
 | Global 2× corpus | package set retained | package set retained | Exceeds practical resident budget | Research artifact only |
@@ -442,14 +522,14 @@ Archive byte size is not a direct measure of resident texture memory because com
 
 ### RR — Really Readable rundown
 
-- **What happened:** the matrix keeps retail, working profiles, the 21-record startup pass, and failed experiments visible together.
-- **What it means:** safe 1× remains the general control; A21x21 passed only the route observed so far; A21x42 failed that route.
-- **Why:** compressed PSARC size is storage size, while **resident memory** is what expanded texture data occupies after a requested texture loads. A packaged-but-unused texture does not prove a safe resident budget.
-- **What the next test proves:** targeted delta subgroups show which requested texture class changes the startup outcome; scene coverage then tests the promoted pass set when visible.
+- **What happened:** the matrix now separates profiles that boot, profiles that fail during startup, and textures actually observed in the claimed scene.
+- **What it means:** safe 1× remains the general control; A21x21 passed startup, A21x42 failed startup, and neither result proves an individual promoted A21 texture rendered.
+- **Why:** compressed PSARC size is storage size, **resident memory** applies after loading, and a runtime hash match is exact scene evidence. These are related but different measurements.
+- **What the next test proves:** a runtime-proven Zeke candidate can connect one changed descriptor to both a successful load and an exact GPU-visible identity.
 
 ### Revised true-2× conclusion
 
-Earlier mixed-profile testing suggested the corrected Zeke package could reach gameplay. The controlled sequence—retail, zero repack, minimal Zeke 2×, previous hybrid, safe 1×, Genesis2x, `a21one2x`, A21x42, and A21x21—separates format acceptance from runtime use. Structurally valid 21-record and 42-record packages differ in both raw growth and texture content. The current evidence supports an observed startup-path pass/fail distinction, not a universal record-count or byte threshold.
+Earlier mixed-profile testing suggested the corrected Zeke package could reach gameplay. The controlled sequence—retail, zero repack, minimal Zeke 2×, previous hybrid, safe 1×, Genesis2x, `a21one2x`, A21x42, A21x21, and the focused observer run—separates format acceptance, startup allocation/load behavior, and actual scene use. The current evidence supports a startup-path pass/fail distinction, not a universal record-count or byte threshold. Promoted A21 descriptor 19 was not observed in the focused rooftop trace.
 
 ## Reproduce the tooling checks
 
@@ -503,19 +583,21 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 
 ### RR — Really Readable rundown
 
-- **What happened:** A21x21 passed the observed opening route, but visual inspection shows the extra failing records belong to different content classes.
-- **What it means:** simple count bisection is no longer enough; requested-texture identity and scene coverage must be controlled.
-- **Why:** the pass set may contain textures the opening never loads, while the delta contains normal maps and environment surfaces that may become resident during startup.
-- **What the next test proves:** delta subgroup tests identify the startup-toxic requested record/group; later scene coverage proves whether the retained true-2× textures work when actually displayed.
+- **What happened:** the observer proved that promoted A21 descriptor 19 did not produce an exact upload hit in the focused rooftop run, while 30/31 retail Zeke descriptors supplied unique exact matches.
+- **What it means:** stop count-only A21 bisection. The next candidate must begin with a retail texture identity already proven in the scene.
+- **Why:** a successful boot cannot prove an unrequested texture is safe or visually improved. Exact candidate-hash appearance ties the changed bytes to the claimed scene.
+- **What the next test proves:** the smallest runtime-proven Zeke candidate can show whether one changed, actually used texture survives load, appears at upload, and renders correctly.
 
 1. Preserve `safe` as the known-good enhanced-1× profile and keep the separate retail launcher protected.
-2. Split the **42-minus-21 environment/normal-map delta** into targeted subgroups and test which subgroup changes the startup result in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
-3. Record exact descriptor indexes, strict 1.4.0 JSON preflight, chain growth, archive audit, foreground boundary, screenshot, log, and metrics for each subgroup.
-4. After isolating the startup-toxic requested record/group, run deliberate scene coverage for every promoted record retained in a passing profile.
-5. Call a texture gameplay-safe only after it is actually requested/rendered in coverage; revert immediately on a stall, visual defect, or memory regression.
+2. Pause count-only A21 bisection as recorded in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3#issuecomment-5368928300).
+3. In [issue #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11), choose one changed Zeke descriptor whose retail mip-prefix hash is already observed on the rooftop.
+4. Generate retail and candidate identities with `xpp-tool runtime-index`; do not commit or distribute the game-derived JSON or allowlist.
+5. Require strict validation, complete PSARC audit, foreground gameplay, the candidate rather than retail runtime hash, a matched screenshot, focused log, and metrics.
+6. Stop at the first load failure, visual defect, missing candidate identity, or memory regression; expand only after the one-record proof passes.
+7. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9) read-only until retail semantic and round-trip gates pass.
 
 ## Dev-log update standard
 
-Each material profile test should add its date, exact package selection, manifest hashes, PSARC sizes/hashes, foreground screenshot, runtime boundary reached, short matched performance sample, and keep/reject decision. Structural validity and runtime safety are separate claims and must be reported separately.
+Each material profile test should add its date, exact package selection, manifest hashes, PSARC sizes/hashes, foreground screenshot, runtime boundary reached, short matched performance sample, exact scene-identity result, and keep/reject decision. Structural validity, startup compatibility, and proven scene use are separate claims and must be reported separately. Game-derived JSON indexes and allowlists remain local evidence, not distributed payloads.
 
 Every new major result must also include an `RR — Really Readable rundown` answering what happened, what it means, why, and what the next test proves before the exact technical evidence.

@@ -9,9 +9,13 @@
 - [A21 startup-path isolation #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3)
 - [Audited profile pipeline #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4)
 - [Strict profile validator #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6)
+- [Runtime hash index #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8)
+- [Rigged-character research #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9)
+- [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
 - [Profile pipeline PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5)
 - [Strict validator PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7)
+- [Runtime-index PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository
