@@ -6,7 +6,7 @@ Last updated: **2026-08-21**
 
 The corrected tooling can produce XPP packages and PSARC install archives that the retail game consumes. The safe enhanced-1× profile reaches controllable rooftop gameplay, and the targeted `a21one2x` canary now proves that a true-2× descriptor resize can also reach gameplay.
 
-True-2× promotion is now a record-count residency experiment. One promoted record inside startup-resident `A21.xpp` passes the logo, opening comic, in-game cutscene, and reaches controllable gameplay; promoting the whole A21 package stalls at the logo. The failure is therefore a cumulative size/residency threshold, not a categorical rejection of resized descriptors or an invalid container.
+True-2× promotion is now a record-count residency experiment. One promoted record inside startup-resident `A21.xpp` reaches gameplay, while the 42 lowest-added-memory records and the whole A21 package both stall at the logo. The proven bracket is now **1 pass / 42 fail**, with **21 records** as the next midpoint. The failure is a cumulative size/residency threshold, not a categorical rejection of resized descriptors or an invalid container.
 
 ## Gameplay proof — safe 203-package enhanced-1× profile
 
@@ -123,6 +123,36 @@ RPCS3's stereo 48 kHz PipeWire stream remained active on the Steam Deck speaker.
 
 The writer's descriptor resize is accepted by the game. The one-record canary is the demonstrated lower bound for A21 true-2× residency, while whole-package A21 true 2× is the failing upper bound. The next step is to expand the promoted record count by bisection, retaining exact record indexes and the same foreground transition proof for each midpoint. That search is tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
 
+## A21 42-record midpoint — failure
+
+- Date: 2026-08-21
+- Selection: **42 A21 records with the lowest added true-2× memory cost**
+- Added uncompressed mip-chain bytes: **2,705,440**
+- A21 XPP size: **14,430,940 bytes**
+- XPP verification: **85 descriptors; 84 / 84 layout pairs valid**
+- install1 PSARC: **290,838,405 bytes**
+- install1 audit: **493 / 493 entries**, **30 replaced**, **463 unchanged**
+- install2: unchanged audited safe archive, **682,643,678 bytes**
+- Runtime result: remained at the inFAMOUS logo through approximately **6:00**
+- Decision: failing midpoint; immediately restored gameplay-proven `a21one2x`
+
+![A21 42-record midpoint still at the logo after six minutes](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-a21-42x2-foreground-logo-6m.png)
+
+At the six-minute gate, the main process was still active at approximately **255% CPU** with **1,512,124 KiB (1,476.7 MiB) RSS**. RPCS3's internal total-CPU samples during the final minute were `51.2, 45.1, 44.6, 44.7, 44.6, 44.2`, averaging **45.73%**. The same minute produced **86 flips over 59.726 seconds**, or **1.423 flips/s**, without visible progress past the logo.
+
+- Screenshot SHA-256: `340954252daa9448cd8c332936068e805d9f00c55758099a1cfac549697c2703`
+- [Compressed RPCS3 log](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-a21-42x2-rpcs3-6m.log.gz) SHA-256: `7aec4b027c93a27bfa323b8ff791e28ff327ff676416bfbaed1014ebe89f57c0`
+
+### Updated bracket
+
+| Bound | Promoted A21 records | Result |
+|---|---:|---|
+| Passing lower bound | **1** | Reaches controllable rooftop gameplay |
+| Failing upper bound | **42** | Logo stall through six minutes |
+| Next midpoint | **21** | Pending foreground test |
+
+This failure keeps the cumulative-residency diagnosis intact and cuts the search interval roughly in half. The next profile must use the 21 lowest-added-memory records while keeping the other 202 safe enhanced-1× packages, retail Zeke, and audited safe install2 unchanged. Work remains tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
+
 ## Format findings
 
 ### Descriptor pointers are payload-relative
@@ -177,6 +207,7 @@ Current package version: `1.2.0`; main merge: [`adcdd25`](https://github.com/deu
 | Zero repack | rebuilt retail content | rebuilt retail content | Reaches opening comic | Archive-writer control passed |
 | **Safe 1×** | **289,023,793** | **682,643,678** | **Reaches rooftop gameplay** | **Current reproducible profile** |
 | **A21 one-record 2×** | **289,023,811** | **682,643,678** | Descriptor 19 true 2×; reaches rooftop gameplay | **Accepted canary/lower bound** |
+| A21 42-record 2× | 290,838,405 | 682,643,678 | 42 lowest-added-memory records; logo stall through 6:00 | Failing upper bound |
 | Genesis 2× | 301,122,672 | 682,643,678 | Whole `A21.xpp` true 2×; logo stall through 6:00 | Rejected; bisect A21 records |
 | Previous hybrid | 305,079,063 | 715,722,022 | Stalls after opening | Rejected as gameplay profile |
 | Zeke 2× | 305,465,051 | 687,134,369 | Stalls after opening | Rejected |
@@ -186,7 +217,7 @@ Archive byte size is not a direct measure of resident texture memory because com
 
 ### Revised true-2× conclusion
 
-Earlier mixed-profile testing suggested the corrected Zeke package could reach gameplay. The controlled sequence—retail, zero repack, minimal Zeke 2×, previous hybrid, safe 1×, Genesis2x, and `a21one2x`—now separates format acceptance from cumulative residency. A single resized A21 descriptor passes while the whole enlarged package stalls. Whole-package startup promotions remain unsafe, but smaller true-2× subsets are viable.
+Earlier mixed-profile testing suggested the corrected Zeke package could reach gameplay. The controlled sequence—retail, zero repack, minimal Zeke 2×, previous hybrid, safe 1×, Genesis2x, `a21one2x`, and A21x42—now separates format acceptance from cumulative residency. A single resized A21 descriptor passes while 42 low-cost records and the whole enlarged package stall. Smaller true-2× subsets remain viable, but the passing threshold lies below 42 records for this ordering.
 
 ## Reproduce the tooling checks
 
@@ -239,7 +270,7 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 ## Next experiments
 
 1. Preserve `safe` as the known-good enhanced-1× profile and keep the separate retail launcher protected.
-2. Expand from accepted A21 descriptor index 19 by bisecting the remaining true-2× record count against the whole-package failing bound in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
+2. Test the **21 lowest-added-memory A21 records** as the next midpoint between the one-record pass and 42-record failure in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
 3. Record the exact included record indexes, XPP/PSARC size deltas, archive audit, foreground boundary, screenshot, and resource sample for every midpoint.
 4. Retain the largest subset that reaches controllable gameplay; revert immediately on a post-opening stall or memory regression.
 5. Revisit Zeke only with similarly small record selections and explicit resident-memory evidence.

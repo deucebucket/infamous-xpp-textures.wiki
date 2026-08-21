@@ -10,7 +10,7 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 ![A21 one-record true-2× canary in gameplay](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-a21-one2x-foreground-gameplay.png)
 
-The archive/container workflow is no longer the blocker. A zero-replacement PSARC rebuild, the safe enhanced-1× profile, and the one-record A21 true-2× canary all reach gameplay. Whole-package true-2× A21 and Zeke still stall despite valid audited archives, so the active investigation is the cumulative resident-size threshold inside each package.
+The archive/container workflow is no longer the blocker. A zero-replacement PSARC rebuild, the safe enhanced-1× profile, and the one-record A21 true-2× canary all reach gameplay. The 42-record A21 midpoint and whole-package A21 both stall despite valid audited archives, narrowing the active bracket to **1 record passing / 42 records failing**.
 
 ## Follow the work
 
@@ -28,6 +28,7 @@ The archive/container workflow is no longer the blocker. A zero-replacement PSAR
 | Zero repack | Rebuilt PSARC, retail payloads | Archive accepted; reaches opening comic |
 | **Safe 1×** | 203 enhanced 1× packages; retail Zeke | **Reaches controllable rooftop gameplay** |
 | **A21 one-record 2×** | 202 enhanced 1× packages; retail Zeke; A21 index 19 true 2× | **Reaches controllable rooftop gameplay; current canary** |
+| A21 42-record 2× | 42 lowest-added-memory A21 records at true 2× | Logo stall through 6:00; failing midpoint |
 | Zeke 2× | Retail-content repack plus true-2× Zeke | Stalls after opening; rejected |
 | Previous hybrid | Enhanced 1× globally plus true-2× Zeke | Stalls after opening; rejected |
 | Genesis 2× | 202 enhanced 1× packages; true-2× `A21.xpp`; retail Zeke | Stalled at the inFAMOUS logo through 6:00; rejected |
@@ -35,4 +36,4 @@ The archive/container workflow is no longer the blocker. A zero-replacement PSAR
 
 ## Next texture gate
 
-Keep the safe 1× profile as the protected control and `a21one2x` as the accepted true-2× lower bound. Expand the promoted A21 record count by bisection to find the largest subset that still reaches controllable gameplay, tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
+Keep the safe 1× profile as the protected control and `a21one2x` as the accepted true-2× lower bound. The current bracket is **1 pass / 42 fail**; test **21 records** next, tracked in [issue #3](https://github.com/deucebucket/infamous-xpp-textures/issues/3).
