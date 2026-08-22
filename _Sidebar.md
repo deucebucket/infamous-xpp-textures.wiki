@@ -14,6 +14,7 @@
 - [Character compatibility reports #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14)
 - [Exact topology draw binding #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18)
 - [RSX vertex descriptors #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20)
+- [Vertex numeric round trips #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22)
 - [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Host replacement bundles #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
@@ -24,6 +25,7 @@
 - [Character-report PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15)
 - [Draw-binding PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19)
 - [Vertex-descriptor PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21)
+- [Vertex-round-trip PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository

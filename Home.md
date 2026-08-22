@@ -1,25 +1,25 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-21**
+Last updated: **2026-08-22**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current result — visible Zeke draw and five raw attributes bound
+## Current result — three vertex arrays decode and round-trip exactly
 
-`xpp-tool` 1.9.0 connected one exact retail Zeke triangle list to the captured draw that consumed it. Version 2.0.0 then decoded that draw's active RSX vertex descriptors and bound all five raw attributes to exact captured memory extents. The foreground screenshot shows the positive-control frame: Zeke is visibly seated beside Cole.
-
-![Zeke visibly seated beside Cole in the captured rooftop frame](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260821-zeke-visible-rsx-draw.png)
-
-This proves a visible scene, an exact topology record, its draw command, and five structural vertex bindings. It does **not** prove which attribute means position, normal, UV, bone index, or skin weight.
+`xpp-tool` 2.1.0 decodes the supported numeric formats in three of the five raw RSX vertex attributes bound to the visible Zeke draw. It then encodes each array again and proves that the selected bytes are identical to the capture. The two `cmp32` attributes remain unsupported and fail closed.
 
 ### RR — Really Readable rundown
 
-- **What happened:** an automatic capture taken immediately after a texture replacement loaded contained **zero** exact Zeke topology matches. A separate manual capture taken while Zeke was visibly beside Cole contained the exact 24-triangle / 26-vertex record and the draw that used it.
-- **What it means:** “loaded or uploaded” and “visibly drawn in this frame” are different claims. The manual positive control closes the visible-draw gate; the automatic negative control prevents the earlier load event from being overstated.
-- **Why:** a texture upload can happen well before a character is submitted for drawing. Exact triangle-list identity plus the consuming draw command is the stronger model-visibility boundary.
-- **What the next test proves:** decoding the five raw attribute values and round-tripping them against the retail packed streams can assign semantics without guessing.
+- **What happened:** `float32`, `float16`, and `unorm8` readers decoded `attr0`, `attr9`, and `attr3`; each supported array encoded back to the exact selected capture bytes. Two independent local reports are byte-identical.
+- **What it means:** the numeric reader is reproducible for those three formats. It does **not** yet prove that any array is a position, normal, texture coordinate, bone index, or skin weight.
+- **Why:** a byte-exact decode/encode round trip catches endian, stride, component-count, and packing mistakes. Unsupported `cmp32` remains an explicit error instead of becoming guessed data.
+- **What the next test proves:** mathematical correlation against the three packed XPP streams can test whether a decoded array and a retail stream represent the same values. `attr0` is the first candidate, but its semantic label remains null until that comparison passes.
+
+No new screenshot accompanies this result. A screenshot cannot demonstrate an exact numeric round trip. The earlier rooftop image remains evidence for the prior visible-draw gate, not for the new decoder.
+
+Exact checkpoint: retail Zeke SHA-256 `c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c`; local capture **90,269,201 bytes**, SHA-256 `6f250c7665ed1c351c3ad5315f732e6a0bb53a709b2f0d6201363628dcd74191`; two local reports, each **21,588 bytes**, SHA-256 `bb9cf4664f61cd33917914ca8d3f43158349118ea84180cbecbbb0885b5d6de5`. The capture, reports, and game data remain outside Git.
 
 Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices**, 144-byte index SHA-256 `d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f`, location 0 address `0x00850400`, replay command **47,555**, method word `0x00041808` (`NV4097_SET_BEGIN_END`, offset `0x1808`), value `0`.
 
@@ -34,6 +34,7 @@ Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices
 - [Completed character-report issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) and [merged PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15)
 - [Completed draw-binding issue #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18) and [merged PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19)
 - [Completed vertex-descriptor issue #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20) and [merged PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21)
+- [Completed vertex-round-trip issue #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22) and [merged PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23)
 
 ## Host replacement bundles — xpp-tool 1.6.0
 
@@ -85,6 +86,6 @@ The one-record Zeke gate is complete. Next, identify what descriptor 1 visibly c
 - **What happened:** the tool can now read the parts of a retail Zeke model and an owned Fallout 76 model that are actually understood, prove their structural counts, and name every missing conversion contract.
 - **What it means:** the research has moved from a plan to a reproducible compatibility report. It has **not** produced an injectable model; `injection_authorized=false` is the correct result.
 - **Why:** a rigged model is geometry attached to bones through weights, palettes, transforms, materials, and wrappers. Matching a skeleton-shaped structure is not enough to preserve animation safely.
-- **What the next test proves:** decoding and hashing one complete retail character vertex stream before and after the game's decoder will establish the numeric rule and semantic binding needed for the first safe mapping step.
+- **What the next test proves:** mathematically correlating the newly decoded arrays with the three packed retail XPP streams will test the first semantic mapping. `attr0` is the starting candidate, but remains unlabeled until the relationship is proved.
 
 Owner-corpus proof stayed local: retail Zeke closes **16/16** topology contracts with **10,143 triangles**, **7,453 descriptor-local vertices**, and **48 packed streams**; the owned Fallout 76 Wanamingo NIF closes **97 blocks**, **2 shapes/skin instances**, and **84 unique bones**. Two report runs were byte-identical at **49,584 bytes**, SHA-256 `11c12d7d49985a9b83f8fc093ae89af8649764b79e449e93407e0343de804720`. No source asset or report bytes are published here.
