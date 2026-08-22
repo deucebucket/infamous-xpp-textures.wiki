@@ -38,25 +38,33 @@ Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices
 - [Open stream-correlation issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) and [merged stream-zero PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25)
 - [Completed `cmp32` issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26) and [merged PR #27](https://github.com/deucebucket/infamous-xpp-textures/pull/27)
 
-## Runtime research checkpoint — packed inputs reached bounded SPU writes
+## Runtime research checkpoint — three final arrays found inside one stable SPU output
 
-A disabled-by-default observer in a private RPCS3 fork saw all three packed-stream targets together twice at the same SPU input program point. Each complete set armed the next 32 output writes, producing two bounded windows for parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24).
+Parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) now has its first direct packed-input-to-final-byte bridge. Two independent bounded arms produced the same **560-byte** output, and three of the five already documented final RSX arrays appeared inside both copies at identical offsets.
 
-![Controllable rooftop gameplay during the SPU observer checkpoint](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-dma-gameplay.png)
+![Controllable rooftop gameplay during the exact-output checkpoint](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-output-gameplay.png)
 
-Screenshot: **1,691,621 bytes**, SHA-256 `fb7545dd0517b1949fcfc5e6c3d96a0dcd119d3f996b91d69a3566d5abf0bb6d`. It proves foreground reachability and control, not HD rendering, model replacement, semantic binding, or injection.
+Screenshot: **1,692,562 bytes**, SHA-256 `3584f3138c11e798b91fabe0c6c5ae7fbabe380570d4a3a28bb400f48d401161`. It proves foreground reachability and scene context, not HD rendering, replacement, semantic binding, or injection.
 
 ### RR — Really Readable rundown
 
-- **What happened:** three exact inputs totaling **283 bytes** produced **64 capped input matches** across five workers. Two same-worker / same-input-point complete sets each captured **32** later writes.
-- **What it means:** issue #24 now has two small output windows to correlate instead of an unbounded set of game writes. A complete set is still not proved to be one single SPU job.
-- **Why:** the windows contain **64 outputs / 171,840 bytes / 58 distinct hashes / 29 sizes**. None exactly matches any of the five known final RSX array hashes, so no output or semantic binding is claimed.
-- **What the next test proves:** address-range and timing correlation can determine whether one write or list element contributes to a captured RSX array, without publishing guest addresses.
+- **What happened:** the same 560-byte result repeated in two independent output arms. The **324-byte** final array begins at offset **0**; the two **212-byte** final arrays begin at offsets **336** and **340**.
+- **What it means:** the research can now draw a direct byte-exact line from the observed packed-input boundary to **3 / 5** final arrays. The overlapping 336/340 views reproduce the prior stride-8 interleaved layout.
+- **Why this is not finished:** the **264-byte** and **268-byte** arrays are missing, same-run output-to-draw consumption is not independently proved, and exact bytes do not name position, normal, tangent, texture coordinate, joint, or weight roles. Injection remains false.
+- **What the next test proves:** a bounded search for the two missing arrays, followed by same-run range and timing correlation, can test whether the stable output feeds the selected draw without publishing transfer destinations.
 
-- [Public aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-dma-summary.txt): **2,137 bytes**, SHA-256 `afb82c786c7e0280637146e954cb6413ef116897f63eeb750dedfb1d5940938f`
-- [Descriptive metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-dma-metrics.csv): **698 bytes**, SHA-256 `6ebbae4194d04efc37d6bdbf3e363ad3138aae45a86fa2edded2b2616fb5565d`
+| Contained array | Bytes | Offset | SHA-256 |
+|---|---:|---:|---|
+| Final array 1 | **324** | **0** | `30b2bec0d2991e04a7e9b62bd178fda808e301d615bc8ea56d55bbd7e5289baf` |
+| Final array 2 | **212** | **336** | `364d51ec28c50069380cfa206e72f18ac7b566d524a422bedea8da75d6da5bee` |
+| Final array 3 | **212** | **340** | `be8f55005ccf8cf43051c77e4260a174e4681c6066802c204f74a78b039a14b1` |
 
-No focused trace, target blob, guest address, game data, or private source link is published. The metrics describe this diagnostic run only and are not a performance comparison.
+Full 560-byte output SHA-256: `037553b543866e268a9b183047557d50f5560ebc101f5b420ad0125cf0acf7be`. Both independent copies contained all three arrays, producing **six exact match records**.
+
+- [Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-output-summary.txt): **2,485 bytes**, SHA-256 `f29f85dda916824a252b1fc081d300d0e403ef475917ce8f9a75ec578d965a8f`
+- [Descriptive metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-output-metrics.csv): **695 bytes**, SHA-256 `b4cccedf3e1c7b8feb1d3b6f12a59713bd006ef631ff88e1fca072da41ee2148`
+
+No focused trace, transfer destination, target blob, captured output payload, game data, or private source link is published. The metrics are descriptive only: **13.373 mean / 13.440 median FPS**, **444.7% mean process CPU**, **1,768,785.6 KiB mean RSS**, and **14.689 W mean slowPPT**. `xpp-tool` remains **2.3.0** with **5 / 5** numeric round trips; semantic, export, and injection gates remain false.
 
 ## Host replacement bundles — xpp-tool 1.6.0
 

@@ -1,0 +1,46 @@
+inFAMOUS 1 packed-stream correlation — public aggregate checkpoint
+Date: 2026-08-22 America/Chicago
+Tracking: deucebucket/infamous-xpp-textures issue #24 remains open
+
+What is proved
+- Two independent bounded runtime arms produced the same sequence-3 output.
+- Full output: 560 bytes.
+- Full output SHA-256: 037553b543866e268a9b183047557d50f5560ebc101f5b420ad0125cf0acf7be.
+- Both copies contained the same three already documented final RSX arrays at the same offsets.
+- Offset 0: 324 bytes, SHA-256 30b2bec0d2991e04a7e9b62bd178fda808e301d615bc8ea56d55bbd7e5289baf.
+- Offset 336: 212 bytes, SHA-256 364d51ec28c50069380cfa206e72f18ac7b566d524a422bedea8da75d6da5bee.
+- Offset 340: 212 bytes, SHA-256 be8f55005ccf8cf43051c77e4260a174e4681c6066802c204f74a78b039a14b1.
+- Offsets 336 and 340 overlap by design, matching the prior stride-8 interleaved layout.
+- Repetition produced six exact containment records: three targets in each of two outputs.
+- This is the first direct packed-input-to-final-byte bridge for 3 of 5 arrays.
+
+What remains open
+- The 264-byte and 268-byte final arrays were not found intact in the bounded windows.
+- Same-run transfer-destination-to-draw consumption has not been independently proved.
+- Position, normal, tangent, texture-coordinate, joint, and weight meanings remain unassigned.
+- Replacement and injection remain false.
+- xpp-tool remains version 2.3.0; all five numeric round trips remain complete and unchanged.
+
+Foreground boundary
+- The instrumented run reached controllable rooftop gameplay with Cole, Zeke, HUD, minimap, and tutorial prompt.
+- The screenshot proves reachability and scene context, not HD rendering or replacement.
+- Teardown was clean and left no emulator process.
+
+Ten-sample descriptive snapshot
+- Mean process CPU: 444.7 percent.
+- Mean RSS: 1,768,785.6 KiB.
+- Mean GPU busy: 70.0 percent; three instantaneous zero samples make this unsuitable as an occupancy average.
+- Mean slowPPT: 14.689 W.
+- Mean FPS: 13.373.
+- Median FPS: 13.440.
+- FPS range: 11.67 to 14.37.
+- This is not a controlled performance comparison.
+
+Next gate
+- Search a separately bounded neighborhood for the two missing arrays.
+- Correlate output range and timing with the selected draw in the same run.
+- Keep semantics and injection false until the relationship is exact and repeatable.
+
+Publication boundary
+- Aggregate metadata only.
+- No focused trace, transfer destination, local target blob, captured output payload, or game data is published.
