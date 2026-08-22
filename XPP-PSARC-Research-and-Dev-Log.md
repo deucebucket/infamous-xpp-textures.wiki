@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. A subsequent visible-frame test now rejects the tracked 324-byte lineage range as visible character positions: four bounded 27-component mutations produced three normal Cole frames. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame consumer census has now reduced the search to two exact candidates. The repeated 128-vertex identity is the first candidate for a separate bounded canary, but neither candidate has a character label. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -16,6 +16,59 @@ A later runtime checkpoint follows the exact SPU output ranges into bounded RSX 
 - **What it means:** every active vertex tab can be turned into numbers and returned to the exact captured bytes. The numbers' model meanings remain unknown.
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
+
+## 2026-08-22 — Parent issue #24: visible-frame census found two consumer identities
+
+This sanitized checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. Its success condition was a bounded, screenshot-linked list of aggregate index/vertex identities from real visible gameplay, with no payload bytes or guest-memory changes.
+
+The gate passed: three completed flips yielded three entries and two identities.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The default-off runtime census waited **123 seconds**, then recorded completed flip IDs **3641, 3642, and 3643** while Cole and Zeke were visible in controllable rooftop gameplay. A **flip** is a completed frame sent for display. The census requested three screenshots; adjacent requests coalesced at presentation, so two distinct PNGs were saved. Frame 1 contained one consumer identity. Frames 2 and 3 contained the same second identity byte-for-byte.
+
+#### What does it mean?
+
+The search has moved from upstream source lineage to consumers observed in the actual visible frames. Two exact candidate families replace the earlier millions-of-draw search space. The repeated **128-vertex** consumer is ranked first because its vertex, index, and descriptor identities remained stable across two consecutive frames.
+
+#### Why is neither candidate called Cole or Zeke?
+
+The screenshots prove that Cole and Zeke were visible when the census ran, but each frame contains many draws. Aggregate identity and repetition do not reveal which visible object a candidate renders. Semantic ownership remains unknown until a bounded mutation causes an attributable visual change.
+
+#### What will the next test prove?
+
+A strict temporary-upload-copy canary will select the repeated candidate by exact vertex, index, descriptor, size, format, and title gates. A short automatic-screenshot window can prove or reject its link to a visible object. If it is silent, the same bounded test moves to the frame-1 candidate.
+
+### Exact aggregate identities
+
+| Flip / frame | Vertex identity | Index identity | Descriptor | Status |
+|---|---|---|---|---|
+| 3641 / 1 | `ea1c624059e88598043b44e5436abcc534135b9623b4427cdb510bca0d4d3d96`; **1,472 bytes / 92 vertices / stride 16 / attr mask `0x0101` / main memory** | `20a6b9622523f9d95daf7956a88e7bcc3e65d98b4e8321731d2657efcbd67199`; **312 bytes / 156 indices** | `4d44aca66b3131afe144e653e22d33404566dc8cb47addb0df731b3cf4ba1ad2` | Unique candidate |
+| 3642 / 2 | `ae8111c39d39ad6374e9dd1ec501aaa9863b03b32fdeed177a03b383eea7653d`; **1,536 bytes / 128 vertices / stride 12 / attr mask `0x0001` / local memory** | `e8d4f61335094f6c1c9174250c1511f72e811b647422fa2636f9d51913e5a538`; **420 bytes / 210 indices** | `e22764573650cd1da094728a1232ac4169c342627b256cd18041600c15a849b8` | Repeated candidate, first occurrence |
+| 3643 / 3 | Same exact vertex identity | Same exact index identity | Same exact descriptor | Repeated candidate, second occurrence |
+
+Both candidates are indexed float32×3 position-shaped consumers. That format does not identify object ownership or authorize model injection.
+
+### Screenshot-linked foreground proof
+
+![Census screenshot 1 shows controllable Cole/Zeke gameplay](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-census-frame1.png)
+
+![Census screenshot 2 shows the adjacent visible gameplay frame](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-census-frame2.png)
+
+Screenshot 1: **1,694,262 bytes**, SHA-256 `39b6e932cb427f652d556a00f03513e8943e0969008620e77c843b2ae33045b9`. Screenshot 2: **1,694,363 bytes**, SHA-256 `19d3bbdd27bffb0003c4dbc87676a4b6e31a0fbe4175112f1320872dcbd4bf54`. Both show Cole, Zeke, HUD, and tutorial text. They prove scene linkage and reachability, not which candidate draws which character.
+
+### Sanitized evidence
+
+- [Aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-census-summary.txt): **2,597 bytes**, SHA-256 `4dbada814f29e561875ffc56a8a00d3dd1e9a53e12966a3cf20a353a650ebd55`
+- [Runtime bounds](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-census-bounds.tsv): **106 bytes**, SHA-256 `22b61250107db7ef8c4d5a34790155ec494a1756dfbf973f84dd73fdc142120f`
+- [Sanitized census log](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-census-sanitized.log): **2,531 bytes**, SHA-256 `885d0c3bd7dac4bfa015e21eca5194373cae9f087c848623275b3ebf46384458`
+- [Metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-census-metrics.csv): **729 bytes**, SHA-256 `144c58bee7eb5591b2c31339c06927586d560bfead4ae58241da265d88beb6e2`
+
+Final ten gameplay samples: **26.838 mean / 27.215 median FPS**, **423.7% mean CPU**, **1,810,068.8 KiB mean RSS**, **80.0% mean coarse GPU busy**, and **14.626 W mean slowPPT**. Audio was active at **48 kHz, 16-bit, stereo**. These metrics are descriptive; no performance gain is claimed.
+
+The runtime census was private-fork-only, default-off, and read-only. No upstream submission was made. No runtime address, private source detail, path, filename, raw trace, payload byte, game data, or guest-memory modification is published. Fatal/assert markers were zero, and exact teardown left no emulator process. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, and injection remain false.
 
 ## 2026-08-22 — Parent issue #24: tracked 324-byte visible-position hypothesis rejected
 

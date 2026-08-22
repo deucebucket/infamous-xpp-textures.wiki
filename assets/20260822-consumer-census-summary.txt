@@ -1,0 +1,48 @@
+inFAMOUS 1 visible-frame consumer census checkpoint
+Date: 2026-08-22
+
+Scope
+- Sanitized aggregate evidence for open packed-stream correlation issue #24.
+- No runtime address, private implementation detail, filename, path, payload, or game data is included.
+- xpp-tool remains 2.3.0; decoded semantics, export, and injection remain false.
+
+Result
+- Completed flip IDs: 3641, 3642, 3643.
+- Census entries: 3.
+- Unique index/vertex consumer identities: 2.
+- Screenshot requests: 3.
+- Distinct screenshots saved: 2; adjacent requests coalesced at presentation.
+- Both screenshots: controllable rooftop gameplay with Cole and Zeke visible, HUD and tutorial text rendered.
+- Guest-memory modifications: 0.
+- Fatal/assertion markers: 0.
+- Exact process teardown completed; no emulator remained.
+
+Candidate 1 — frame 1
+- Vertex SHA-256: ea1c624059e88598043b44e5436abcc534135b9623b4427cdb510bca0d4d3d96.
+- Vertex shape: 1,472 bytes; 92 vertices; float32x3 candidate; stride 16; attribute mask 0x0101; main memory.
+- Index SHA-256: 20a6b9622523f9d95daf7956a88e7bcc3e65d98b4e8321731d2657efcbd67199.
+- Index shape: 312 bytes; 156 indices.
+- Descriptor SHA-256: 4d44aca66b3131afe144e653e22d33404566dc8cb47addb0df731b3cf4ba1ad2.
+
+Candidate 2 — frames 2 and 3
+- Vertex SHA-256: ae8111c39d39ad6374e9dd1ec501aaa9863b03b32fdeed177a03b383eea7653d.
+- Vertex shape: 1,536 bytes; 128 vertices; float32x3 candidate; stride 12; attribute mask 0x0001; local memory.
+- Index SHA-256: e8d4f61335094f6c1c9174250c1511f72e811b647422fa2636f9d51913e5a538.
+- Index shape: 420 bytes; 210 indices.
+- Descriptor SHA-256: e22764573650cd1da094728a1232ac4169c342627b256cd18041600c15a849b8.
+- Repeated byte-identically in two consecutive frames.
+
+RR — Really Readable rundown
+What happened: Three screenshot-linked flips reduced the visible-frame search to two exact consumer identities.
+What it means: The repeated 128-vertex identity is the strongest first canary target because it appeared unchanged in frames 2 and 3.
+Why: Direct frame consumption is stronger evidence than upstream source lineage, but it still does not identify which visible object the consumer renders.
+What the next test proves: A strict temporary-copy canary can test the repeated identity first; an attributable screenshot change is required before assigning a character or mesh label.
+
+Metrics
+- Final ten FPS: 26.838 mean / 27.215 median.
+- Process CPU: 423.7% mean.
+- RSS: 1,810,068.8 KiB mean.
+- Coarse GPU busy: 80.0% mean.
+- slowPPT: 14.626 W mean.
+- Audio: 48 kHz, 16-bit, stereo.
+- Metrics are descriptive; no performance improvement is claimed.

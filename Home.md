@@ -6,7 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime result — the tracked 324-byte range is not visible character positions
+## Current runtime result — visible frames reduced the search to two consumers
+
+The latest checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) recorded three consecutive completed flips during real Cole/Zeke rooftop gameplay. Three entries collapsed to two exact index/vertex consumer identities; a 128-vertex identity repeated unchanged in frames 2 and 3.
+
+![Screenshot-linked census frame with Cole and Zeke visible](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-census-frame1.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** flips **3641–3643** completed with one census entry each. Three screenshot requests produced two saved files because adjacent requests coalesced at presentation.
+- **What it means:** the model search now has two consumers taken directly from visible frames instead of an upstream source-lineage guess. The repeated 128-vertex identity is the strongest first canary target.
+- **Why this is not character identification:** both Cole and Zeke—and other scene objects—are visible. A repeated consumer proves stability, not which object it draws.
+- **What the next test proves:** a strict hash-gated temporary-copy canary can target the repeated identity first. Only an attributable screenshot change can assign a character or mesh label.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-census-summary.txt): **2,597 bytes**, SHA-256 `4dbada814f29e561875ffc56a8a00d3dd1e9a53e12966a3cf20a353a650ebd55`. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+
+## Prior runtime result — the tracked 324-byte range is not visible character positions
 
 The latest bounded checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) tested the tracked lineage range while characters were actually visible. A four-draw window produced three normal Cole frames after all 27 candidate Z components were changed in each temporary upload copy.
 
