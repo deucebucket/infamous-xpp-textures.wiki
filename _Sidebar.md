@@ -16,6 +16,7 @@
 - [RSX vertex descriptors #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20)
 - [Vertex numeric round trips #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22)
 - [Packed-stream correlation #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24)
+- [`cmp32` numeric round trips #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26)
 - [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Host replacement bundles #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
@@ -28,6 +29,7 @@
 - [Vertex-descriptor PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21)
 - [Vertex-round-trip PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23)
 - [Stream-zero binding PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25)
+- [`cmp32` decoder PR #27](https://github.com/deucebucket/infamous-xpp-textures/pull/27)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository
