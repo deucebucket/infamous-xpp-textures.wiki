@@ -1,0 +1,62 @@
+inFAMOUS 1 visible attribute-0 format inventory — sanitized summary
+Date: 2026-08-22
+
+Question
+What bounded attribute-0 shapes were active in the visible Zeke scene but
+excluded by the existing float32x3/stride/frequency filter?
+
+Accepted result
+Five foreground frames contained 8,565 bounded attribute-0 draws. The existing
+path accepted 8,431 float32x3 identity candidates and emitted five frame-local
+identities. The excluded-format path saw 134 candidates and emitted all 134.
+Independent replay found zero exact-shape occurrence-ordinal mismatches.
+
+Frame 1 was partial and contained 6 excluded occurrences. Full frames 2–5 each
+contained 32. No per-frame or total cap truncated the result.
+
+Every excluded record was half-float3: three 16-bit floating-point components,
+zero frequency, and matching array/block strides of 6, 10, or 16 bytes.
+
+Strongest repeated exact shapes across the five frames:
+20 half-float3, stride 6,  range 0+366, location class 0
+20 half-float3, stride 16, range 0+376, location class 0
+20 half-float3, stride 10, range 0+216, location class 0
+16 half-float3, stride 10, range 0+685, location class 0
+ 8 half-float3, stride 6,  range 0+518, location class 1
+ 8 half-float3, stride 10, range 0+235, location class 1
+
+Truth boundary
+Proven: this visible scene's excluded format pool is exactly half-float3 with
+6-, 10-, or 16-byte strides under the bounded inventory contract.
+
+Unknown: which shape belongs to Zeke or any other visible object, and whether a
+shape stores positions, normals, skinning values, or another attribute. A
+6-byte stride can hold three half-floats; 10 and 16 bytes can include that
+vector plus another interleaved field or padding. Structure alone does not
+assign semantics.
+
+Scene and metrics
+The accepted 1280x720 foreground screenshot visibly contains normal Zeke.
+PipeWire was active in stereo at 48 kHz. Twenty-seven startup-and-scene samples
+measured 26.116 mean / 29.940 median FPS, range 11.330–33.030; 381.556% mean /
+359.000% median CPU; 1,505,346.815 KiB mean / 1,497,988 KiB median RSS;
+30.296% mean / 0% median coarse GPU busy; and 14.965 W mean / 15.034 W median
+slowPPT. These metrics describe diagnostic reachability, not performance.
+
+Next gate
+Run a half-float3-specific read-only identity census that binds stable shapes
+to bounded vertex/index/descriptor identities. Compare those identities with
+the proven visible-Zeke topology before any mutation.
+
+Future cross-build profile
+An immutable owner-supplied NPUA80480 v1.00 reference can later serve as a
+separate cross-build profile. It was not used by this test. Renderer-critical
+content remains packed in two PSARCs and there are no loose XPP/XPPS files, so
+the reference is a comparison oracle rather than loose-file injection proof.
+Cross-release names or addresses require explicit reviewed mapping.
+
+Public research state
+No raw runtime log, source history, local path, guest address, program data,
+payload, game/reference bytes, executable or archive identity, or license data
+is included. xpp-tool remains 2.3.0. Parent issue #24 remains open. Decoded
+semantics, export, injection, and payload serialization remain false.

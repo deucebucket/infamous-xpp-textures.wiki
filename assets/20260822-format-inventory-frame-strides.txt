@@ -1,0 +1,13 @@
+frame_sequence=1 array_stride=6 6
+frame_sequence=2 array_stride=10 11
+frame_sequence=2 array_stride=16 6
+frame_sequence=2 array_stride=6 15
+frame_sequence=3 array_stride=10 11
+frame_sequence=3 array_stride=16 6
+frame_sequence=3 array_stride=6 15
+frame_sequence=4 array_stride=10 11
+frame_sequence=4 array_stride=16 6
+frame_sequence=4 array_stride=6 15
+frame_sequence=5 array_stride=10 11
+frame_sequence=5 array_stride=16 6
+frame_sequence=5 array_stride=6 15

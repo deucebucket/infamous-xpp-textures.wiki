@@ -1,0 +1,15 @@
+20 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=0 range_count=366 memory_location=0
+20 type=3 components=3 array_stride=16 block_stride=16 frequency=0 range_first=0 range_count=376 memory_location=0
+20 type=3 components=3 array_stride=10 block_stride=10 frequency=0 range_first=0 range_count=216 memory_location=0
+16 type=3 components=3 array_stride=10 block_stride=10 frequency=0 range_first=0 range_count=685 memory_location=0
+8 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=0 range_count=518 memory_location=1
+8 type=3 components=3 array_stride=10 block_stride=10 frequency=0 range_first=0 range_count=235 memory_location=1
+5 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=6 range_count=365 memory_location=1
+5 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=22 range_count=255 memory_location=1
+5 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=0 range_count=439 memory_location=1
+5 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=0 range_count=338 memory_location=1
+5 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=0 range_count=312 memory_location=1
+5 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=0 range_count=291 memory_location=1
+4 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=6 range_count=433 memory_location=1
+4 type=3 components=3 array_stride=6 block_stride=6 frequency=0 range_first=0 range_count=191 memory_location=1
+4 type=3 components=3 array_stride=16 block_stride=16 frequency=0 range_first=0 range_count=16 memory_location=1

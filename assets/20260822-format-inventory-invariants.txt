@@ -1,0 +1,2 @@
+rows=134 mismatches=0 exact_shape_occurrence_ok=1
+frames=5 frame_candidates=134 frame_entries=134 frame_mismatches=0 total_candidates=134 total_entries=134 total_ok=1

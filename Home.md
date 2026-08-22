@@ -6,7 +6,24 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime result — tested context does not split the 60-position use
+## Current runtime result — excluded visible formats are a bounded half-float3 pool
+
+The latest sanitized checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) inventories every bounded attribute-0 block rejected by the old float32×3 gate in the accepted visible-Zeke scene.
+
+![Accepted format inventory visibly covers Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-foreground.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** five frames contained **8,565 bounded attribute-0 draws**. The existing path accepted **8,431** float32×3 candidates; the excluded path emitted **134 / 134** shape records with zero exact-shape ordinal mismatches.
+- **What it means:** every excluded record was **half-float3** with zero frequency and matching **6-, 10-, or 16-byte strides**. The “other format” pool is now an exact family.
+- **Why this is not model proof:** the screenshot proves visible Zeke scene coverage, not ownership or position/normal/skinning semantics. A three-number shape can serve several roles.
+- **What the next test proves:** bind stable half-float3 shapes to exact vertex/index/descriptor identities, then compare them with the proven visible-Zeke topology before any mutation.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-summary.txt): **3,162 bytes**, SHA-256 `50dcb543b6cb868e99645635cca9d24bf5e10d7787c0f3cb75e3ccc220b1002d`. No mutation, performance improvement, HD result, or model ownership is claimed. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+
+## Prior runtime result — tested context does not split the 60-position use
+
+**Resolved next gate:** the format inventory found exactly 134 half-float3 records in the accepted scene. The next step is read-only identity binding inside that family.
 
 The latest checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) tested whether the repeated 60-position identity splits under shader/transform context. It does not: every eligible use inside a frame shared the same tested context.
 

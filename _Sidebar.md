@@ -2,7 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
-- [Latest: visible-context census](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-context-census-rejects-the-later-context-hypothesis)
+- [Latest: visible format inventory](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-visible-format-inventory-finds-a-half-float3-pool)
 
 ## Tracking
 

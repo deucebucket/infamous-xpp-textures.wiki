@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses. The new context census now rejects the idea that a later 60-position use differs by the tested shader or transform context. The next gate is read-only inventory of attribute-0 formats rejected before float32×3, not another 60-position canary. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses, and the context census rejected a later shader/transform split for the 60-slot identity. The new format inventory now proves every bounded attribute-0 record excluded before float32×3 in the accepted scene is half-float3 with a 6-, 10-, or 16-byte stride. The next gate is half-float3 identity binding, not another 60-position canary. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -17,9 +17,72 @@ A later runtime checkpoint follows the exact SPU output ranges into bounded RSX 
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
 
+## 2026-08-22 — Parent issue #24: visible format inventory finds a half-float3 pool
+
+This sanitized runtime checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. Its success condition was complete, bounded accounting of every active attribute-0 block rejected by the existing float32×3 identity gate while Zeke was visibly present.
+
+The inventory completed exactly.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Five frames contained **8,565 bounded attribute-0 draws**. The existing path accepted **8,431 float32×3 identity candidates** and emitted five frame-local identities. The excluded-format path saw **134 candidates** and emitted all **134**. Independent replay found **zero exact-shape occurrence-ordinal mismatches**.
+
+#### What does it mean?
+
+Every excluded record was **half-float3**: three 16-bit floating-point components, zero frequency, and matching array/block strides of **6, 10, or 16 bytes**. The missing pool is no longer an undefined set of “other formats”; it is a small structural family.
+
+#### Why is this not Zeke or position proof?
+
+**Proven:** the half-float3 shapes were active in a screenshot-linked scene with visible Zeke. **Unknown:** which shape belongs to Zeke or any other object, and whether it stores positions, normals, skinning values, or another attribute. A 6-byte stride can hold three half-floats; 10 and 16 bytes can also contain another interleaved field or padding. Shape alone cannot name the data.
+
+#### What will the next test prove?
+
+Run a half-float3-specific read-only identity census that joins stable shape, bounded vertex/index data, and descriptor identity. Compare that exact evidence with the proven visible-Zeke topology draw. Only a scene-stable identity match may earn a one-record canary.
+
+### Exact accepted evidence
+
+Frame 1 was partial and contained **6** excluded occurrences. Full frames 2–5 each contained **32**. No per-frame or total cap truncated the inventory.
+
+| Repeated occurrences | Exact shape |
+|---:|---|
+| **20** | half-float3, stride 6, range 0+366, location class 0 |
+| **20** | half-float3, stride 16, range 0+376, location class 0 |
+| **20** | half-float3, stride 10, range 0+216, location class 0 |
+| **16** | half-float3, stride 10, range 0+685, location class 0 |
+| **8** | half-float3, stride 6, range 0+518, location class 1 |
+| **8** | half-float3, stride 10, range 0+235, location class 1 |
+
+- [Exact shape counts](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-shapes.txt): **1,694 bytes**, SHA-256 `0edee719ec8036a2c27b28af9f7f2c20ecbd5cb0c3cf8ec3b4a0c51b8e8ea14f`
+- [Per-frame stride counts](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-frame-strides.txt): **458 bytes**, SHA-256 `cbb4472b822d8bd12727200b22e00d5e6c151cc319965adca63afeacf13ae7e0`
+- [Invariant replay](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-invariants.txt): **167 bytes**, SHA-256 `155144733d2e7dca2cc316f02f61a8ef7e9d31029744e0e67401f8132b10f9ba`
+
+No excluded payload, content hash, guest address, register, program, or guest-memory byte is present. Guest memory was untouched. The public evidence records shapes and aggregate counts only.
+
+### Foreground scene and descriptive metrics
+
+![Accepted foreground inventory with normal visible Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-foreground.png)
+
+Screenshot: **1,236,066 bytes**, SHA-256 `e66ea7e0dab1e7086b332901ded95ef8ac07bdc44304b907f5f2218316f2ee3e`. It proves scene coverage, not HD rendering, model ownership, or injection. Audio was active in stereo at **48 kHz**.
+
+The 27 startup-and-scene samples measured **26.116 mean / 29.940 median FPS**, range **11.330–33.030**; **381.556% mean / 359.000% median CPU**; **1,505,346.815 KiB mean / 1,497,988 KiB median RSS**; **30.296% mean / 0% median coarse GPU busy**; and **14.965 W mean / 15.034 W median slowPPT**. These measurements describe diagnostic reachability, not a performance comparison.
+
+- [Metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-metrics.csv): **983 bytes**, SHA-256 `53ba085d723f5527d8455a7aece3f95355822e61b169b83248e75017e711f3d0`
+- [Metrics summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-metrics-summary.txt): **275 bytes**, SHA-256 `bbfea9c047ad023f2a56c7425fb87610ff1e253b617100c41aa154e868a2433c`
+- [Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-summary.txt): **3,162 bytes**, SHA-256 `50dcb543b6cb868e99645635cca9d24bf5e10d7787c0f3cb75e3ccc220b1002d`
+
+### Future NPUA80480 cross-build profile
+
+An immutable owner-supplied **NPUA80480 v1.00** reference can later serve as a separate cross-build comparison profile. It was not used by this runtime test and remains outside the live profile. Renderer-critical content is still packed in two PSARCs, with no loose XPP/XPPS files, so it is not automatic loose-file injection. BCUS98119 remains the primary native render authority; cross-release names or addresses require explicit reviewed mapping.
+
+No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
+
 ## 2026-08-22 — Parent issue #24: context census rejects the later-context hypothesis
 
 This sanitized runtime checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. It tests the leading explanation left by the occurrence counters: whether a later use of the stable 60-position identity has a different shader or transform context and could therefore be visible Zeke.
+
+> **Resolved next gate:** the format inventory found exactly 134 half-float3 records in the accepted scene. The next gate is exact identity binding inside that family.
 
 It did not.
 

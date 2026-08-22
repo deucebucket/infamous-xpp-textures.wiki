@@ -1,0 +1,14 @@
+samples=27
+fps_mean=26.116
+fps_min=11.330
+fps_max=33.030
+cpu_mean=381.556
+rss_mean_kib=1505346.815
+gpu_mean=30.296
+ppt_mean_w=14.965
+fps_median=29.940
+cpu_median=359.000
+rss_median_kib=1497988.000
+gpu_median=0.000
+ppt_median_w=15.034
+audio=RPCS3 active stereo S16LE 48000 Hz
