@@ -6,20 +6,37 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime result — 9,551 eligible occurrences collapsed to five entries
+## Current runtime result — tested context does not split the 60-position use
 
-The latest checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) proves the old census filters saw thousands of compatible uses. Its per-frame identity key reduced roughly 1,910 occurrences to one emitted entry.
+The latest checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) tested whether the repeated 60-position identity splits under shader/transform context. It does not: every eligible use inside a frame shared the same tested context.
+
+![Foreground context census visibly covers Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-context-census-foreground.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** five frames accepted **8,756 eligible occurrences** but emitted one context each: **1048/1, 1930/1, 1925/1, 1926/1, and 1927/1**. Every repeated use shared its frame's vertex-program, fragment-register, and transform-constant identities.
+- **What it means:** the idea that visible Zeke is a later use under a different tested shader or transform context is rejected for this 60-position identity.
+- **Why the conclusion is narrow:** every entry was occurrence 1 and the 512-entry cap never truncated a frame. The screenshot visibly covers Zeke, but the upload's object/pass ownership remains **unknown**.
+- **What the next test proves:** stop canarying this identity and inventory attribute-0 formats rejected before float32×3—type, components, stride, frequency, and range—before selecting another bounded target.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-context-census-summary.txt): **2,836 bytes**, SHA-256 `7d008162d2dd98da93303018371f367c5e9705b3458a6453da64346413946ff9`. No mutation, performance improvement, or HD result is claimed. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+
+## Prior result — occurrence deduplication exposed the context question
+
+**Correction from the context census:** all repeated 60-position uses inside a frame share the tested vertex-program, fragment-register, and transform-constant context. The later-different-context Zeke hypothesis is rejected for this identity.
+
+The prior checkpoint proved the old census filters saw thousands of compatible uses. Its per-frame identity key reduced roughly 1,910 occurrences to one emitted entry.
 
 ![Coverage census shows normal Zeke in the exact 2:28 window](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-coverage-foreground.png)
 
 ### RR — Really Readable rundown
 
-- **What happened:** five frames contained **9,551 eligible float32×3 occurrences** but only **five emitted entries**. Per-frame candidate/entry counts were **1910/1, 1910/1, 1910/1, 1909/1, and 1912/1**.
-- **What it means:** the one-candidate-per-frame result was a deduplication artifact, not a narrow-filter failure. The key hid **9,546 later uses** of the same identity.
-- **Why this revises the canary result:** the earlier canary changed the first matching occurrence per flip. A later use may draw visible Zeke under different context, but that is an **inference**; ownership remains unknown.
-- **What the next test proves:** add bounded occurrence ordinal plus stable program/transform context. Do not mutate all uses and do not raise memory limits.
+- **What happened:** five frames contained **9,551 eligible float32×3 occurrences** but only five emitted identities.
+- **What it means:** the prior first-use canary did not cover every later occurrence sharing the identity.
+- **Why:** exact vertex, index, and descriptor identity collapsed **9,546** later occurrences.
+- **What the next test proved:** the follow-up context census found no within-frame program/transform split for the 60-position identity, so the search now moves to read-only inventory of other attribute-0 formats.
 
-[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-occurrence-summary.txt): **3,246 bytes**, SHA-256 `728b2f37ad492bbb5dd885b3966351f347ccc6907d944c073dca9d28f13e57fa`. No mutation, performance improvement, or HD result is claimed. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+[Prior sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-occurrence-summary.txt): **3,246 bytes**, SHA-256 `728b2f37ad492bbb5dd885b3966351f347ccc6907d944c073dca9d28f13e57fa`.
 
 ## Prior result — all 325 slots of the first matching occurrence covered
 

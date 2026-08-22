@@ -2,7 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
-- [Latest: census occurrence coverage](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-census-dedup-hid-9546-later-occurrences)
+- [Latest: visible-context census](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-context-census-rejects-the-later-context-hypothesis)
 
 ## Tracking
 

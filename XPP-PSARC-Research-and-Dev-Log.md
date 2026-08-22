@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke at 2:28 and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters now prove the filters actually saw 9,551 eligible occurrences across five frames but emitted only five entries because repeated uses collapsed under the identity key. The next gate is occurrence/context discrimination, not broader formats or memory. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses. The new context census now rejects the idea that a later 60-position use differs by the tested shader or transform context. The next gate is read-only inventory of attribute-0 formats rejected before float32×3, not another 60-position canary. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -17,9 +17,62 @@ A later runtime checkpoint follows the exact SPU output ranges into bounded RSX 
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
 
+## 2026-08-22 — Parent issue #24: context census rejects the later-context hypothesis
+
+This sanitized runtime checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. It tests the leading explanation left by the occurrence counters: whether a later use of the stable 60-position identity has a different shader or transform context and could therefore be visible Zeke.
+
+It did not.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Across five foreground frames, **8,756 eligible occurrences** emitted one frame-local context each: **1048/1, 1930/1, 1925/1, 1926/1, and 1927/1**. Every repeated use inside a frame shared the same base geometry identity, vertex-program identity, fragment-register identity, and transform-constant identity.
+
+#### What does it mean?
+
+The “visible Zeke is a later occurrence under a different tested shader or transform context” hypothesis is rejected for this 60-position identity. Program identities stayed stable across full frames 2–5. Transform identity changed between frames, as animated frame state can, but never split the roughly 1,925 uses inside a frame.
+
+#### Why is the conclusion trustworthy but narrow?
+
+**Proven:** every emitted context was occurrence 1, the **512-entry cap** never truncated a frame, all counter invariants passed, the screenshot visibly contains Zeke, and no mutation occurred. **Unknown:** which object or render pass owns this repeated upload. Hash equality does not identify a position stream, model, texture, normal, or any other semantic role.
+
+#### What will the next test prove?
+
+Stop canarying the 60-position identity. Build a bounded read-only inventory of attribute-0 blocks rejected before float32×3, especially their type, component count, stride, frequency, and range. A stable candidate in a visible-Zeke frame must be identified before any format-specific canary.
+
+### Exact frame counts
+
+| Frame | Eligible occurrences | Distinct contexts | First occurrence |
+|---:|---:|---:|---:|
+| 1, partial | **1,048** | **1** | **1** |
+| 2 | **1,930** | **1** | **1** |
+| 3 | **1,925** | **1** | **1** |
+| 4 | **1,926** | **1** | **1** |
+| 5 | **1,927** | **1** | **1** |
+| **Total** | **8,756** | **5 frame-local entries** | — |
+
+The complete sanitized counter chain was **8,922 persistent draws → 8,907 indexed/readable draws → 11,705 interleaved blocks → 11,675 bounded blocks → 8,907 attribute-0 blocks → 8,756 float32×3 / matching-stride / zero-frequency candidates → 8,756 eligible occurrences → five context entries**. Context hashes changed between frames but never within a frame. Payload logging was disabled, guest memory was untouched, and no raw program, register, constant, address, or game byte is published.
+
+### Screenshot-linked scene proof and metrics
+
+![Normal Zeke during the context census](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-context-census-foreground.png)
+
+The five frames completed from internal **2:32.015 through 2:33.001**. Diagnostic hashing shifted the target later than the prior 2:28 capture, but the foreground screenshot still visibly covers Zeke. Screenshot: **1,230,330 bytes**, SHA-256 `70fa3520dc2ace11c7f019bcbcf4ba21911e2f9eb116354539ac5a1e1219ff32`. It proves scene coverage, not HD rendering or model identity.
+
+The 26 startup-and-scene samples measured **22.795 mean / 25.130 median FPS** with a **9.320–31.350** range; **349.846% mean / 347.000% median CPU**; **1,606,943.231 KiB mean / 1,489,718 KiB median RSS**; **61.115% mean / 97.500% median coarse GPU busy**; and **14.483 W mean / 14.210 W median slowPPT**. PipeWire was active at **48 kHz stereo**. These measurements describe reachability and diagnostic overhead, not a performance improvement.
+
+- [Metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-context-census-metrics.csv): **972 bytes**, SHA-256 `ee8a625c77205f474c0591fc50cad6da4e8a981c87adf970fbd490ea2fb2e87e`
+- [Metrics summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-context-census-metrics-summary.txt): **330 bytes**, SHA-256 `ca59ca3c69f1a75023c941321b5b1b8536278655c2e131cd27534b4710ce747f`
+- [Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-context-census-summary.txt): **2,836 bytes**, SHA-256 `7d008162d2dd98da93303018371f367c5e9705b3458a6453da64346413946ff9`
+
+No private repository link, source history, raw log, runtime address, program/register/constant bytes, payload, game data, or secret is published here. Clean teardown left no emulator process. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
+
 ## 2026-08-22 — Parent issue #24: census dedup hid 9,546 later occurrences
 
 This sanitized checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. Its question was whether the prior census emitted one identity per frame because format filters rejected the rest, or because repeated eligible uses collapsed under the deduplication key.
+
+> **Correction from the context census:** all repeated 60-position uses inside a frame share the tested vertex-program, fragment-register, and transform-constant context. The later-different-context Zeke hypothesis is now rejected for this identity.
 
 The counters prove deduplication was the blind spot.
 

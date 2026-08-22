@@ -1,0 +1,62 @@
+inFAMOUS 1 visible-context census — sanitized aggregate summary
+Date: 2026-08-22
+
+Question
+Could a later repeated use of the stable 60-position identity have a different
+vertex-program, fragment-register, or transform-constant context and therefore
+be the visible Zeke draw?
+
+Result
+No split appeared within any captured frame. The valid read-only context mode
+accepted 8,756 eligible occurrences across five frames and emitted exactly one
+context entry per frame, always at occurrence 1:
+
+frame 1 (partial): 1,048 eligible, 1 context
+frame 2:           1,930 eligible, 1 context
+frame 3:           1,925 eligible, 1 context
+frame 4:           1,926 eligible, 1 context
+frame 5:           1,927 eligible, 1 context
+total:             8,756 eligible, 5 frame-local entries
+
+Within a frame, every repeated 60-position use shared the same base identity,
+vertex-program identity, fragment-register identity, and transform-constant
+identity. Program context stayed fixed across complete frames 2–5. Transform
+context changed between frames, as animated frame state can, but never split
+the roughly 1,925 uses inside a frame. The 512-entry-per-frame cap was never
+approached, so the one-entry result was not truncation.
+
+Truth boundary
+Proven: the tested context dimensions do not distinguish a later visible-Zeke
+use of this 60-position identity in the captured scene.
+
+Unknown: the object or rendering pass that owns the repeated upload. Hash
+equality does not assign a texture, model, position, normal, or other semantic
+meaning.
+
+Scene and run conditions
+The five frames completed from internal 2:32.015 through 2:33.001. Diagnostic
+hashing shifted the target later than the prior 2:28 capture, but the foreground
+screenshot still visibly contains Zeke. No mutation occurred, guest memory was
+untouched, and payload logging was disabled. PipeWire was active at 48 kHz
+stereo. Exact-process teardown left no emulator process.
+
+Descriptive metrics
+26 samples including startup and the context-heavy scene:
+FPS mean 22.795, median 25.130, range 9.320–31.350
+process CPU mean 349.846%, median 347.000%
+RSS mean 1,606,943.231 KiB, median 1,489,718 KiB
+coarse GPU busy mean 61.115%, median 97.500%
+slowPPT mean 14.483 W, median 14.210 W
+
+These metrics describe reachability and diagnostic overhead. They do not prove
+a performance improvement, visual HD result, or model injection.
+
+Next gate
+Do not canary the 60-position identity again. Build a read-only bounded
+inventory of attribute-0 blocks rejected before the float32x3 gate, including
+type, component count, stride, frequency, and range shape. Rank the stable
+visible-window formats before any new format-specific mutation.
+
+Public research state
+xpp-tool remains 2.3.0. Parent issue #24 remains open. Decoded semantics,
+export, injection, and payload serialization remain false.
