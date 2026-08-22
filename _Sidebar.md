@@ -2,7 +2,8 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
-- [Latest: xpp-tool 2.7 Blender diagnostic](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-270-blender-diagnostic-export)
+- [Latest: proven Zeke hair component](XPP-PSARC-Research-and-Dev-Log#2026-08-22--first-runtime-complete-zeke-component-hair)
+- [xpp-tool 2.7 Blender diagnostic](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-270-blender-diagnostic-export)
 - [NPUA80480 texture rebase](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-260-cross-build-texture-rebase)
 - [Latest model lane: half identities excluded](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-stable-half-float-attr0-pool-excluded-from-known-zeke-topology)
 

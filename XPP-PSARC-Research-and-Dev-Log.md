@@ -4,18 +4,70 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-`xpp-tool` **2.7.0** now exports one exact, hash-bound RSX draw as a deterministic diagnostic GLB for local Blender inspection. Blender 5.2.0 LTS imported and rendered the proof case as **one mesh, 26 vertices, 24 triangles, zero UV layers, and zero armatures**. The visual is a real diagnostic result, but it is not a complete Zeke model, rigged character, textured asset, 4× upgrade, or injectable game replacement.
+The first **runtime-complete Zeke geometry component** is now proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
-This completes [issue #34](https://github.com/deucebucket/infamous-xpp-textures/issues/34) through merged [PR #35](https://github.com/deucebucket/infamous-xpp-textures/pull/35), merge [`f890c2cffb25ab7ae118ae8ae40cd9b3ea12a44e`](https://github.com/deucebucket/infamous-xpp-textures/commit/f890c2cffb25ab7ae118ae8ae40cd9b3ea12a44e). The exporter requires a complete RSX binding report, an exact hash-bound attribute payload, and an explicit caller choice of which attribute to test as a position hypothesis. It never infers that semantic.
+“Runtime-complete” is component-scoped: the XPP record, runtime topology, position payload, and rendered shape reconcile. It does **not** mean the whole character is assembled or that UVs, retail materials, skinning, skeleton ownership, rigging, 4× textures, or injection are complete.
 
-The earlier runtime work still matters: it proved the exact draw topology and payload identity, while also excluding the stable half-float attribute-0 pool from the known Zeke topology set. Version 2.7 turns one proved draw into inspectable geometry without silently promoting the unproved position hypothesis. The next gate is scene-wide model correlation and ownership, not cosmetic smoothing of this fragment.
+`xpp-tool` **2.7.0**, merged through [PR #35](https://github.com/deucebucket/infamous-xpp-textures/pull/35), supplies the fail-closed Blender diagnostic path. This new checkpoint uses that path on the first component whose source and runtime ownership are both proved.
 
 ### RR — Really Readable rundown
 
-- **What happened:** the exact draw exported twice identically, imported into Blender, and rendered as two disconnected geometry islands.
-- **What it means:** the project has a reproducible Blender inspection path for one captured draw, not a finished character pipeline.
-- **Why:** exact topology and payload identity are proved, but position meaning, UVs, materials, weights, joints, skeleton ownership, rigging, full-model assembly, and injection are still unknown.
-- **What the next test proves:** inventory every exact Zeke draw piece, classify each stream, and connect the pieces to their XPP, LOD, material, palette, and skeleton owners before a complete rigged export.
+- **What happened:** the exact XPP record, runtime index, and position payload rendered a coherent Zeke hair component with 184 vertices and 294 triangles.
+- **What it means:** one real character component has an end-to-end source-to-runtime-to-Blender evidence chain.
+- **Why:** topology and payload identity now reconcile with the proved hair owner, but the mesh still has no proved UVs, retail material, skinning, armature, full-character assembly, 4× textures, or injection.
+- **What the next test proves:** bind and publish the remaining components progressively, then reconcile XPP wrapper, LOD, material, joint palette, skeleton, and rig before assembling the complete Zeke model.
+
+## 2026-08-22 — First runtime-complete Zeke component: hair
+
+The success condition was a complete component-level chain: one proven XPP owner, its exact runtime index topology, its exact captured position payload, and a Blender render whose counts and shape agree. `male_base_Zeke.xpp` **record 533752** met that condition for Zeke's hair component.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The package record and runtime draw were bound to index SHA-256 beginning `231100e4…`. The exact captured position payload produced one Blender 5.2.0 mesh with **184 vertices and 294 triangles**. The neutral Workbench render is a coherent hair shell rather than an arbitrary pair of islands.
+
+#### What does it mean?
+
+**Proven:** record 533752 is the Zeke hair component, the runtime index topology matches, the position payload is exact, and Blender reproduces the expected component counts and visible shape.
+
+In plain language, the research has moved from “this draw is exact but we do not know what it is” to “this exact draw is Zeke's hair.” That is the first component-level source-to-runtime-to-Blender chain to close.
+
+#### Why is this not a full Zeke model?
+
+The imported component has **zero UV layers and zero armatures** and uses a neutral diagnostic material. **Unknown:** retail UVs and material ownership, skin weights, joint indices, joint palette, skeleton hierarchy, bind transforms, neighboring components, LOD assembly, texture assignment, 4× content, round-trip replacement, and injection.
+
+The exact runtime position payload is proved for this draw. That does not by itself establish original pre-skin model-space semantics for every source stream or authorize reshaping the package.
+
+#### What will the next test prove?
+
+Continue binding the remaining exact Zeke components and publish each safe artifact as it completes. Partial component renders now use quick regular resolution. A 4K render is reserved for the fully assembled Zeke model after component ownership, UV, material, skeleton, and rig gates close.
+
+### Exact evidence
+
+| Check | Result |
+|---|---:|
+| Proven source | `male_base_Zeke.xpp` record **533752** |
+| Runtime index SHA-256 | `231100e4…` |
+| Mesh objects | **1** |
+| Vertices / triangles | **184 / 294** |
+| Blender / render | **5.2.0 LTS / neutral Workbench material** |
+| UV layers / armatures | **0 / 0** |
+| Full character / rig / retail material | **not proved** |
+
+![First 4K partial: proven Zeke hair component](/deucebucket/infamous-xpp-textures/wiki/assets/zeke-hair-record-533752-first-4k-public.png)
+
+The sanitized **3840×2160** PNG is **6,262,555 bytes**, SHA-256 `e5b1d121605c5e093da5408fc93dbd167d6a75f12b863ef1db5e92c774a6e6e9`. Its decoded pixels match the accepted original, MD5 `1a93efa26f3b20fb25da751955b54023`.
+
+- [Sanitized component import summary](/deucebucket/infamous-xpp-textures/wiki/assets/zeke-record-533752-first-4k-summary.json): **703 bytes**, SHA-256 `b44f8b695277df33f073640539e9762fee249159bf645d87f2b9f624bbc73f47`
+
+No GLB, `.blend`, runtime payload, export report, render script, local path, or proprietary model file is published.
+
+### Resolution and evidence-publication policy
+
+This first partial was rendered at 4K before the resolution policy was corrected. Future partial components use quick regular-resolution renders; the fully assembled Zeke model receives the final 4K render.
+
+Artifacts publish progressively as soon as each one passes its evidence and boundary checks. A render is one proof artifact, not a gate that delays safe counts, hashes, logs, summaries, screenshots, or other wiki evidence.
 
 ## 2026-08-22 — xpp-tool 2.7.0 Blender diagnostic export
 
@@ -2040,7 +2092,8 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 5. Generate a strict multi-record bundle with `runtime-bundle`; do not commit or distribute its game-derived manifest, metadata, or payloads.
 6. Require exact candidate log matches, foreground screenshots, longer traversal, pause/unpause, controlled movement, focused metrics, and a clean fallback to the one-record bundle.
 7. Stop at the first load failure, visual defect, missing candidate identity, or memory regression; widen only in controlled batches.
-8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: one exact draw now renders in Blender, but the position semantic, UVs, weights, joints, skeleton, materials, full-character assembly, rigging, 4× textures, and injection remain unproved. Next inventory all exact Zeke draw pieces and join them to their XPP wrapper, LOD, material, palette, and skeleton owners before conversion or injection.
+8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: record 533752 now closes the first runtime-complete component chain as Zeke's hair, but UVs, retail material, weights, joints, skeleton, full-character assembly, rigging, 4× textures, and injection remain unproved. Continue component-by-component ownership at regular render resolution and reserve 4K for the complete assembled model.
+9. Publish safe counts, hashes, logs, summaries, screenshots, and renders progressively as each artifact passes its own checks; no render may gate unrelated wiki evidence.
 
 ## Dev-log update standard
 

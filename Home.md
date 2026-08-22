@@ -6,7 +6,24 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current tooling and model result — one exact draw reaches Blender as diagnostic geometry
+## Current model result — first runtime-complete Zeke geometry component
+
+The first component-level chain now closes from a proven `male_base_Zeke.xpp` record through its exact runtime index and position payload to Blender: **record 533752 is Zeke's hair component**, with **184 vertices and 294 triangles**. Runtime index identity begins `231100e4…`.
+
+![4K neutral-material render of the proven Zeke hair component](/deucebucket/infamous-xpp-textures/wiki/assets/zeke-hair-record-533752-first-4k-public.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the exact package record, runtime index, and captured position payload produced a coherent hair-shell mesh in Blender 5.2.0.
+- **What it means:** one real Zeke geometry component now has an end-to-end evidence chain. This is stronger than the earlier unattributed diagnostic fragment.
+- **Why this is not a full model:** the mesh has **zero UV layers and zero armatures** and uses a neutral diagnostic material. Retail material ownership, skinning, rigging, the rest of Zeke, 4× textures, and injection remain unproved.
+- **What the next test proves:** continue publishing components as they are bound. Use quick regular-resolution renders for partial pieces; reserve 4K for the fully assembled Zeke model after ownership, UV, material, and rig gates close.
+
+[Sanitized component summary](/deucebucket/infamous-xpp-textures/wiki/assets/zeke-record-533752-first-4k-summary.json): **703 bytes**, SHA-256 `b44f8b695277df33f073640539e9762fee249159bf645d87f2b9f624bbc73f47`. The 3840×2160 PNG is **6,262,555 bytes**, SHA-256 `e5b1d121605c5e093da5408fc93dbd167d6a75f12b863ef1db5e92c774a6e6e9`.
+
+The first partial was rendered at 4K before the resolution policy was corrected. Evidence continues to publish progressively: a render never blocks counts, hashes, logs, or other safe wiki proof from being posted.
+
+## Tooling foundation — one exact draw reaches Blender as diagnostic geometry
 
 [`xpp-tool` 2.7.0](https://github.com/deucebucket/infamous-xpp-textures/pull/35) can export one exact hash-bound RSX draw as a deterministic diagnostic GLB—a compact binary 3D interchange file—for local Blender inspection. Blender 5.2.0 LTS imported the proof case as **one mesh, 26 vertices, 24 triangles, zero UV layers, and zero armatures**.
 
