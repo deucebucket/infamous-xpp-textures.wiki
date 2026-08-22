@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current tooling checkpoint is `xpp-tool` **2.12.0**. The strict runtime bundle now carries the exact vertex program and transform-constant bank that accompanied each captured draw while preserving the v1 contract. This supplies the missing inputs for shader/constant analysis; it does not yet decode bones, prove ownership, or assemble Zeke.
+The current tooling checkpoint is `xpp-tool` **2.13.0**. It analyzes the exact vertex-program and constant-bank inputs carried by the v2 bundle across the real 16-event census. Every captured program reads attribute 0, but none uses indexed constant addressing, reads attribute 1 as a weight input, or contains an observed `TXL` texture-lookup instruction. The result narrows the transform hypothesis; it does not decode bones, prove ownership, or assemble Zeke.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +27,54 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.13.0 analyzes the real 16-event program census
+
+[Issue #48](https://github.com/deucebucket/infamous-xpp-textures/issues/48) is closed **COMPLETED** through merged [PR #49](https://github.com/deucebucket/infamous-xpp-textures/pull/49), merge [`e979da188e9bcd68979c7431c416f799e90273e3`](https://github.com/deucebucket/infamous-xpp-textures/commit/e979da188e9bcd68979c7431c416f799e90273e3). The reviewed source head is [`77b83f3`](https://github.com/deucebucket/infamous-xpp-textures/commit/77b83f3d4d95526eddfb60bf206568b55d7b9dbd); the [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/49#issuecomment-5383030549) caught and fixed the usable-constant boundary before merge.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The new offline census walks the captured RSX vertex instructions for each of the **16 real events** and records only reachable input use. A vertex **attribute** is one numbered input stream presented to a draw. A **constant** is a numbered four-value row supplied alongside the program. Indexed constant addressing would select a row dynamically; no event used it here.
+
+| Census result | Exact finding |
+|---|---|
+| Events using indexed constants | **0 / 16** |
+| Attribute 0 | Explicitly read by **every** program |
+| Event 1 attributes | **0, 2, 9** |
+| Event 3 attributes | **0, 2, 3, 9, 10** |
+| Other grouped reads | Attributes **8, 9, and 10** also occur |
+| Attribute 1 weight reads | **0** |
+| Observed `TXL` operations | **0** |
+
+`TXL` is a texture-lookup instruction. Its absence means this bounded vertex-program census did not observe that lookup form; it does not prove textures are unused elsewhere in the graphics pipeline.
+
+Two complete analysis passes produced byte-identical reports for all 16 events, SHA-256 `ce16bce9ef11967e0534272476279fe456574a37bd8445342f73a38a42609c85`.
+
+#### What does it mean?
+
+**Proven:** the tool identifies the explicit attribute reads and directly referenced constant rows in the captured programs. It does not need to guess from the rendered shapes.
+
+For the program shared by events **4–10**, referenced constants **256–262** and **463–467** vary across draws, while **263–266** and **462** remain stable. For the program shared by events **12–16**, **256–262** vary while **263–266** and **465–467** remain stable.
+
+**Inference:** that mix is compatible with fixed per-draw placement. The lack of an observed attribute-1 weight read is also compatible with geometry that was pre-posed or CPU-skinned before the GPU consumed it. Neither interpretation is proved by the census alone.
+
+#### Why is this not a skeleton or assembled model?
+
+Program input use is not semantic identity. A changing constant may represent placement, camera, lighting, or another state. Likewise, “attribute 0 is read” does not by itself prove that it is the final character position. Bone palettes, skinning, joint ownership, draw ownership, component assembly, and a recognizable full-character render all remain **false / unproved**.
+
+#### What will the next test prove?
+
+Run a bounded arithmetic replay for the relevant vertex instructions using the captured attribute values and fixed constant rows. The gate succeeds only if the replay reproduces an exact, repeatable position relationship. Until then, fixed placement and pre-posed or CPU-skinned geometry remain hypotheses.
+
+### Release and publication boundary
+
+- Tests: **133 passed**
+- Wheel: **108,858 bytes**, SHA-256 `367350efbdcbcfb0fcc25e332ad59ea20b19b81ccfd36b76684aa87a38203e56`
+- Deterministic report receipt: two byte-identical 16-event reports, SHA-256 `ce16bce9ef11967e0534272476279fe456574a37bd8445342f73a38a42609c85`
+
+No raw vertex program, constant bank, report, GLB, captured payload, texture asset, game data, or private path is published for this checkpoint. It is an offline tooling result, not an injection, assembly, render, or performance claim.
 
 ## 2026-08-22 — xpp-tool 2.12.0 validates vertex-program and transform-constant inputs
 

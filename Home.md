@@ -6,6 +6,19 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current tooling result — the real 16-event census narrows the transform hypothesis
+
+[`xpp-tool` 2.13.0](https://github.com/deucebucket/infamous-xpp-textures/pull/49) deterministically analyzes the vertex instructions and constant references captured with all 16 real draws. It reports what each program actually reads without assigning unproved meanings to those inputs.
+
+### RR — Really Readable rundown
+
+- **What happened:** [issue #48](https://github.com/deucebucket/infamous-xpp-textures/issues/48) closed **COMPLETED** through merged [PR #49](https://github.com/deucebucket/infamous-xpp-textures/pull/49), merge [`e979da188e9bcd68979c7431c416f799e90273e3`](https://github.com/deucebucket/infamous-xpp-textures/commit/e979da188e9bcd68979c7431c416f799e90273e3). Two analysis passes over the 16-event census were byte-identical.
+- **What it means:** every captured program explicitly reads vertex attribute 0. Event 1 reads attributes 0, 2, and 9; event 3 reads 0, 2, 3, 9, and 10. Other program groups also read attributes 8, 9, or 10. No event used indexed constant addressing, read attribute 1 as a weight input, or contained an observed `TXL` texture-lookup instruction.
+- **Why the result is bounded:** shared program families use some constant rows that vary by draw and others that stay fixed. That is compatible with fixed per-draw placement and possibly geometry already posed or skinned by the CPU, but it does **not** prove either explanation. Bone palettes, skinning, ownership, assembly, and a recognizable render remain unproved.
+- **What the next test proves:** bounded vertex arithmetic replay will execute only the relevant captured math against known inputs. A reproduced position relationship would turn the current compatibility clues into exact transform evidence.
+
+Verification passed **133 tests**. The wheel is **108,858 bytes**, SHA-256 `367350efbdcbcfb0fcc25e332ad59ea20b19b81ccfd36b76684aa87a38203e56`. The two local 16-event reports share SHA-256 `ce16bce9ef11967e0534272476279fe456574a37bd8445342f73a38a42609c85`; the reports, vertex programs, constant banks, GLBs, captured payloads, textures, and private paths remain unpublished.
+
 ## Current tooling result — transform inputs now survive the strict bundle gate
 
 [`xpp-tool` 2.12.0](https://github.com/deucebucket/infamous-xpp-textures/pull/47) validates the new runtime-bundle v2 contract. Each draw can now carry its fixed **8,708-byte vertex program plus entry data** and **8,192-byte transform-constant bank** through the same immutable, deterministic checks as its topology payloads. The v1 contract remains supported.
