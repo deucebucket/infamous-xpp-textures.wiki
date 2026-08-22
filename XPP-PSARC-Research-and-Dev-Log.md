@@ -8,7 +8,7 @@ The first **runtime-complete Zeke geometry component** is now proved: `male_base
 
 “Runtime-complete” is component-scoped: the XPP record, runtime topology, position payload, and rendered shape reconcile. It does **not** mean the whole character is assembled or that UVs, retail materials, skinning, skeleton ownership, rigging, 4× textures, or injection are complete.
 
-`xpp-tool` **2.7.0**, merged through [PR #35](https://github.com/deucebucket/infamous-xpp-textures/pull/35), supplies the fail-closed Blender diagnostic path. This new checkpoint uses that path on the first component whose source and runtime ownership are both proved.
+`xpp-tool` **2.8.0**, merged through [PR #39](https://github.com/deucebucket/infamous-xpp-textures/pull/39), now supports both the earlier exact-binding diagnostic path and complete runtime-only topology bundles. The proved hair checkpoint uses the component path whose source and runtime ownership are both established; version 2.8 does not weaken that ownership requirement.
 
 ### RR — Really Readable rundown
 
@@ -16,6 +16,44 @@ The first **runtime-complete Zeke geometry component** is now proved: `male_base
 - **What it means:** one real character component has an end-to-end source-to-runtime-to-Blender evidence chain.
 - **Why:** topology and payload identity now reconcile with the proved hair owner, but the mesh still has no proved UVs, retail material, skinning, armature, full-character assembly, 4× textures, or injection.
 - **What the next test proves:** bind and publish the remaining components progressively, then reconcile XPP wrapper, LOD, material, joint palette, skeleton, and rig before assembling the complete Zeke model.
+
+## 2026-08-22 — xpp-tool 2.8.0 validates runtime-only topology exports
+
+[Issue #38](https://github.com/deucebucket/infamous-xpp-textures/issues/38) is closed **COMPLETED** through merged [PR #39](https://github.com/deucebucket/infamous-xpp-textures/pull/39). The feature commit is [`6f53ca31c29750c9a3b815d2ab49639a8feb2ee7`](https://github.com/deucebucket/infamous-xpp-textures/commit/6f53ca31c29750c9a3b815d2ab49639a8feb2ee7), merged as [`b93db18862a38e40286814228c5cd04bc3a3b3c1`](https://github.com/deucebucket/infamous-xpp-textures/commit/b93db18862a38e40286814228c5cd04bc3a3b3c1).
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+`runtime-topology-diagnostic-export` accepted one complete owned runtime capture bundle and exported it twice. Both GLBs—a compact binary 3D interchange format—were byte-identical at **6,064 bytes**, SHA-256 `719bebeccb722023f465b7eb37bf751652e82e202f730595ca753f2ee575426d`. Both **1,286-byte** JSON reports were also byte-identical, SHA-256 `699192e2a6d3fc1dfa9485cae423445ac47488b0ecb6624f286596b361ecd4e6`.
+
+Blender 5.2.0 imported exactly **one mesh with 184 vertices and 294 polygons**, **zero UV layers**, and **zero armatures**. The full post-merge suite passed **96 tests**.
+
+#### What does it mean?
+
+**Proven:** a complete runtime-only draw bundle can travel through a deterministic, fail-closed export and arrive in Blender with its topology intact. This lets researchers visually triage captured geometry before its package owner is known.
+
+In plain language, the tool can show “what shape do these exact runtime bytes make?” It does not answer “which XPP record owns them?” or “what should this attribute mean?”
+
+#### Why is the contract strict?
+
+The input bundle is treated as immutable evidence. The exporter requires a regular, non-symlink directory and an exact regular-file set—no missing, extra, or substituted files. It validates the completion record and binding schema, reconstructs descriptor hashes and attribute masks, requires contiguous bounded blocks and unique attributes, verifies payload sizes and SHA-256 identities, bounds the index data, checks big-endian 16-bit triangle indices, and refuses output inside the input bundle.
+
+The caller must explicitly select one finite, zero-frequency **float32×3 position hypothesis**. “Hypothesis” is important: the tool can interpret three 32-bit floating-point values as XYZ for this diagnostic, but it does not claim those values are proved model-space positions.
+
+#### What remains unknown, and what comes next?
+
+**Unknown:** draw ownership, XPP correlation, position semantics, UVs, materials, rigging, complete-character assembly, texture assignment, 4× content, authored PBR materials, and injection. A recognizable diagnostic shape does not close any of those gates.
+
+- [Issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) continues stage-aware packed-stream correlation.
+- [Issue #36](https://github.com/deucebucket/infamous-xpp-textures/issues/36) tracks assembly of independently proved components.
+- [Issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37) tracks UV and texture ownership plus honest retail, 4×, and authored-PBR display modes.
+
+Partials publish immediately at regular resolution, and safe evidence publishes without waiting for a render. The first partial remains 4K because it predates that policy; the correctly assembled full Zeke model receives the final 4K render.
+
+### Publication boundary
+
+No new render was created for this result. The two GLBs, two JSON reports, immutable capture bundle, payloads, private paths, and model bytes remain outside the wiki and Git. The exact hashes above prove the local deterministic result without distributing those artifacts.
 
 ## 2026-08-22 — Runtime-complete capture closes the first component export chain
 

@@ -25,6 +25,19 @@ The runtime-complete export uses that exact index plus **three captured vertex s
 
 The first partial was rendered at 4K before the resolution policy was corrected. Evidence continues to publish progressively: a render never blocks counts, hashes, logs, or other safe wiki proof from being posted.
 
+## Current tooling — xpp-tool 2.8 validates runtime-only draw bundles
+
+[`xpp-tool` 2.8.0](https://github.com/deucebucket/infamous-xpp-textures/pull/39) adds `runtime-topology-diagnostic-export`. It accepts a complete immutable runtime capture bundle, validates every declared file and bound, reconstructs the descriptors, and produces a deterministic diagnostic GLB for Blender without pretending the draw's owner or semantics are known.
+
+### RR — Really Readable rundown
+
+- **What happened:** one owned proof bundle exported twice to byte-identical **6,064-byte** GLBs, SHA-256 `719bebeccb722023f465b7eb37bf751652e82e202f730595ca753f2ee575426d`. Blender 5.2.0 imported exactly **one mesh / 184 vertices / 294 polygons / zero UV layers / zero armatures**.
+- **What it means:** a runtime-only draw can be inspected in Blender before its XPP owner is proved, while keeping that missing ownership visible instead of guessing it.
+- **Why it is bounded:** the input directory and exact file set must be regular and non-symlinked; descriptors, payload sizes and hashes, indices, and triangle bounds are reconstructed and checked. The position input is an explicit finite float32×3 hypothesis, not a discovered semantic.
+- **What the next test proves:** [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) continues packed-stream correlation, [issue #36](https://github.com/deucebucket/infamous-xpp-textures/issues/36) assembles proved components, and [issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37) binds UVs, textures, and honest retail/4×/authored-PBR material modes.
+
+No new render was created for this tooling checkpoint. The GLBs, reports, capture bundle, payloads, and private paths remain unpublished.
+
 ## Tooling foundation — one exact draw reaches Blender as diagnostic geometry
 
 [`xpp-tool` 2.7.0](https://github.com/deucebucket/infamous-xpp-textures/pull/35) can export one exact hash-bound RSX draw as a deterministic diagnostic GLB—a compact binary 3D interchange file—for local Blender inspection. Blender 5.2.0 LTS imported the proof case as **one mesh, 26 vertices, 24 triangles, zero UV layers, and zero armatures**.
