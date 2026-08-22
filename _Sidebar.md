@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: runtime-complete component chain](XPP-PSARC-Research-and-Dev-Log#2026-08-22--runtime-complete-capture-closes-the-first-component-export-chain)
 - [Latest: proven Zeke hair component](XPP-PSARC-Research-and-Dev-Log#2026-08-22--first-runtime-complete-zeke-component-hair)
 - [xpp-tool 2.7 Blender diagnostic](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-270-blender-diagnostic-export)
 - [NPUA80480 texture rebase](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-260-cross-build-texture-rebase)
@@ -25,6 +26,8 @@
 - [Slot-qualified routing #30](https://github.com/deucebucket/infamous-xpp-textures/issues/30)
 - [Cross-build texture rebase #32](https://github.com/deucebucket/infamous-xpp-textures/issues/32)
 - [Blender diagnostic export #34](https://github.com/deucebucket/infamous-xpp-textures/issues/34)
+- [Multi-component assembly #36](https://github.com/deucebucket/infamous-xpp-textures/issues/36)
+- [UV, texture, and PBR materials #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37)
 - [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Host replacement bundles #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)

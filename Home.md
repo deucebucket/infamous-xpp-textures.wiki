@@ -10,11 +10,13 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 The first component-level chain now closes from a proven `male_base_Zeke.xpp` record through its exact runtime index and position payload to Blender: **record 533752 is Zeke's hair component**, with **184 vertices and 294 triangles**. Runtime index identity begins `231100e4…`.
 
+The runtime-complete export uses that exact index plus **three captured vertex streams**. One of sixteen known geometry targets is now complete; the other **15** remain open for bounded scene and LOD coverage in [assembly issue #36](https://github.com/deucebucket/infamous-xpp-textures/issues/36). UV/texture binding, honest retail/4×/authored-PBR material modes, and the final full-model 4K policy are tracked separately in [issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37).
+
 ![4K neutral-material render of the proven Zeke hair component](/deucebucket/infamous-xpp-textures/wiki/assets/zeke-hair-record-533752-first-4k-public.png)
 
 ### RR — Really Readable rundown
 
-- **What happened:** the exact package record, runtime index, and captured position payload produced a coherent hair-shell mesh in Blender 5.2.0.
+- **What happened:** the exact package record, runtime index, and three captured vertex streams produced a coherent hair-shell mesh in Blender 5.2.0.
 - **What it means:** one real Zeke geometry component now has an end-to-end evidence chain. This is stronger than the earlier unattributed diagnostic fragment.
 - **Why this is not a full model:** the mesh has **zero UV layers and zero armatures** and uses a neutral diagnostic material. Retail material ownership, skinning, rigging, the rest of Zeke, 4× textures, and injection remain unproved.
 - **What the next test proves:** continue publishing components as they are bound. Use quick regular-resolution renders for partial pieces; reserve 4K for the fully assembled Zeke model after ownership, UV, material, and rig gates close.
