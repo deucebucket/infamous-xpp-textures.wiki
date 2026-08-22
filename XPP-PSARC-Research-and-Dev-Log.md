@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two candidates. The first hash-gated follow-up rejected the repeated 128-vertex candidate for its tested scene/window. A timing-corrected census now captures visible Zeke at the established 2:28 window and narrows the next gate to a 325-vertex pair and a stable 60-vertex pair. Neither has Zeke identity proof yet. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two candidates. The first hash-gated follow-up rejected the repeated 128-vertex candidate for its tested scene/window. A timing-corrected census then captured visible Zeke at 2:28 and found a 325-vertex pair plus a stable 60-vertex pair. The exact 60-vertex canary is now also a narrow visual negative. The bounded 325-vertex frame-1 candidate remains the next gate. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -16,6 +16,70 @@ A later runtime checkpoint follows the exact SPU output ranges into bounded RSX 
 - **What it means:** every active vertex tab can be turned into numbers and returned to the exact captured bytes. The numbers' model meanings remain unknown.
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
+
+## 2026-08-22 — Parent issue #24: stable 60-vertex canary visual negative
+
+This sanitized checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. Its success condition was an attributable visible Zeke/model deformation after three exact, bounded mutations of the stable 60-vertex consumer inside the corrected 2:28 window.
+
+The mechanical condition passed. The visual condition failed.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The exact consumer matched at internal **2:27.601, 2:27.660, and 2:27.738**. Every event changed all **60 Z components / 240 bytes** in one temporary upload copy, produced replacement SHA-256 `57d428e210be63ce176d45f5af07228b79ba0a512d63b2d1f89ad92ebeadb8eb`, and requested a screenshot. Event three completed the bounded window after **151 ms**.
+
+Both inspected automatic screenshots show Zeke centered and visually normal. There is no obvious spike, stretch, displaced body part, or other model deformation.
+
+#### What does it mean?
+
+**Proven:** exact selection, upload-copy mutation, event bounds, screenshots, and teardown worked. **Scoped negative:** the 60-vertex / 114-index consumer is not an obvious visible-Zeke geometry target under this Z mutation in this scene.
+
+#### Why is the conclusion narrow?
+
+The consumer may draw an off-screen, occluded, tiny, depth-only, or visually insensitive object, or another attribute may control Zeke. Those remain possible **inferences**. The timing-aligned read-only reference is from a separate run. It confirms the scene/window, but character animation and draw timing make it unsuitable as a pixel-identical A/B control. Subtle pixel-level effects remain unmeasured.
+
+#### What will the next test prove?
+
+The frame-1 **325-vertex** candidate remains untested. A full Z change would touch **1,300 bytes**, above the existing **512-byte safety ceiling**. The next contract must still require the complete 325-vertex hash and layout but cap each event at **128 changed components / 512 bytes**. Positive, rejection, no-overwrite, and exact foreground tests must pass before the real canary.
+
+### Exact canary contract and result
+
+| Evidence | Exact result |
+|---|---|
+| Vertex | `ef8f92292629a4237f53c9e7d9914ac6178990399bc0c3d6f7bfbe1644ecd235`; **720 bytes / 60 vertices** |
+| Descriptor | `e22764573650cd1da094728a1232ac4169c342627b256cd18041600c15a849b8` |
+| Index | `fc4a52e7f751e563ea125d017054e85139587cb29dcd07f321909bd8eae2fab6`; **228 bytes / 114 indices** |
+| Layout | Main-memory indexed triangles; one float32×3 attribute; stride 12 |
+| Mutation | **60 components / 240 bytes per event**; three events; temporary upload copy only |
+| Runtime safety | Payload logging off; guest memory untouched; clean exact-process teardown |
+
+### Automatic screenshots and separate-run reference
+
+Canary frame 1:
+
+![First exact canary frame shows normal Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke60-canary-frame1.png)
+
+Canary frame 2:
+
+![Second exact canary frame also shows normal Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke60-canary-frame2.png)
+
+Timing-aligned read-only reference from the separate census run:
+
+![Separate-run read-only reference for the same scene and timing](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke-window-census-foreground.png)
+
+Frame 1: **1,237,210 bytes**, SHA-256 `b9b54b5b4a38cb460525dc203d0a5055417ac2e57680b47ac2ef5744c7fe46b1`. Frame 2: **1,236,767 bytes**, SHA-256 `1c84da619d3e53b41bbc8d5c7464205356108526d601ed61cb47fa0a686670a8`. Separate-run reference: **1,235,047 bytes**, SHA-256 `fc5d5f5ff22febec98c1051c314b7c89ccb5b86cae95ce8451bcf5034f8a964d`.
+
+The two canary frames support the obvious-deformation negative. They do not support a subtle per-pixel comparison or universal visibility claim.
+
+### Sanitized evidence
+
+- [Aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke60-canary-summary.txt): **3,324 bytes**, SHA-256 `a507cebb1139c873995e22bc37a07aff5844681ef820c7a3eea12e0e3ed50f54`
+- [Metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke60-canary-metrics.csv): **602 bytes**, SHA-256 `60350e092d4c31963bcf58b220165f9200bbe66dcaa98bc92c498ce2bc74d6d0`
+
+Fifteen post-canary samples measured **27.707 mean / 27.750 median FPS**, **459.533% mean process CPU**, **1,776,344 KiB RSS**, **93% mean / 100% median coarse GPU busy**, and **15.058 W mean slowPPT**. One instantaneous **0% GPU-busy** sample is retained. Audio was active at **48 kHz, 16-bit stereo**. These metrics are descriptive, not a performance comparison or improvement claim.
+
+No focused raw log, guest address, private source detail, local path, payload byte, game data, or secret is published here. Clean teardown left no emulator process. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, and injection remain false.
 
 ## 2026-08-22 — Parent issue #24: active Zeke-window census narrows targets
 

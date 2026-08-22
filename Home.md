@@ -6,7 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime result — corrected Zeke window narrows the search to two consumers
+## Current runtime result — stable 60-vertex candidate is a visual negative
+
+The first timing-corrected follow-up for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) changed the exact stable 60-vertex candidate three times across **151 ms**. The mechanism passed, but both inspected automatic frames show normal Zeke.
+
+![Automatic canary frame shows Zeke centered and visually normal](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke60-canary-frame1.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** three exact events changed all **60 Z components / 240 bytes** in temporary upload copies. Each replacement had SHA-256 `57d428e2…`.
+- **What it means:** the 60-vertex / 114-index consumer is rejected as an obvious visible-Zeke geometry target under this mutation in this scene.
+- **Why the rejection is narrow:** the consumer could feed off-screen, occluded, tiny, depth-only, or visually insensitive geometry. The aligned read-only reference is from a separate run, so it is not a pixel-identical A/B control.
+- **What the next test proves:** retain the full 325-vertex identity gate but cap mutation at **128 components / 512 bytes**. Contract tests must pass before that frame-1 canary runs.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke60-canary-summary.txt): **3,324 bytes**, SHA-256 `a507cebb1139c873995e22bc37a07aff5844681ef820c7a3eea12e0e3ed50f54`. No performance improvement or HD result is claimed. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+
+## Prior runtime result — corrected Zeke window narrows the search to two consumers
 
 The latest sanitized checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) captured five frames across the active 2:28 Zeke window. It found one 325-vertex pair on frame 1 and one exact 60-vertex pair repeated on frames 2–5.
 

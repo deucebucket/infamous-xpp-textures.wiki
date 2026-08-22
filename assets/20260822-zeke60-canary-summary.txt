@@ -1,0 +1,58 @@
+inFAMOUS 1 model research — stable 60-vertex canary visual negative
+Date: 2026-08-22
+Scope: sanitized aggregate runtime result for open public issue #24
+
+RR — Really Readable rundown
+
+What happened:
+- The exact stable 60-vertex consumer matched at internal 2:27.601, 2:27.660, and 2:27.738.
+- Each event changed all 60 Z components / 240 bytes in one temporary upload copy.
+- The three-event window completed in 151 ms.
+- Every event produced replacement SHA-256 57d428e210be63ce176d45f5af07228b79ba0a512d63b2d1f89ad92ebeadb8eb.
+- Both inspected automatic screenshots show Zeke centered and visually normal.
+
+What it means:
+- The exact temporary-copy mutation mechanism passed.
+- The 60-vertex / 114-index consumer is rejected as an obvious visible-Zeke geometry target under this Z mutation in this scene.
+
+Why the result is narrow:
+- The consumer may feed an off-screen, occluded, tiny, depth-only, or visually insensitive object.
+- A different attribute or consumer may control Zeke.
+- The timing-aligned read-only screenshot comes from a separate run. It confirms scene and timing, but it is not a pixel-identical same-run A/B control.
+- The frames rule out obvious deformation; subtle pixel-level effects were not measured.
+
+What the next test proves:
+- The 325-vertex frame-one candidate is the next gate.
+- A full 325-component Z change would be 1,300 bytes, above the current 512-byte safety ceiling.
+- The next contract must still match the complete 325-vertex identity but cap each event at 128 changed components / 512 bytes.
+- Positive, rejection, no-overwrite, and exact foreground tests must pass before that canary runs.
+
+Exact consumer
+
+- vertex SHA-256: ef8f92292629a4237f53c9e7d9914ac6178990399bc0c3d6f7bfbe1644ecd235
+- vertex shape: 720 bytes / 60 vertices
+- descriptor SHA-256: e22764573650cd1da094728a1232ac4169c342627b256cd18041600c15a849b8
+- index SHA-256: fc4a52e7f751e563ea125d017054e85139587cb29dcd07f321909bd8eae2fab6
+- index shape: 228 bytes / 114 indices
+- layout: main-memory indexed triangles, one float32x3 attribute, stride 12
+- payload logging: off
+- guest memory: untouched
+
+Runtime proof
+
+- 15 samples: 27.707 mean / 27.750 median FPS; range 26.31-29.06
+- process CPU: 459.533% mean / 460% median
+- RSS: 1,776,344 KiB in all samples
+- coarse GPU busy: 93% mean / 100% median; one instantaneous 0% sample retained
+- slowPPT: 15.058 W mean / 15.155 W median
+- audio: active 48 kHz, 16-bit, stereo
+- clean exact-process teardown; no emulator remained
+
+Artifact identities
+
+- canary frame 1: 1,237,210 bytes; SHA-256 b9b54b5b4a38cb460525dc203d0a5055417ac2e57680b47ac2ef5744c7fe46b1
+- canary frame 2: 1,236,767 bytes; SHA-256 1c84da619d3e53b41bbc8d5c7464205356108526d601ed61cb47fa0a686670a8
+- separate-run aligned control: 1,235,047 bytes; SHA-256 fc5d5f5ff22febec98c1051c314b7c89ccb5b86cae95ce8451bcf5034f8a964d
+- metrics CSV: 602 bytes; SHA-256 60350e092d4c31963bcf58b220165f9200bbe66dcaa98bc92c498ce2bc74d6d0
+
+The screenshots prove scene coverage and a negative obvious-deformation result, not HD rendering or model identity. Metrics are descriptive and are not a performance comparison. No focused raw log, guest address, private source detail, local path, payload byte, game data, or secret is published. xpp-tool remains 2.3.0; decoded semantics, export, and injection remain false.
