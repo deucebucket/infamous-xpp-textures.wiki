@@ -1,0 +1,35 @@
+inFAMOUS 1 strong same-size SPU output canary — public aggregate run 3
+Date: 2026-08-22 America/Chicago
+Tracking: deucebucket/infamous-xpp-textures issue #24 remains open
+
+Question
+- If a much stronger but finite one-float change is transported twice, does the visible rooftop draw deform?
+
+Result
+- Only one float changed: 2400.073486328125 became 10000.0.
+- The candidate remained exactly 324 bytes; the other 320 bytes were unchanged.
+- Both bounded 560-byte transfers were replaced.
+- Both replacement transfers had SHA-256 4d57e829d8034844d0f0187917e11c8752c03cd9bbb9acbe5e26ed0336246729.
+- The game reached controllable rooftop gameplay without a crash or assertion.
+- Zeke still showed no obvious spike or displacement. The screenshot looks retail.
+
+Meaning
+- The exact same-size transport mechanism remains proved under a deliberately strong one-field value.
+- This rules out the narrow explanation that the earlier +50 visual test failed only because its change was too subtle.
+- It does not prove destination-to-visible-draw consumption, POSITION semantics, arbitrary-size replacement, or model injection.
+- Increasing the value again would add risk without identifying which later consumer wins.
+
+Next gate
+- Trace the written range through later copies or transformations to the selected draw.
+- Move the canary only to the first downstream boundary with exact consumer proof.
+
+Descriptive snapshot
+- Mean and median FPS: 14.015 and 13.990.
+- Mean process CPU: 477.5 percent.
+- Mean RSS: 1,792,317.2 KiB.
+- Mean slowPPT: 13.744 W.
+- Metrics are descriptive only, not a controlled performance comparison.
+
+Publication boundary
+- Aggregate facts only.
+- No runtime address, raw or focused log, manifest, candidate blob, captured payload, game data, or private repository link is published.

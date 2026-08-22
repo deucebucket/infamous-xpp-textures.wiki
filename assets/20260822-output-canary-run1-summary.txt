@@ -1,0 +1,25 @@
+inFAMOUS 1 same-size SPU output canary — public aggregate run 1
+Date: 2026-08-22 America/Chicago
+Tracking: deucebucket/infamous-xpp-textures issue #24 remains open
+
+Question
+- Can one exact same-size 324-byte subrange be substituted inside the known 560-byte output without changing the remaining bytes or destabilizing the game?
+
+Result
+- One float in the 324-byte array changed by +50.
+- The candidate remained 324 bytes; the other 320 bytes were unchanged.
+- The first matching sequence-3 transfer was replaced.
+- An otherwise identical sequence-4 transfer failed closed under the original single-sequence rule.
+- Replacement transfer SHA-256: 6b2f1e9f82b1234be503486e0e63f1b14f84c542cfe8717d7ff91e6c2c8b5079.
+- The game reached controllable rooftop gameplay without a crash or assertion.
+- No repeatable visible deformation was established.
+
+Meaning
+- Exact same-size transport worked once.
+- Sequence identity is scheduling-sensitive and cannot be treated as one stable scalar.
+- The safe correction is an explicit allowed set containing only the observed sequence values 3 and 4, not a wildcard.
+- This does not prove that the written destination feeds the visible draw or that the float32x3 array is POSITION.
+
+Publication boundary
+- Aggregate facts only.
+- No runtime address, focused log, manifest, candidate blob, captured payload, game data, or private repository link is published.

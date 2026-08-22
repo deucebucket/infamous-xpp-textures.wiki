@@ -17,6 +17,68 @@ A separate runtime checkpoint now places three known final RSX arrays intact ins
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
 
+## 2026-08-22 — Parent issue #24 same-size output canary: transport pass, visual binding negative
+
+This sanitized runtime checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing `xpp-tool`. The pass condition for **transport** was exact replacement of the same-size 324-byte subrange in both bounded 560-byte transfers. The separate **visual** pass condition was a repeatable deformation after a deliberately strong one-float change.
+
+Transport passed. The visual condition did not.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Run 1 replaced the first matching sequence-3 output. A second otherwise identical output arrived at sequence 4 and correctly failed the original single-sequence gate. The corrected explicit sequence set `3,4`—not a wildcard—then replaced both +50 outputs in run 2. Run 3 changed the same single float from `2400.073486328125` to `10000.0` and again replaced both outputs.
+
+#### What does it mean?
+
+**Proven:** the exact same-size 324-byte subrange can be inserted into both live 560-byte copies while preserving the other 236 bytes. The replacement-transfer hash repeated for both +50 events and repeated again for both strong-canary events. All runs reached foreground gameplay without a crash or assertion and shut down cleanly.
+
+#### Why do retail-looking screenshots matter?
+
+The screenshots are the negative visual result. Zeke is visible, yet neither +50 nor the strong one-float change creates an obvious spike or displacement. Because the modified hashes prove transport occurred, the unchanged picture points the next investigation downstream rather than back to the copy hook.
+
+It does **not** prove which explanation is correct: the buffer may be copied, transformed, overwritten, unused by this draw, or belong to another object or mesh part. It also does not authorize `POSITION` semantics, arbitrary-size replacement, or model injection.
+
+#### What will the next test prove?
+
+Trace the written range through later reads, copies, transforms, and the selected RSX draw. The canary should move only to the first downstream boundary with exact destination-to-consumer proof.
+
+### Exact three-run truth
+
+| Run | Transport result | Visual result | Correct conclusion |
+|---|---|---|---|
+| 1 | Sequence 3 replaced; sequence 4 rejected by the initial exact gate | No repeatable deformation | Sequence scalar is scheduling-sensitive; use only the explicit observed set |
+| 2 | Two +50 one-float replacements; both full transfers SHA-256 `6b2f1e9f82b1234be503486e0e63f1b14f84c542cfe8717d7ff91e6c2c8b5079` | Looks retail | Same-size transport proved; visual draw binding unproved |
+| 3 | Two replacements after `2400.073486328125` → `10000.0`; both full transfers SHA-256 `4d57e829d8034844d0f0187917e11c8752c03cd9bbb9acbe5e26ed0336246729` | Looks retail | A stronger value does not produce the expected deformation; do not assign `POSITION` |
+
+The original full-transfer SHA-256 remains `037553b543866e268a9b183047557d50f5560ebc101f5b420ad0125cf0acf7be`. The 324-byte source array remains `30b2bec0d2991e04a7e9b62bd178fda808e301d615bc8ea56d55bbd7e5289baf`.
+
+### Foreground visual evidence
+
+Run 2 after both +50 replacements:
+
+![Run 2 gameplay looks retail after two exact +50 replacements](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run2-gameplay.png)
+
+Screenshot: **1,692,281 bytes**, SHA-256 `7260bb9298b1d2863486150a77966a34330eafe1545b36e2111a29f8fd93c2df`.
+
+Run 3 after both strong one-float replacements:
+
+![Run 3 gameplay looks retail after two exact strong replacements](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run3-gameplay.png)
+
+Screenshot: **1,692,128 bytes**, SHA-256 `3e0c591b8fb893aad5a10258b9c142784500fa00456cccdc8105ada5784b3299`.
+
+Both screenshots prove foreground reachability and the absence of the expected visual deformation in these frames. They are not HD before/after images and do not prove a visible model replacement.
+
+### Sanitized evidence
+
+| Run | Summary | Descriptive metrics |
+|---|---|---|
+| 1 | [1,396 bytes](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run1-summary.txt), SHA-256 `dd8eab0b7b1a85c2a30f65054d416aee317626b8a67cae2808031fef2b42c393` | Not published; no performance conclusion |
+| 2 | [1,647 bytes](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run2-summary.txt), SHA-256 `cc3cd8f2086cabfee17a302e873a2dee5b12c2f9cbb785b7188d72fed2ad7f2a` | [691 bytes](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run2-metrics.csv), SHA-256 `9d29a6ef716e98317b50db2fe8949917bc4d905cf0ce26754038fdf1e74fb5db`; **14.221 / 14.205 mean / median FPS** |
+| 3 | [1,802 bytes](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run3-summary.txt), SHA-256 `850e6ea2054335dec65f5bbce5dde67194f2e0e6a414cc7b7fc9ed2c573b8e1b` | [699 bytes](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run3-metrics.csv), SHA-256 `b094c6a67a8078c3cd4c3b56570e79f09e0e9228857d8a532e1bbe50eaf663e4`; **14.015 / 13.990 mean / median FPS** |
+
+Metrics describe the diagnostic runs only and are not controlled comparisons. No runtime address, raw or focused log, manifest, candidate blob, captured output payload, game data, proprietary payload, or private repository link is published. `xpp-tool` remains **2.3.0** with **5 / 5** numeric round trips; decoded semantics, export, and injection remain false.
+
 ## 2026-08-22 — Parent issue #24 intact stream-zero SPU DMA hypothesis rejected
 
 This runtime-only checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the repository or `xpp-tool`. The exact contiguous **260-byte** stream-zero block was searched across approximately four minutes in the same controllable rooftop scene. The observer loaded the two missing final-array targets totaling **532 bytes**, but saw no matching input and therefore armed no output window.

@@ -85,6 +85,29 @@ Screenshot: **1,692,957 bytes**, SHA-256 `999f710e9c043d1896c879d1c13656dd364e6e
 
 The metrics (**28.964 mean / 29.170 median FPS**, **448.7% CPU**, **1,783,986.4 KiB RSS**, **15.035 W slowPPT**) describe this diagnostic run only. They are not comparable to the three-target run because matcher count, target lengths, and match frequency differ. No focused trace, transfer destination, local target blob, captured payload, game data, or private source link is published. `xpp-tool` remains **2.3.0**, and parent issue #24 remains open.
 
+## Runtime canary checkpoint — same-size transport works, visible draw binding does not
+
+A three-run runtime checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) substituted the exact 324-byte array inside the stable 560-byte output. The corrected run replaced both bounded transfers, and a final deliberately strong one-float canary repeated both exact replacements. Neither run visibly deformed Zeke.
+
+![Strong one-float canary reached rooftop gameplay but still looked retail](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run3-gameplay.png)
+
+The screenshot looks retail. It proves the strong canary run reached the same controllable scene and supplies a negative visual result; it does not prove that replacement failed, because both modified transfer hashes were logged exactly.
+
+### RR — Really Readable rundown
+
+- **What happened:** run 1 replaced sequence 3 and correctly rejected sequence 4 under the initial single-sequence rule. The corrected explicit `3,4` set replaced both +50 transfers in run 2. Run 3 changed the same one float from `2400.073486328125` to `10000.0` and again replaced both transfers.
+- **What it means:** exact same-size transport into both live output copies is proved. The modified 560-byte hashes repeated exactly: `6b2f1e9f82b1234be503486e0e63f1b14f84c542cfe8717d7ff91e6c2c8b5079` for +50 and `4d57e829d8034844d0f0187917e11c8752c03cd9bbb9acbe5e26ed0336246729` for the strong canary.
+- **Why the unchanged picture matters:** the +50 and much stronger tests both look retail. That rejects “the first change was only too subtle,” but leaves later copying, transformation, overwrite, unused data, or another object as possibilities. Destination-to-visible-draw consumption and `POSITION` semantics remain unproved.
+- **What the next test proves:** follow the written range to its later RSX consumer and move the canary only to the first downstream boundary with an exact draw relationship.
+
+- [Run 1 sanitized summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run1-summary.txt): **1,396 bytes**, SHA-256 `dd8eab0b7b1a85c2a30f65054d416aee317626b8a67cae2808031fef2b42c393`
+- [Run 2 sanitized summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run2-summary.txt): **1,647 bytes**, SHA-256 `cc3cd8f2086cabfee17a302e873a2dee5b12c2f9cbb785b7188d72fed2ad7f2a`
+- [Run 3 sanitized summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run3-summary.txt): **1,802 bytes**, SHA-256 `850e6ea2054335dec65f5bbce5dde67194f2e0e6a414cc7b7fc9ed2c573b8e1b`
+- [Run 2 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run2-metrics.csv): **691 bytes**, SHA-256 `9d29a6ef716e98317b50db2fe8949917bc4d905cf0ce26754038fdf1e74fb5db`
+- [Run 3 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-output-canary-run3-metrics.csv): **699 bytes**, SHA-256 `b094c6a67a8078c3cd4c3b56570e79f09e0e9228857d8a532e1bbe50eaf663e4`
+
+The metric snapshots are descriptive, not a controlled comparison. No runtime address, raw or focused log, manifest, candidate blob, captured payload, game data, proprietary payload, or private repository link is published. `xpp-tool` remains **2.3.0** with all semantic/export/injection gates unchanged, and parent issue #24 remains open.
+
 ## Host replacement bundles — xpp-tool 1.6.0
 
 ### RR — Really Readable rundown

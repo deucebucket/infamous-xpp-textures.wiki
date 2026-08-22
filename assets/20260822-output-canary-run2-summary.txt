@@ -1,0 +1,32 @@
+inFAMOUS 1 same-size SPU output canary — public aggregate run 2
+Date: 2026-08-22 America/Chicago
+Tracking: deucebucket/infamous-xpp-textures issue #24 remains open
+
+Question
+- Does the corrected explicit sequence set replace both already-bounded transfers, and does a +50 one-float change visibly deform the scene?
+
+Result
+- The exact allowed sequence set was 3,4; it was not a wildcard.
+- One float in the exact 324-byte array changed by +50.
+- Both bounded 560-byte transfers were replaced.
+- Both replacement transfers had SHA-256 6b2f1e9f82b1234be503486e0e63f1b14f84c542cfe8717d7ff91e6c2c8b5079.
+- The two-event cap was reached exactly; no third replacement occurred.
+- The game advanced through the rooftop cutscene into controllable gameplay without a crash or assertion.
+- Zeke was visible, but no repeatable deformation appeared. The screenshot looks retail.
+
+Meaning
+- Exact same-size transport is proved for both bounded occurrences.
+- The negative visual result means destination-to-visible-draw consumption remains unproved.
+- Possible downstream explanations include later copying, transformation, overwrite, an unused buffer, or a different object or mesh part.
+- The float32x3 shape is not proof of POSITION semantics.
+
+Descriptive snapshot
+- Mean and median FPS: 14.221 and 14.205.
+- Mean process CPU: 495.7 percent.
+- Mean RSS: 1,786,952.0 KiB.
+- Mean slowPPT: 14.285 W.
+- Metrics are descriptive only, not a controlled performance comparison.
+
+Publication boundary
+- Aggregate facts only.
+- No runtime address, raw or focused log, manifest, candidate blob, captured payload, game data, or private repository link is published.
