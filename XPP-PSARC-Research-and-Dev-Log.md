@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current tooling checkpoint is `xpp-tool` **2.13.0**. It analyzes the exact vertex-program and constant-bank inputs carried by the v2 bundle across the real 16-event census. Every captured program reads attribute 0, but none uses indexed constant addressing, reads attribute 1 as a weight input, or contains an observed `TXL` texture-lookup instruction. The result narrows the transform hypothesis; it does not decode bones, prove ownership, or assemble Zeke.
+The current tooling checkpoint is `xpp-tool` **2.14.0**. Its bounded affine position replay places captured draws into a common diagnostic space. The tight event 1 + 3 result is the first coherent multi-draw assembly evidence and strongly resembles complete eyeglasses or sunglasses. That appearance is an inference, not proved ownership, and the broad event 1 + 2 + 3 result retains a large slab-like false positive.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +27,83 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.14.0 replays affine positions into the first coherent assembly
+
+[Issue #50](https://github.com/deucebucket/infamous-xpp-textures/issues/50) is closed **COMPLETED** through merged [PR #51](https://github.com/deucebucket/infamous-xpp-textures/pull/51), merge [`09727fd02e4007b473a722e58381325b3fc2371b`](https://github.com/deucebucket/infamous-xpp-textures/commit/09727fd02e4007b473a722e58381325b3fc2371b). The feature source is [`dee592734bed760fa8fd57d12208e4f23c912ef0`](https://github.com/deucebucket/infamous-xpp-textures/commit/dee592734bed760fa8fd57d12208e4f23c912ef0), with a completed [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/51#issuecomment-5383087365).
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The new **position replay** follows the captured vertex program far enough to express output 0 as a finite affine function of attribute 0. “Affine” means a matrix-and-offset transform: it can rotate, scale, and place geometry without accepting arbitrary shader behavior.
+
+The replay deliberately fails closed. It rejects branches, indexed constants, nontrivial conditional writes, saturation, indexed inputs, nonlinear multiplication, singular projection matrices, and incomplete capture bundles. It therefore does not pretend to understand programs outside the proved subset.
+
+The projection made from event 4 constants **263–266** validated. Events **4–16** decomposed with exact residual **0**. Multiplying the selected projection by its computed inverse produced an identity residual of `2.2204682838651785e-15`, within floating-point precision.
+
+#### What does it mean?
+
+**Proven:** the bounded replay can use captured instructions and constants to place separate draw payloads into one common diagnostic view. The tight event **1 + 3** assembly contains **254 captured vertices / 155 triangles**; Blender references **173 vertices**.
+
+![Tight assembly, isometric view](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-tight-iso.png)
+
+![Tight assembly, front view](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-tight-front.png)
+
+![Tight assembly, side view](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-tight-side.png)
+
+![Tight assembly, top view](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-tight-top.png)
+
+**Strong visual inference:** the two rounded lens surfaces, surrounding frame, and arms resemble complete eyeglasses or sunglasses. This is the first coherent assembled render evidence in the model lane.
+
+**Unknown:** object and character ownership, retail material, UV mapping, rigging, skeleton, skinning, and injection. The tight shape is **not** proved to belong to Zeke and is not a full Zeke model.
+
+#### Why does the broad result matter?
+
+The event **1 + 2 + 3** assembly contains **336 vertices / 203 triangles**. Event 2 becomes a large slab-like object beside the coherent tight cluster:
+
+![Broad events 1–3 assembly with slab-like false positive](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-broad-progress.png)
+
+That negative control is important: exact texture binding and a valid position replay are not enough to identify model ownership. A draw can pass both gates and still be unrelated to the coherent object.
+
+#### What will the next test prove?
+
+Perform exact fragment-program and sampler analysis. The next gate must prove which bound texture a draw actually samples, then use that result to reject unrelated draws and attach only proved materials. Until then, the glasses interpretation remains visual inference and the assembly remains diagnostic.
+
+### Determinism, release, and publication receipts
+
+| Artifact | Exact result |
+|---|---|
+| Tight event 1 + 3 GLB | **6,236 bytes**, SHA-256 `09499a10dcdb6d23e18beb7527bb3c785a704a1055579e9803b771bfdc7c745f` |
+| Tight event 1 + 3 JSON | **3,180 bytes**, SHA-256 `f313a24bd1e1e93f375877f2bfa3c6dd502d91f1ae856efb25c0dd7fe4f594e0` |
+| Broad event 1 + 2 + 3 GLB | SHA-256 `ffaa47136f4cab2c498cdf34f20649d817a8a9ec98ce7cae5fb3e64eb8b01de6` |
+| Broad event 1 + 2 + 3 JSON | SHA-256 `51ed7b3a240cb659fa21f1c4b56230f4b81db1f8433b37a947a07abd23c5e605` |
+| Verification | **138 tests passed** |
+| Release wheel | **115,704 bytes**, SHA-256 `45917213f3e2d45f746b2249d008720c8332ab4317752e1ecdb6af47f74da6f6` |
+
+The tight output was deterministic across three runs; the broad output was deterministic across two. The GLBs and JSON reports remain local and unpublished.
+
+Local source-render receipts before metadata sanitization:
+
+| Render | Size | SHA-256 |
+|---|---:|---|
+| Broad events 1–3 | **907,272 bytes** | `60d3cb4760c6e98db1b96f1e6f7aee5fd77cfb8996459b3aa85d1bd57ad1a01f` |
+| Tight isometric | **927,794 bytes** | `6c3d4a2ea4ec2f9c5564dfaca9e60d1e39f1ff02d7796c1e2d246ff312095f30` |
+| Tight front | **934,567 bytes** | `7d8a39b9cfa2aad56207e6f31a8d792889e9cee9ffda6fef12a493a64b14f82d` |
+| Tight side | **902,359 bytes** | `3c99c744aaab9cb239c38f1e68bf3972d11e1c8edb2d51729cbca2e897bb90` |
+| Tight top | **896,523 bytes** | `33fad225288fe67de1e70c9a296b684678284928f5b16ad68289afb89e414ec4` |
+
+The source PNGs contained Blender's local working-file path in ancillary metadata, so those exact byte streams were **not** published. Metadata was stripped while preserving decoded RGBA pixels byte-for-byte. Published receipts are:
+
+| Published render | Size | SHA-256 |
+|---|---:|---|
+| Broad events 1–3 | **698,336 bytes** | `9ee5ab3171487ceb88f808f19c90c4f98b3db7202478a4721320cb01c7262ba9` |
+| Tight isometric | **731,493 bytes** | `96aa0b0bbf8070ed5ca668d4851dc33c419aa8016ffcd662aa266539863e4427` |
+| Tight front | **737,189 bytes** | `f2123b86f6e50e7d4cbc33df2023929794a14f9278ff578db59db6cc99cf39f7` |
+| Tight side | **725,144 bytes** | `8b920a9841236b2b25554a633b647f3411121624c3c9ca292d55dfb35b8b22e0` |
+| Tight top | **697,123 bytes** | `28aaedfc31f2e7fb78dedebab12db943fce5e19d97ba4d804c50ac81c937a3b1` |
+
+No raw GLB, JSON report, vertex program, constant bank, captured payload, texture, game data, or private path is published. These normal-resolution images are immediate progress evidence, not the future full-Zeke 4K render.
 
 ## 2026-08-22 — xpp-tool 2.13.0 analyzes the real 16-event program census
 

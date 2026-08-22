@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: xpp-tool 2.14 affine position replay](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2140-replays-affine-positions-into-the-first-coherent-assembly)
 - [Latest: xpp-tool 2.13 real program census](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2130-analyzes-the-real-16-event-program-census)
 - [Latest: xpp-tool 2.12 transform-input gate](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2120-validates-vertex-program-and-transform-constant-inputs)
 - [Latest: 16 gameplay-timed candidates](XPP-PSARC-Research-and-Dev-Log#2026-08-22--gameplay-timed-full-identity-census-publishes-16-unowned-candidates)
@@ -39,6 +40,7 @@
 - [Cross-build character oracle #42](https://github.com/deucebucket/infamous-xpp-textures/issues/42)
 - [Full texture-identity allowlist #44](https://github.com/deucebucket/infamous-xpp-textures/issues/44)
 - [Vertex transform census #48](https://github.com/deucebucket/infamous-xpp-textures/issues/48)
+- [Affine position replay #50](https://github.com/deucebucket/infamous-xpp-textures/issues/50)
 - [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Host replacement bundles #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
@@ -60,6 +62,7 @@
 - [Cross-build character oracle PR #43](https://github.com/deucebucket/infamous-xpp-textures/pull/43)
 - [Full texture-identity allowlist PR #45](https://github.com/deucebucket/infamous-xpp-textures/pull/45)
 - [Vertex transform census PR #49](https://github.com/deucebucket/infamous-xpp-textures/pull/49)
+- [Affine position replay PR #51](https://github.com/deucebucket/infamous-xpp-textures/pull/51)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository
