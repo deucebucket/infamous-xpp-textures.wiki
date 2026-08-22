@@ -1,0 +1,60 @@
+{
+  "direct_source_package_transfer_used": false,
+  "edited_canary": {
+    "identity": "exact-retail-chain-and-shape",
+    "mapped_record_count": 1,
+    "same_ordinal_mapping_count": 0,
+    "selected_record_count": 1,
+    "source_changed_record_count": 85,
+    "structural_status": "pass",
+    "target_chain_delta_bytes": 16,
+    "target_package_delta_bytes": 0,
+    "target_padded_chain_delta_bytes": 0,
+    "target_promoted_record_count": 1,
+    "target_unchanged_records_verified": 84
+  },
+  "kind": "npua-cross-build-texture-rebase-proof",
+  "live_install_performed": false,
+  "offline_profile_build": {
+    "archive_slots": [
+      {
+        "entries_audited": 494,
+        "manifest_entries": 493,
+        "replaced_entries": 1,
+        "slot": "install1",
+        "source_output_identical": false,
+        "unchanged_entries": 492
+      },
+      {
+        "entries_audited": 2250,
+        "manifest_entries": 2249,
+        "replaced_entries": 0,
+        "slot": "install2",
+        "source_output_identical": true,
+        "unchanged_entries": 2249
+      }
+    ],
+    "published_atomically": true,
+    "replacement_count": 1,
+    "total_entries_audited": 2744
+  },
+  "packed_profile_preflight": {
+    "budget_status": "not-calibrated",
+    "chain_delta_bytes": 16,
+    "package_delta_bytes": 0,
+    "padded_chain_delta_bytes": 0,
+    "promoted_record_count": 1,
+    "replacement_count": 1,
+    "structural_status": "pass"
+  },
+  "reference_size_and_mtime_unchanged": true,
+  "runtime_still_required": true,
+  "schema_version": 1,
+  "zero_change_control": {
+    "mapped_record_count": 0,
+    "output_byte_identical_to_target": true,
+    "selected_record_count": 0,
+    "structural_status": "pass",
+    "target_unchanged_records_verified": 85
+  }
+}

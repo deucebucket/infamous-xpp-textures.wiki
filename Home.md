@@ -6,7 +6,20 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current tooling result — NPUA80480 routing is slot-qualified and fail-closed
+## Current tooling result — one texture rebased onto the NPUA80480 target
+
+[`xpp-tool` 2.6.0](https://github.com/deucebucket/infamous-xpp-textures/pull/33) can now transfer one explicitly selected texture change between builds while preserving the target package as the base. The offline output passed structural validation and a complete packed-profile audit. It is install-ready evidence, but it was **not installed or tested at runtime**.
+
+### RR — Really Readable rundown
+
+- **What happened:** the source candidate changed all **85 texture chains**, not just the promoted one: **84** were same-size re-encodes and **1** was the intended promotion. Explicit one-record selection mapped that promotion to a **different target ordinal** by exact retail texel-chain bytes plus texture shape.
+- **What it means:** the tool preserved the other **84 target-owned NPUA80480 textures** instead of overwriting them with source-build encodings. The selected target gained **16 chain bytes** while its padded-chain and package sizes stayed unchanged.
+- **Why:** a **cross-build rebase** carries only the intended texture edit onto the target's own package. Descriptor position is not identity; exact retail chain content plus dimensions, format, faces, and mip shape are used to find the target record.
+- **What the next test proves:** a protected install and runtime run must still prove loading, scene use, visual correctness, and rollback. Offline structural success is not runtime proof.
+
+[Sanitized aggregate rebase proof](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-npua-cross-build-texture-rebase-summary.json): **1,754 bytes**, SHA-256 `e5f58cf82575acbc0816d942110377ed9ce69283bfb6fc296f66edf5c1ca5d98`. It contains aggregate counts, deltas, slot results, and generic identity-method labels only.
+
+## Prior tooling result — NPUA80480 routing is slot-qualified and fail-closed
 
 [`xpp-tool` 2.5.0](https://github.com/deucebucket/infamous-xpp-textures/pull/31) now routes packed-profile replacements by archive slot and exact manifest-relative path. One zero-change NPUA80480 replacement passed the complete structural build and audit while the unselected archive remained byte-identical. No live install or emulator run was performed.
 
@@ -45,7 +58,7 @@ The latest sanitized checkpoint for open [issue #24](https://github.com/deucebuc
 - **Why this is not model proof:** the screenshot proves visible Zeke scene coverage, not ownership or position/normal/skinning semantics. A three-number shape can serve several roles.
 - **What the next test proves:** bind stable half-float3 shapes to exact vertex/index/descriptor identities, then compare them with the proven visible-Zeke topology before any mutation.
 
-[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-summary.txt): **3,162 bytes**, SHA-256 `50dcb543b6cb868e99645635cca9d24bf5e10d7787c0f3cb75e3ccc220b1002d`. No mutation, performance improvement, HD result, or model ownership is claimed. The current tool release is **2.5.0**; parent issue #24 remains open, and semantic/export/injection gates remain false.
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-summary.txt): **3,162 bytes**, SHA-256 `50dcb543b6cb868e99645635cca9d24bf5e10d7787c0f3cb75e3ccc220b1002d`. No mutation, performance improvement, HD result, or model ownership is claimed. The current tool release is **2.6.0**; parent issue #24 remains open, and semantic/export/injection gates remain false.
 
 ## Prior runtime result — tested context does not split the 60-position use
 
@@ -228,6 +241,7 @@ Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices
 - [Completed `cmp32` issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26) and [merged PR #27](https://github.com/deucebucket/infamous-xpp-textures/pull/27)
 - [Completed cross-build oracle issue #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28) and [merged PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29)
 - [Completed slot-qualified routing issue #30](https://github.com/deucebucket/infamous-xpp-textures/issues/30) and [merged PR #31](https://github.com/deucebucket/infamous-xpp-textures/pull/31)
+- [Completed cross-build texture rebase issue #32](https://github.com/deucebucket/infamous-xpp-textures/issues/32) and [merged PR #33](https://github.com/deucebucket/infamous-xpp-textures/pull/33)
 
 ## Runtime research checkpoint — three final arrays found inside one stable SPU output
 

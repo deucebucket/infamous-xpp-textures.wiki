@@ -4,20 +4,87 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-`xpp-tool` **2.5.0** now routes NPUA80480 packed-profile replacements by explicit archive slot and exact manifest-relative path. One zero-change replacement passed the complete structural build and audit: the selected slot rebuilt, the unselected slot remained byte-identical, and all content deltas stayed at zero.
+`xpp-tool` **2.6.0** now rebases one explicitly selected texture change onto an NPUA80480 target package while preserving every unselected target chain. The resulting packed profile passed offline structural validation and complete archive audit. It is install-ready, but it was **not installed or tested at runtime**.
 
-This completes [issue #30](https://github.com/deucebucket/infamous-xpp-textures/issues/30) through merged [PR #31](https://github.com/deucebucket/infamous-xpp-textures/pull/31). It proves routing, validation, publication, and rollback-safe preservation of the protected reference—not a content change, live install, emulator result, or visible mod.
+This completes [issue #32](https://github.com/deucebucket/infamous-xpp-textures/issues/32) through merged [PR #33](https://github.com/deucebucket/infamous-xpp-textures/pull/33). The key correction is that the source candidate contained changed bytes in all **85 chains**—**84 same-size re-encodes plus 1 promotion**—so copying the package or treating ordinal position as identity would not preserve the target build.
 
 A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses, and the context census rejected a later shader/transform split for the 60-slot identity. The new format inventory now proves every bounded attribute-0 record excluded before float32×3 in the accepted scene is half-float3 with a 6-, 10-, or 16-byte stride. The next gate is half-float3 identity binding, not another 60-position canary. The oracle changes none of those runtime findings; all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
-- **What happened:** one explicitly routed replacement rebuilt only its selected slot. The audit covered **2,744 entries including manifests / 2,742 payload entries**; chain, padded-chain, and package deltas were **0 bytes**, with **0 promoted records**.
-- **What it means:** duplicate basenames across archives no longer make target selection unsafe. The legacy flat layout remains available only when one basename has one unambiguous owner across the entire profile.
-- **Why:** the tool resolves explicit `install1` / `install2` routing first, then an exact manifest-relative path within that slot. Wrong-slot, ambiguous, and duplicate-target requests fail before publication.
-- **What the next test proves:** an authorized NPUA80480-native content change can test the same routing and structural gates; a later protected runtime test must separately prove scene use and visual correctness.
+- **What happened:** one selected promotion mapped by exact retail chain content and texture shape to a different target ordinal. The other **84** target chains remained unchanged. The selected chain grew by **16 bytes**; padded-chain and package deltas were **0**.
+- **What it means:** the target's NPUA80480 textures stay authoritative. Only the intended texture edit crosses builds; the 84 source-side re-encodes do not.
+- **Why:** descriptor position differs between builds. Exact retail texels plus shape—not ordinal—identify the corresponding target texture, and all unselected target chains are reverified before publication.
+- **What the next test proves:** a guarded install and runtime run can establish loading, scene use, visual correctness, and rollback. None of those runtime claims are made yet.
+
+## 2026-08-22 — xpp-tool 2.6.0 cross-build texture rebase
+
+[Issue #32](https://github.com/deucebucket/infamous-xpp-textures/issues/32) is closed **COMPLETED** through merged [PR #33](https://github.com/deucebucket/infamous-xpp-textures/pull/33). The source commit is [`3b47f8a4d0f16b2e4b06380663cd194c896ad7d7`](https://github.com/deucebucket/infamous-xpp-textures/commit/3b47f8a4d0f16b2e4b06380663cd194c896ad7d7), merged as [`cde6fe486c015f72607d5831991a8e8f5c15e02a`](https://github.com/deucebucket/infamous-xpp-textures/commit/cde6fe486c015f72607d5831991a8e8f5c15e02a).
+
+The success condition was to isolate one intended texture promotion from a source-build candidate, match it to the correct target-build texture without trusting descriptor position, apply it on top of the target package, and prove that every unselected target texture remained owned by the target. The offline result met that condition.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The source and target each contain **85 texture descriptors**. The source candidate initially described as a one-texture promotion actually has changed chain bytes in **85 / 85** records: **84 same-size re-encodes** plus **1 promoted texture**. Explicit one-record selection isolated the intended promotion. Exact retail chain bytes and complete texture shape mapped it to **one target record at a different ordinal**; same-ordinal mappings were **0**.
+
+The target retained **84 / 84** unselected chains. The selected target chain grew by **16 bytes**, while padded-chain and package deltas stayed at **0 bytes**. One target record was promoted.
+
+#### What does it mean?
+
+**Proven:** one intended texture edit can be rebased onto the target build without importing the source package's other 84 changed encodings. The exact committed-source output byte-matches the payload audited in the complete offline profile.
+
+**Unknown:** the artifact has not been installed or executed. Runtime loading, scene use, image quality, stability, memory behavior, and rollback in a live profile are not yet proven.
+
+#### Why is ordinal position not enough?
+
+A texture **descriptor** records a texture's dimensions, format, faces, mip layout, and payload location. Descriptor order can change between builds. The rebase therefore uses the exact retail texel chain together with its complete shape as the identity, then writes the edited chain into the matching target descriptor while retaining the target package as the base.
+
+This distinction matters because a same-size re-encode still changes bytes. Without explicit one-record selection, the 84 source-side re-encodes could overwrite target-owned textures even though their sizes look unchanged.
+
+#### What will the next test prove?
+
+The next separate gate is a protected install with a verified rollback, followed by runtime evidence that the profile loads, reaches the intended scene, uses the rebased texture, and remains visually and structurally correct. This entry authorizes none of those claims by itself.
+
+### Exact package-level proof
+
+| Check | Result |
+|---|---:|
+| Source descriptors / target descriptors | **85 / 85** |
+| Changed source chains | **85**: 84 same-size re-encodes + 1 promotion |
+| Explicitly selected / mapped | **1 / 1** |
+| Same-ordinal mappings | **0** |
+| Target unchanged chains verified | **84 / 84** |
+| Target promoted records | **1** |
+| Target chain / padded-chain / package delta | **+16 / 0 / 0 bytes** |
+| Structural status | **Pass** |
+| Zero-change control | **Target-byte-identical** |
+| Committed-source output | **Byte-matches the audited profile payload** |
+
+### Complete offline profile proof
+
+| Scope | Entries including manifest | Manifest payload entries | Replaced | Unchanged | Output status |
+|---|---:|---:|---:|---:|---|
+| `install1` | **494** | **493** | **1** | **492** | Rebuilt and audited |
+| `install2` | **2,250** | **2,249** | **0** | **2,249** | Byte-identical |
+| **Total** | **2,744** | **2,742** | **1** | **2,741** | Published atomically offline |
+
+The protected reference's size and modification time were unchanged. No live install or runtime run was performed.
+
+### Release and evidence boundary
+
+- [Sanitized aggregate rebase proof](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-npua-cross-build-texture-rebase-summary.json): **1,754 bytes**, SHA-256 `e5f58cf82575acbc0816d942110377ed9ce69283bfb6fc296f66edf5c1ca5d98`
+- Full test suite: **74 passed**
+- Focused rebase suite: **11 passed**, including the final source-duplicate test
+- Additional checks: `compileall`, diff-check, and publication-boundary scan passed
+- Fresh wheel: **83,498 bytes**, SHA-256 `851758f136643b97296fab413b302dc3e14d2ef1d95666c2ea9dc50a824d618e`
+
+The summary contains aggregate counts, deltas, slot results, and generic identity-method labels only. No package name, descriptor index value, payload, private path, license material, RAP, executable identity, source/output archive hash, or private identifier is published. No screenshot accompanies this offline proof because a picture cannot establish cross-build identity or audit completeness.
 
 ## 2026-08-22 — xpp-tool 2.5.0 slot-qualified NPUA80480 routing
+
+> **Resolved next gate:** `xpp-tool` 2.6.0 now performs the target-preserving cross-build rebase proposed here. The 2.5.0 entry remains the routing and zero-change control.
 
 [Issue #30](https://github.com/deucebucket/infamous-xpp-textures/issues/30) is closed **COMPLETED** through merged [PR #31](https://github.com/deucebucket/infamous-xpp-textures/pull/31). The source commit is [`b7977545503e1dbf51e36f27eb253f8f45fafd5e`](https://github.com/deucebucket/infamous-xpp-textures/commit/b7977545503e1dbf51e36f27eb253f8f45fafd5e), merged as [`746b7b80d3acdd27120f8b3692d84591426c2296`](https://github.com/deucebucket/infamous-xpp-textures/commit/746b7b80d3acdd27120f8b3692d84591426c2296).
 
@@ -183,7 +250,7 @@ The 27 startup-and-scene samples measured **26.116 mean / 29.940 median FPS**, r
 
 An immutable owner-supplied **NPUA80480 v1.00** reference served the separate aggregate cross-build oracle above. It was not used by this runtime test and remains outside the live profile. Renderer-critical content is still packed in two PSARCs, with no loose XPP/XPPS files, so it is not automatic loose-file injection. BCUS98119 remains the primary native render authority; cross-release names, package identities, or addresses require explicit reviewed mapping.
 
-No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. The current tool release is **2.5.0**; parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
+No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. The current tool release is **2.6.0**; parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
 
 ## 2026-08-22 — Parent issue #24: context census rejects the later-context hypothesis
 
@@ -1754,12 +1821,12 @@ The immediate next gate is narrower than conversion: correlate the three compres
 
 ## Tooling proof
 
-Current package version: `2.5.0`; slot-qualified-routing merge: [`746b7b80d3acdd27120f8b3692d84591426c2296`](https://github.com/deucebucket/infamous-xpp-textures/commit/746b7b80d3acdd27120f8b3692d84591426c2296)
+Current package version: `2.6.0`; cross-build-rebase merge: [`cde6fe486c015f72607d5831991a8e8f5c15e02a`](https://github.com/deucebucket/infamous-xpp-textures/commit/cde6fe486c015f72607d5831991a8e8f5c15e02a)
 
 | Check | Result |
 |---|---:|
-| Automated tests | **63 passed**; focused pipeline/PSARC suite **18 passed** |
-| Current routing checks | **zero-change full-profile proof, compileall, diff-check, and fresh wheel build passed** |
+| Automated tests | **74 passed**; focused rebase suite **11 passed** |
+| Current rebase checks | **edited and zero-change proofs, full-profile audit, compileall, diff-check, boundary scan, and fresh wheel build passed** |
 | Visible topology draw binding | **1 exact record / 1 draw / 5 raw attributes structurally bound** |
 | Supported numeric round trips | **5 / 5 raw attributes exact**; unsupported numeric arrays **0**; coverage complete `true` |
 | Packed-stream binding | **Stream zero: 26 / 26 records, 260 / 260 bytes, one unique exact layout** |
