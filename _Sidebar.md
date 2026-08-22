@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: xpp-tool 2.11 full-identity capture](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2110-full-identity-gate-captures-one-still-unowned-draw)
 - [Latest: dummy-texture topology false positive](XPP-PSARC-Research-and-Dev-Log#2026-08-22--texture-bound-topology-capture-completes-but-the-texture-is-a-dummy-false-positive)
 - [Latest: xpp-tool 2.9 cross-build character oracle](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-290-cross-build-character-oracle)
 - [Latest: xpp-tool 2.8 runtime export](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-280-validates-runtime-only-topology-exports)
@@ -33,6 +34,7 @@
 - [UV, texture, and PBR materials #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37)
 - [Runtime topology diagnostic export #38](https://github.com/deucebucket/infamous-xpp-textures/issues/38)
 - [Cross-build character oracle #42](https://github.com/deucebucket/infamous-xpp-textures/issues/42)
+- [Full texture-identity allowlist #44](https://github.com/deucebucket/infamous-xpp-textures/issues/44)
 - [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Host replacement bundles #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
@@ -52,6 +54,7 @@
 - [Blender diagnostic export PR #35](https://github.com/deucebucket/infamous-xpp-textures/pull/35)
 - [Runtime topology export PR #39](https://github.com/deucebucket/infamous-xpp-textures/pull/39)
 - [Cross-build character oracle PR #43](https://github.com/deucebucket/infamous-xpp-textures/pull/43)
+- [Full texture-identity allowlist PR #45](https://github.com/deucebucket/infamous-xpp-textures/pull/45)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository

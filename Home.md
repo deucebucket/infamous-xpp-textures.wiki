@@ -6,6 +6,40 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current model-lane result — full texture identities capture a draw, but it is still not Zeke
+
+[`xpp-tool` 2.11.0](https://github.com/deucebucket/infamous-xpp-textures/pull/45) expands the cross-build texture oracle into a bounded runtime allowlist. The first full-identity capture found one draw through two real surface-sized texture identities, but its Blender views remain disconnected flat panels. This is progress for the capture pipeline, **not Zeke, a full character, or a recognizable body part**.
+
+![Foreground proof for the completed full-identity capture](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-full-identity-foreground.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** run 3 used **28 whole-descriptor hashes** and completed with exactly **10,275 observed uploads / 0 target uploads / 0 draws**, even though Zeke was visible. Run 4 used the complete **501-identity** allowlist and captured **one draw** from **28 target uploads / 28 bound addresses**.
+- **What it means:** whole-descriptor hashes do not match the runtime upload identity used by this scene, while the expanded exact identities do. The resulting draw has **60 vertices, 114 indices, and 38 nondegenerate triangles**, but its shape is not recognizable character geometry.
+- **Why ownership remains unknown:** two enabled texture slots matched, but `shader_reference_proven=0`. Cross-build identity proves the same texture payload, never the same runtime address, descriptor meaning, draw owner, XPP owner, or Zeke owner.
+- **What the next test proves:** exclude broad/shared surface identities and require a more discriminating texture-to-draw relationship—ideally sampled-texture or independent ownership evidence—before another captured draw can enter character assembly.
+
+![Full-identity draw angle 1: disconnected flat panels](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-full-identity-draw-angle-01.png)
+
+![Full-identity draw angle 2: disconnected flat panels](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-full-identity-draw-angle-02.png)
+
+![Full-identity draw angle 3: disconnected flat panels](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-full-identity-draw-angle-03.png)
+
+The two enabled identities were:
+
+- SHA-256 `ef53635f49d24db7e3375d7a1f4b0f477b6659f43cfc29b73ce692b06d889257`: BCUS descriptor **19** / NPUA descriptor **7**, **512×512**, format `0x88`, **349,520-byte** runtime mip prefix.
+- SHA-256 `c25654855cf871f1acb3cf1838b8eeb8e5c7c01a94169602c67de40c4b4b5529`: BCUS descriptor **28** / NPUA descriptor **8**, **128×128**, format `0x86`, **10,920-byte** runtime mip prefix.
+
+The validator produced two byte-identical **4,176-byte** GLBs, SHA-256 `0022bfc6b77f885931c37e00fb1ce995c74bdc3ab49ea8cfc1ab83e19a145d08`, and two byte-identical **2,024-byte** JSON reports, SHA-256 `9c10e7ec8be776550e010ee30faebb84cd67f109ce936d1c58e202b4c6242c85`. Those artifacts remain unpublished.
+
+### Tool release and publication boundary
+
+[Issue #44](https://github.com/deucebucket/infamous-xpp-textures/issues/44) is closed **COMPLETED** through merged [PR #45](https://github.com/deucebucket/infamous-xpp-textures/pull/45), merge [`87f0dc060bd0dd5dce6993b2f9b018c32e01c901`](https://github.com/deucebucket/infamous-xpp-textures/commit/87f0dc060bd0dd5dce6993b2f9b018c32e01c901). The release passed **119 tests**. Its wheel is **102,726 bytes**, SHA-256 `8a424234f3a2801c4cfb12c6d22669fe37d635d7e558d63343193bd24ea79118`.
+
+The deterministic allowlist is **501 lines / 32,565 bytes**, SHA-256 `d5aa557786472068f197d84b003a59c1cb8b69bcd54e4c785d97b5090663400d`. Runtime input is fail-closed at **512 entries / 40 KiB**. Neither the allowlist, GLBs, JSON reports, captured payloads, nor private paths are published.
+
+The four public images are progress evidence at normal resolution. They do not trigger or replace the full-Zeke 4K gate.
+
 ## Current model-lane negative — texture-bound capture selected a dummy texture
 
 The first completed texture-bound topology capture carried one runtime draw through the strict exporter and into Blender, but it did **not** identify Zeke or any recognizable character component. The selected texture was a shared-looking **1×1, 8-byte, format `0x86`** identity, so enabled-slot matching produced a false positive.

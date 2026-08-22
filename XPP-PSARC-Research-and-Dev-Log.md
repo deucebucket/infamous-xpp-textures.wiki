@@ -4,13 +4,13 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current tooling checkpoint is `xpp-tool` **2.9.0**: its cross-build character oracle matched all **31 texture descriptors** and all **16 character contracts** uniquely across the two owned builds without relying on descriptor numbers or storage locations. This is compatibility evidence, not a decoded model, render, repack, export, or injection result.
+The current tooling checkpoint is `xpp-tool` **2.11.0**: it converts the cross-build oracle into a deterministic, bounded runtime-identity allowlist. The first full-identity foreground capture found one draw, but Blender shows disconnected flat panels rather than recognizable Zeke geometry. This proves the expanded pipeline works; it does not prove draw, XPP, character, or body-part ownership.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
 “Runtime-complete” is component-scoped: the XPP record, runtime topology, position payload, and rendered shape reconcile. It does **not** mean the whole character is assembled or that UVs, retail materials, skinning, skeleton ownership, rigging, 4× textures, or injection are complete.
 
-`xpp-tool` **2.9.0**, merged through [PR #43](https://github.com/deucebucket/infamous-xpp-textures/pull/43), adds location-independent cross-build texture and character matching on top of the 2.8 runtime-topology tooling. The proved hair checkpoint uses the component path whose source and runtime ownership are both established; the oracle does not weaken that ownership requirement.
+`xpp-tool` **2.11.0**, merged through [PR #45](https://github.com/deucebucket/infamous-xpp-textures/pull/45), adds full texture-identity allowlist generation on top of the location-independent cross-build oracle. The proved hair checkpoint uses the separate component path whose source and runtime ownership are both established; the larger allowlist does not weaken that ownership requirement.
 
 ### RR — Really Readable rundown
 
@@ -27,6 +27,68 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.11.0 full-identity gate captures one still-unowned draw
+
+[Issue #44](https://github.com/deucebucket/infamous-xpp-textures/issues/44) is closed **COMPLETED** through merged [PR #45](https://github.com/deucebucket/infamous-xpp-textures/pull/45), merge [`87f0dc060bd0dd5dce6993b2f9b018c32e01c901`](https://github.com/deucebucket/infamous-xpp-textures/commit/87f0dc060bd0dd5dce6993b2f9b018c32e01c901). The release passed **119 tests**.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+`xpp-tool` 2.11.0 generated a deterministic runtime allowlist from the exact cross-build texture oracle. It contains **501 lines / 32,565 bytes**, SHA-256 `d5aa557786472068f197d84b003a59c1cb8b69bcd54e4c785d97b5090663400d`. The runtime parser is fail-closed at **512 entries** and **40 KiB**.
+
+Two foreground tests then separated whole-descriptor identity from full runtime identity:
+
+- **Run 3 — whole-descriptor negative:** **28 whole hashes**, Zeke visibly present, exact completion at **10,275 observed uploads / 0 target uploads / 0 captured draws**. A surrounding later scene counter was roughly 10,994, but the durable run-3 completion record is the exact 10,275 value and is the only one used for the negative.
+- **Run 4 — full-identity positive:** **501 target hashes**, **10,994 observed uploads**, **28 target uploads / 28 bound addresses**, and **one captured draw**. The three local payload files totaled **2,148 bytes**; guest memory remained untouched.
+
+Run 4 event **1,209,939** contained **60 vertices / 114 indices / 38 nondegenerate triangles**. The validator ran twice and produced byte-identical **4,176-byte** GLBs, SHA-256 `0022bfc6b77f885931c37e00fb1ce995c74bdc3ab49ea8cfc1ab83e19a145d08`, and byte-identical **2,024-byte** JSON reports, SHA-256 `9c10e7ec8be776550e010ee30faebb84cd67f109ce936d1c58e202b4c6242c85`.
+
+![Foreground proof for the full-identity capture](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-full-identity-foreground.png)
+
+#### What does it mean?
+
+**Proven:** the whole-descriptor form did not match a runtime upload in run 3, while full and mip-prefix identities selected one draw in run 4. The expanded allowlist, strict runtime parser, capture, validator, and Blender path all operated as designed.
+
+**Also proven:** the three quick Blender views are disconnected flat panels. They are unrecognizable and are **not Zeke, a full body, or a proved body part**.
+
+![Angle 1: disconnected panels](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-full-identity-draw-angle-01.png)
+
+![Angle 2: disconnected panels](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-full-identity-draw-angle-02.png)
+
+![Angle 3: disconnected panels](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-full-identity-draw-angle-03.png)
+
+#### Why is the identity result narrower than ownership?
+
+The draw had two exact identities in enabled fragment-texture slots **0 and 2**:
+
+| Runtime identity | Cross-build descriptor mapping | Shape and runtime prefix |
+|---|---|---|
+| `ef53635f49d24db7e3375d7a1f4b0f477b6659f43cfc29b73ce692b06d889257` | BCUS **19** / NPUA **7** | **512×512**, format `0x88`, **349,520 bytes** |
+| `c25654855cf871f1acb3cf1838b8eeb8e5c7c01a94169602c67de40c4b4b5529` | BCUS **28** / NPUA **8** | **128×128**, format `0x86`, **10,920 bytes** |
+
+Cross-build identity proves that the same texture payload is recognized in both builds. It does **not** make addresses portable, make descriptor numbers semantic, prove shader sampling, or establish draw, XPP, or Zeke ownership. The capture explicitly records `shader_reference_proven=0`.
+
+#### What will the next test prove?
+
+Narrow the surface allowlist to a texture relationship with stronger ownership evidence. The next candidate must be distinguishable from shared environment or utility surfaces and must produce recognizable topology or independently proved XPP ownership before it enters character assembly.
+
+### Exact tool and publication receipts
+
+- Wheel: **102,726 bytes**, SHA-256 `8a424234f3a2801c4cfb12c6d22669fe37d635d7e558d63343193bd24ea79118`
+- Test suite: **119 passed**
+- Allowlist: **501 lines / 32,565 bytes**, SHA-256 `d5aa557786472068f197d84b003a59c1cb8b69bcd54e4c785d97b5090663400d`
+- Runtime bounds: **512 entries / 40 KiB**
+
+| Published image | Size | SHA-256 |
+|---|---:|---|
+| Foreground capture proof | **1,513,891 bytes** | `8bc69d0bca4dfa9d27d5a55bcf5d27a1edd886a262888561df8b6e41b356740c` |
+| Blender angle 1 | **894,199 bytes** | `db03e80648b0c19db834d0a38bbe7c2c12e5d0423fce0b19e91f2c9910ffda67` |
+| Blender angle 2 | **862,993 bytes** | `0be98aedd2ffe5cc279026ccc2b914e7b8f59c5f6bc1faf7b74b8a2dfde58b74` |
+| Blender angle 3 | **888,051 bytes** | `0e62aadb5a733d854be4259441016da879339f210a15f3f3e70b8cc8a880c809` |
+
+The allowlist, GLBs, JSON reports, raw payloads, private paths, and game data remain unpublished. The four normal-resolution images publish immediately as progress evidence; they do not satisfy or gate the future 3840×2160 fully assembled, textured Zeke render.
 
 ## 2026-08-22 — Texture-bound topology capture completes, but the texture is a dummy false positive
 
