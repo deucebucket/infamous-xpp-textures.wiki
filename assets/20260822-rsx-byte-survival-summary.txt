@@ -1,0 +1,45 @@
+inFAMOUS 1 model-pipeline runtime checkpoint
+Date: 2026-08-22
+
+Scope
+- Sanitized aggregate evidence for open packed-stream correlation issue #24.
+- No runtime address, private implementation detail, trace, payload, or game data is included.
+- xpp-tool remains 2.3.0; decoded semantics, export, and injection remain false.
+
+Run 1 — cross-run exact-target search
+- Known final vertex targets: 5
+- Total target bytes: 1,280
+- Exact RSX upload matches: 0
+- Mean / median FPS: 22.664 / 22.705
+- Fatal/assert events: 0
+
+Run 2 — live-range bridge
+- Exact SPU output matches: 6
+- Live ranges retained: 6 / 6
+- Bounded RSX overlap records: 64
+- Exact full-target overlap matches: 0
+- First overlap after the observed SPU output: 2.964353 seconds
+- Mean / median FPS: 12.901 / 13.195
+- Fatal/assert events: 0
+
+Run 3 — current-run byte survival
+- Exact SPU output matches: 6
+- Bounded RSX overlap records: 64
+- Exact full-target overlap matches: 0
+- 324-byte candidate instances: at most 111 and 109 bytes unchanged
+- Companion candidate arrays: at most 3 and 1 bytes unchanged
+- Observed RSX shape: attribute 0, float32x3, stride 12, main-memory triangles
+- Mean / median FPS: 14.764 / 15.045
+- Fatal/assert events: 0
+
+RR — Really Readable rundown
+What happened: The complete SPU arrays were found at their output boundary, and their live ranges later overlapped GPU vertex uploads, but only fragments of the original bytes survived.
+What it means: Bind-pose arrays are transformed or overwritten before the final RSX upload.
+Why: A same-size SPU canary can be transported correctly yet have no visible effect because it runs before the later model-processing stage.
+What the next test proves: A disabled-by-default one-float change in the private final upload copy can prove or reject the final model-injection boundary without modifying guest memory.
+
+Decision
+- This is not a memory-cap or malformed-XPP result.
+- SPU replacement is too early for visible model injection.
+- The final upload copy is the next bounded gate.
+- The screenshots prove scene reachability only; the metrics are descriptive, not comparative.

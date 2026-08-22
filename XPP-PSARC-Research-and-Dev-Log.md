@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A separate runtime checkpoint now places three known final RSX arrays intact inside the same stable 560-byte SPU output in two independent arms. This is a direct packed-input-to-final-byte bridge for **3 / 5** arrays. Two arrays and same-run draw-consumer binding remain open, so the `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint now follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. This explains the prior visually unchanged SPU canary without changing the `xpp-tool` status or any semantic/export/injection gate.
 
 ### RR — Really Readable rundown
 
@@ -16,6 +16,61 @@ A separate runtime checkpoint now places three known final RSX arrays intact ins
 - **What it means:** every active vertex tab can be turned into numbers and returned to the exact captured bytes. The numbers' model meanings remain unknown.
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
+
+## 2026-08-22 — Parent issue #24: SPU arrays are transformed before final RSX upload
+
+This sanitized runtime checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the source repository or `xpp-tool`. It follows the known SPU output into later GPU vertex-upload overlap and measures how many source bytes survive.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Three bounded tests tightened the relationship one step at a time. A cross-run search found **0 / 5** exact final arrays in later uploads. Live tracking then retained **6 / 6** current-run SPU output ranges and captured **64** later RSX overlaps, again with zero full exact matches. The final test compared the current-run source bytes directly: the two 324-byte instances retained at most **111** and **109** bytes, while companion arrays retained at most **3** and **1** bytes.
+
+#### What does it mean?
+
+The SPU output is an earlier model-processing stage, not the final vertex data consumed by the GPU. The game transforms or overwrites these bind-pose arrays before the final RSX upload. **RSX** is the PS3 GPU.
+
+#### Why does this explain the unchanged strong canary?
+
+The earlier replacement hash proved the SPU copy changed exactly, but the later pipeline then changed or replaced those bytes before rendering. The negative screenshot was therefore a stage-placement result. It was not evidence of a PS3 memory cap, a malformed XPP container, or a failed same-size copy.
+
+#### What will the next test prove?
+
+A separately gated, disabled-by-default one-float change in the private final upload copy can test the actual visible boundary without modifying guest memory. A bounded visible deformation would prove that final upload is the correct model-injection gate; no deformation would reject the remaining draw/attribute assumption.
+
+### Exact aggregate boundary
+
+| Run | Exact observation | Descriptive mean / median FPS |
+|---|---|---:|
+| Cross-run target search | **5 targets / 1,280 bytes; 0 exact upload matches** | **22.664 / 22.705** |
+| Current-run live ranges | **6 / 6 ranges; 64 overlaps; 0 full exact matches** | **12.901 / 13.195** |
+| Current-run byte survival | **6 exact SPU outputs; 64 overlaps; 0 full exact matches** | **14.764 / 15.045** |
+
+The byte-survival overlaps were `attr0`, float32×3, stride 12, main-memory triangle draws. This is an exact observed format and draw shape, not authorization to label the source array `POSITION`.
+
+### Foreground proof
+
+Run 1, exact-target search:
+
+![Run 1 reached foreground rooftop gameplay](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run1-gameplay.png)
+
+Run 2, current-run live-range bridge:
+
+![Run 2 reached the foreground Zeke scene](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run2-gameplay.png)
+
+Run 3, current-run byte-survival observer:
+
+![Run 3 reached the foreground Zeke scene](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run3-gameplay.png)
+
+Screenshot identities: run 1 **1,691,553 bytes**, SHA-256 `cf4741915ecf63a6ab2c9c5e4ae76f7dc9d852d0e1a9d36c0c03e8af5bd73d32`; run 2 **930,495 bytes**, SHA-256 `387e56877e04a4735dfa439a61e9f875326890942bce634247b0113bdc7a88de`; run 3 **1,258,572 bytes**, SHA-256 `3e26dfb42cd7f986cca27a2d31f82973fcf1f399610a5f10ffc794bd934bf4a5`. They prove scene reachability and stable execution, not HD rendering, semantic identity, or injection.
+
+- [Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-byte-survival-summary.txt): **2,118 bytes**, SHA-256 `8a0578cc8fdce884e976c89dabad539e9ace8c634b230ddc2b8708d4e412cf7d`
+- [Run 1 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run1-metrics.csv): **729 bytes**, SHA-256 `6a334bfa317ea00914487a789dd7301af227874b50691f3b4d6081d56da58f45`
+- [Run 2 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run2-metrics.csv): **721 bytes**, SHA-256 `a9b3719b7cb2d49dc3ba138ff7c82564706a7bf13327be710d306c90764b3b57`
+- [Run 3 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run3-metrics.csv): **731 bytes**, SHA-256 `0514e805cd1c2e6cd6b6549827e82f7eee5247caad4ba99f15736dbc648720b9`
+
+All runs recorded zero fatal/assert events and completed exact teardown. Metrics are descriptive only because observer workload and scene timing differ. No focused trace, runtime address, target blob, candidate payload, game data, proprietary payload, private implementation detail, or private repository link is published. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, and injection remain false.
 
 ## 2026-08-22 — Parent issue #24 same-size output canary: transport pass, visual binding negative
 

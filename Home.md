@@ -6,7 +6,29 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current result — all five RSX vertex arrays round-trip exactly
+## Current runtime interpretation — SPU bind-pose arrays change before RSX upload
+
+The runtime checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) now follows the known SPU output into later vertex-upload overlap. The original arrays do not survive there intact.
+
+![Foreground gameplay during the current-run byte-survival checkpoint](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run3-gameplay.png)
+
+Screenshot: **1,258,572 bytes**, SHA-256 `3e26dfb42cd7f986cca27a2d31f82973fcf1f399610a5f10ffc794bd934bf4a5`. It proves foreground reachability, not HD rendering or model deformation.
+
+### RR — Really Readable rundown
+
+- **What happened:** six exact SPU outputs were tracked into **64** bounded RSX upload overlaps. None kept a complete target array. The two 324-byte candidates retained at most **111** and **109** bytes; companion arrays retained only **3** and **1** bytes.
+- **What it means:** the SPU result is an earlier, bind-pose-like stage. The game transforms or overwrites it before the final GPU upload.
+- **Why:** this explains why exact strong replacement at the SPU boundary could leave the picture unchanged. The finding points to pipeline stage order—not a PS3 memory cap or malformed XPP container.
+- **What the next test proves:** a disabled-by-default one-float canary in the private final upload copy can prove whether that last boundary controls the visible draw without changing guest memory.
+
+Across the three bounded runs, exact cross-run target search returned **0 / 5**, live tracking retained **6 / 6** ranges with **64** overlaps and zero full exact matches, and current-run survival remained partial. The descriptive mean / median FPS values were **22.664 / 22.705**, **12.901 / 13.195**, and **14.764 / 15.045**; observer workload differs, so these are not a performance comparison.
+
+- [Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-byte-survival-summary.txt): **2,118 bytes**, SHA-256 `8a0578cc8fdce884e976c89dabad539e9ace8c634b230ddc2b8708d4e412cf7d`
+- [Run 1 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run1-metrics.csv) · [run 2 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run2-metrics.csv) · [run 3 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-rsx-survival-run3-metrics.csv)
+
+No runtime address, focused trace, candidate blob, captured payload, game data, or private source link is published. `xpp-tool` remains **2.3.0**; semantic, export, and injection gates remain false.
+
+## Current tooling result — all five RSX vertex arrays round-trip exactly
 
 `xpp-tool` 2.3.0 adds the missing `cmp32` decoder and exact byte reconstruction. All five vertex arrays bound to the visible Zeke draw are now numerically readable and byte-rebuildable; unsupported numeric arrays are down to zero.
 
