@@ -19,11 +19,13 @@ The runtime-complete export uses that exact index plus **three captured vertex s
 - **What happened:** the exact package record, runtime index, and three captured vertex streams produced a coherent hair-shell mesh in Blender 5.2.0.
 - **What it means:** one real Zeke geometry component now has an end-to-end evidence chain. This is stronger than the earlier unattributed diagnostic fragment.
 - **Why this is not a full model:** the mesh has **zero UV layers and zero armatures** and uses a neutral diagnostic material. Retail material ownership, skinning, rigging, the rest of Zeke, 4× textures, and injection remain unproved.
-- **What the next test proves:** continue publishing components as they are bound. Use quick regular-resolution renders for partial pieces; reserve 4K for the fully assembled Zeke model after ownership, UV, material, and rig gates close.
+- **What the next test proves:** continue publishing component and progress renders immediately at quick normal resolution. The first new-policy **4K** image is a 3840×2160 render of one fully assembled, textured Zeke containing his head, hair, body/skin, clothes, and gear—not a requirement to render every fragment at 4K.
 
 [Sanitized component summary](/deucebucket/infamous-xpp-textures/wiki/assets/zeke-record-533752-first-4k-summary.json): **703 bytes**, SHA-256 `b44f8b695277df33f073640539e9762fee249159bf645d87f2b9f624bbc73f47`. The 3840×2160 PNG is **6,262,555 bytes**, SHA-256 `e5b1d121605c5e093da5408fc93dbd167d6a75f12b863ef1db5e92c774a6e6e9`.
 
-The first partial was rendered at 4K before the resolution policy was corrected. Evidence continues to publish progressively: a render never blocks counts, hashes, logs, or other safe wiki proof from being posted.
+The first hair partial was rendered at 4K before this policy was corrected and remains as a historical artifact. Once full assembly exists, publish the first 4K immediately; then add closeups, multi-angle shots, a turntable, a 4×-texture mode, and a clearly labeled authored-PBR mode progressively. None of those images gates any other artifact or wiki evidence.
+
+**4× textures and 4K output are separate concepts.** “4×” describes the source texture scale relative to retail assets. “4K” describes the final 3840×2160 output canvas. A model can use retail textures on a 4K canvas, or 4× textures on a smaller canvas.
 
 ## Current tooling — xpp-tool 2.8 validates runtime-only draw bundles
 

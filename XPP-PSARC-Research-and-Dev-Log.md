@@ -17,6 +17,15 @@ The first **runtime-complete Zeke geometry component** is now proved: `male_base
 - **Why:** topology and payload identity now reconcile with the proved hair owner, but the mesh still has no proved UVs, retail material, skinning, armature, full-character assembly, 4× textures, or injection.
 - **What the next test proves:** bind and publish the remaining components progressively, then reconcile XPP wrapper, LOD, material, joint palette, skeleton, and rig before assembling the complete Zeke model.
 
+### RR — Really Readable render policy
+
+- **What happens now:** partial, component, and progress renders publish immediately at quick normal resolution.
+- **What “4K” means:** a **3840×2160 output canvas** showing the fully assembled, textured Zeke—head, hair, body/skin, clothes, and gear together. It does not mean every fragment needs its own 4K render.
+- **Why 4× is different:** **4× source texture scale** describes texture resolution relative to the retail asset; it is independent of the render canvas. Retail textures can be shown at 4K, and 4× textures can be shown below 4K.
+- **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
+
+The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
 ## 2026-08-22 — xpp-tool 2.8.0 validates runtime-only topology exports
 
 [Issue #38](https://github.com/deucebucket/infamous-xpp-textures/issues/38) is closed **COMPLETED** through merged [PR #39](https://github.com/deucebucket/infamous-xpp-textures/pull/39). The feature commit is [`6f53ca31c29750c9a3b815d2ab49639a8feb2ee7`](https://github.com/deucebucket/infamous-xpp-textures/commit/6f53ca31c29750c9a3b815d2ab49639a8feb2ee7), merged as [`b93db18862a38e40286814228c5cd04bc3a3b3c1`](https://github.com/deucebucket/infamous-xpp-textures/commit/b93db18862a38e40286814228c5cd04bc3a3b3c1).
@@ -49,7 +58,7 @@ The caller must explicitly select one finite, zero-frequency **float32×3 positi
 - [Issue #36](https://github.com/deucebucket/infamous-xpp-textures/issues/36) tracks assembly of independently proved components.
 - [Issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37) tracks UV and texture ownership plus honest retail, 4×, and authored-PBR display modes.
 
-Partials publish immediately at regular resolution, and safe evidence publishes without waiting for a render. The first partial remains 4K because it predates that policy; the correctly assembled full Zeke model receives the final 4K render.
+Partials publish immediately at quick normal resolution, and safe evidence publishes without waiting for a render. The existing 4K hair partial predates that policy. Once head, hair, body/skin, clothes, and gear are assembled and textured, publish the first 3840×2160 full-character render immediately; closeups, angles, turntable, 4×-texture mode, and labeled authored-PBR mode follow progressively without gating other evidence.
 
 ### Publication boundary
 
@@ -79,7 +88,7 @@ The neutral render is diagnostic. It does not demonstrate a textured, rigged, PB
 
 [Issue #36](https://github.com/deucebucket/infamous-xpp-textures/issues/36) will bind and assemble additional proven components as safe artifacts become available. [Issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37) will separately establish UV and retail texture ownership before comparing retail, 4×, and authored-PBR material modes.
 
-Partials publish immediately at regular resolution; renders never block other safe evidence. The first partial below predates that policy and remains 4K. The fully assembled, correctly bound Zeke model receives the final 4K render.
+Partials publish immediately at quick normal resolution; renders never block other safe evidence. The first partial below predates that policy and remains 4K. The first new-policy 3840×2160 render publishes as soon as the textured head, hair, body/skin, clothes, and gear form one full Zeke; later closeups, angles, turntable, 4×-texture mode, and labeled authored-PBR mode publish progressively.
 
 ![Proven Zeke hair component from the runtime-complete record](/deucebucket/infamous-xpp-textures/wiki/assets/zeke-hair-record-533752-first-4k-public.png)
 
@@ -109,7 +118,7 @@ The exact runtime position payload is proved for this draw. That does not by its
 
 #### What will the next test prove?
 
-Continue binding the remaining exact Zeke components and publish each safe artifact as it completes. Partial component renders now use quick regular resolution. A 4K render is reserved for the fully assembled Zeke model after component ownership, UV, material, skeleton, and rig gates close.
+Continue binding the remaining exact Zeke components and publish each safe artifact as it completes. Partial component renders use quick normal resolution. The first new-policy 4K render is a 3840×2160 image of the fully assembled, textured Zeke—head, hair, body/skin, clothes, and gear—not a 4K requirement for each fragment.
 
 ### Exact evidence
 
@@ -133,9 +142,11 @@ No GLB, `.blend`, runtime payload, export report, render script, local path, or 
 
 ### Resolution and evidence-publication policy
 
-This first partial was rendered at 4K before the resolution policy was corrected. Future partial components use quick regular-resolution renders; the fully assembled Zeke model receives the final 4K render.
+This first hair partial was rendered at 4K before the resolution policy was corrected and remains as historical evidence. Future partial, component, and progress renders publish immediately at quick normal resolution.
 
-Artifacts publish progressively as soon as each one passes its evidence and boundary checks. A render is one proof artifact, not a gate that delays safe counts, hashes, logs, summaries, screenshots, or other wiki evidence.
+“4K” means a **3840×2160 output canvas**. The first new-policy 4K publishes immediately when one textured full Zeke includes his head, hair, body/skin, clothes, and gear. Closeups, multi-angle shots, a turntable, a 4×-texture mode, and a clearly labeled authored-PBR mode follow progressively.
+
+“4× textures” describes the source texture scale relative to retail; it is separate from the 4K canvas. Artifacts publish as soon as each passes its evidence and boundary checks. No render or display mode gates safe counts, hashes, logs, summaries, screenshots, or other wiki evidence.
 
 ## 2026-08-22 — xpp-tool 2.7.0 Blender diagnostic export
 
@@ -2160,7 +2171,7 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 5. Generate a strict multi-record bundle with `runtime-bundle`; do not commit or distribute its game-derived manifest, metadata, or payloads.
 6. Require exact candidate log matches, foreground screenshots, longer traversal, pause/unpause, controlled movement, focused metrics, and a clean fallback to the one-record bundle.
 7. Stop at the first load failure, visual defect, missing candidate identity, or memory regression; widen only in controlled batches.
-8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: record 533752 now closes the first runtime-complete component chain as Zeke's hair, but UVs, retail material, weights, joints, skeleton, full-character assembly, rigging, 4× textures, and injection remain unproved. Continue component-by-component ownership at regular render resolution and reserve 4K for the complete assembled model.
+8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: record 533752 now closes the first runtime-complete component chain as Zeke's hair, but UVs, retail material, weights, joints, skeleton, full-character assembly, rigging, 4× textures, and injection remain unproved. Publish component progress immediately at quick normal resolution; publish the first 3840×2160 image once textured head, hair, body/skin, clothes, and gear form one full Zeke, then add the later display modes progressively.
 9. Publish safe counts, hashes, logs, summaries, screenshots, and renders progressively as each artifact passes its own checks; no render may gate unrelated wiki evidence.
 
 ## Dev-log update standard
