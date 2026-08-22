@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two candidates. The first hash-gated follow-up rejected the repeated 128-vertex candidate for its tested scene/window. A timing-corrected census then captured visible Zeke at 2:28 and found a 325-vertex pair plus a stable 60-vertex pair. The exact 60-vertex canary became a narrow visual negative. The larger 325-slot candidate has now been fully covered in three safe windows and is also rejected as the visible Zeke position stream for this rooftop scene. A broader consumer census is the next gate. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke at 2:28 and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters now prove the filters actually saw 9,551 eligible occurrences across five frames but emitted only five entries because repeated uses collapsed under the identity key. The next gate is occurrence/context discrimination, not broader formats or memory. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -17,7 +17,63 @@ A later runtime checkpoint follows the exact SPU output ranges into bounded RSX 
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
 
+## 2026-08-22 — Parent issue #24: census dedup hid 9,546 later occurrences
+
+This sanitized checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. Its question was whether the prior census emitted one identity per frame because format filters rejected the rest, or because repeated eligible uses collapsed under the deduplication key.
+
+The counters prove deduplication was the blind spot.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Across five exact foreground frames, the existing filters accepted **9,551 float32×3 identity occurrences** but emitted only **five entries**—one per frame. The candidate/entry counts were **1910/1, 1910/1, 1910/1, 1909/1, and 1912/1**. Exact vertex, index, and descriptor identity collapsed **9,546 later occurrences**.
+
+#### What does it mean?
+
+The earlier one-candidate-per-frame result was a deduplication artifact, not a lack of compatible candidates. No position format or memory bound needs widening to explain the missing search space.
+
+#### Why does this revise the earlier canary interpretation?
+
+**Proven:** the canary changed the first matching occurrence per flip. **Inference:** a later occurrence sharing that geometry identity may be the visible Zeke use under a different transform, shader program, material, or render pass. **Unknown:** which occurrence, if any, owns Zeke. The first-use negatives remain valid, but they do not reject all later uses.
+
+#### What will the next test prove?
+
+Add bounded occurrence/context evidence—such as occurrence ordinal plus stable program or transform context—then select a small justified occurrence window. Mutating all ~1,910 uses at once would destroy attribution. Raising memory limits or widening formats does not address the proven blind spot.
+
+### Exact coverage table
+
+| Frame | Persistent draws | Eligible identity occurrences | Emitted identity entries |
+|---:|---:|---:|---:|
+| 1 | **1,943** | **1,910** | **1** |
+| 2 | **1,943** | **1,910** | **1** |
+| 3 | **1,943** | **1,910** | **1** |
+| 4 | **1,942** | **1,909** | **1** |
+| 5 | **1,945** | **1,912** | **1** |
+| **Total** | **9,716** | **9,551** | **5** |
+
+The full counter chain was **9,716 persistent draws → 9,701 indexed/readable draws → 12,891 interleaved blocks → 12,861 bounded blocks → 9,701 attribute-0 blocks → 9,551 float32×3 / matching-stride / zero-frequency candidates → 9,551 eligible occurrences → five emitted entries**. Every per-frame and total invariant passed. No filter was widened, no mutation occurred, payload logging remained off, and guest memory remained untouched.
+
+### Screenshot-linked scene proof
+
+![Normal Zeke during the exact occurrence-coverage census](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-coverage-foreground.png)
+
+Five frames completed from internal **2:27.761 through 2:28.268**. Screenshot: **1,236,807 bytes**, SHA-256 `0b541ae967fcbe46940ba70969431b94d747dc109460624c2188f24ccc9f7470`. It proves scene and timing coverage, not occurrence ownership or HD rendering.
+
+### Sanitized evidence and descriptive metrics
+
+- [Coverage table](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-coverage.tsv): **551 bytes**, SHA-256 `111931a1d6b459046f88bc0d9bf3dc9c000d59b1f0d3a1327238099d7de133ab`
+- [Metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-coverage-metrics.csv): **993 bytes**, SHA-256 `931091f77f4888830f12ad6d4d02f0595caf42058032eb0721b5f68da420558e`
+- [Metrics summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-coverage-metrics-summary.txt): **329 bytes**, SHA-256 `b43ba29ccf914f9e70a3d511cd26f271e8d0ab311a203cf9b5aed94876b99273`
+- [Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-occurrence-summary.txt): **3,246 bytes**, SHA-256 `728b2f37ad492bbb5dd885b3966351f347ccc6907d944c073dca9d28f13e57fa`
+
+The 27 startup-and-scene samples measured **24.902 mean / 26.770 median FPS**, **362.074% mean / 359.000% median process CPU**, **1,589,192.593 KiB mean / 1,485,208 KiB median RSS**, **42.889% mean / 0% median coarse GPU busy**, and **14.690 W mean / 15.064 W median slowPPT**. Instantaneous zero-GPU samples remain included. Audio was active at **48 kHz stereo**. These are descriptive reachability measurements, not an optimization comparison.
+
+No raw log, guest address, private source detail, local path, payload byte, game data, or secret is published here. Clean teardown left no emulator process. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, and injection remain false.
+
 ## 2026-08-22 — Parent issue #24: complete 325-slot canary rejects visible-Zeke identity
+
+> **Correction from the occurrence counters:** the three partial windows cover all 325 slots of the **first matching occurrence**. Roughly 1,910 eligible occurrences share the identity in each frame. The first-use negative remains valid; later-use ownership is unresolved.
 
 This sanitized checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. Its dual success condition was: keep every event within the established **512-byte safety ceiling**, and cover all 325 candidate Z slots while Zeke was visible.
 

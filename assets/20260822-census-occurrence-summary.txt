@@ -1,0 +1,66 @@
+inFAMOUS 1 model research — visible-consumer occurrence coverage
+Date: 2026-08-22
+Scope: sanitized aggregate runtime result for open public issue #24
+
+RR — Really Readable rundown
+
+What happened:
+- The existing visible-consumer filters saw 9,551 eligible float32x3 identity occurrences across five frames.
+- Only five identity entries were emitted: one per frame.
+- Per-frame candidate/entry counts were 1910/1, 1910/1, 1910/1, 1909/1, and 1912/1.
+- The exact buffer/index/descriptor deduplication key collapsed 9,546 later occurrences.
+- The foreground screenshot shows normal Zeke at the exact 2:28 window.
+
+What it means:
+- The previous one-candidate-per-frame result was a deduplication artifact, not a lack of format-compatible candidates.
+- The earlier partial canary changed the first matching occurrence per flip.
+- Inference: a later occurrence sharing the same geometry identity may be the visible use under another transform, program, material, or render pass.
+- Unknown: which occurrence, if any, owns Zeke.
+
+Why this changes the search:
+- Widening position formats or raising memory limits does not solve the proven blind spot.
+- Mutating all roughly 1,910 uses would destroy attribution and is not an acceptable shortcut.
+
+What the next test proves:
+- Add bounded occurrence/context evidence, such as occurrence ordinal plus stable program or transform context.
+- Select a small justified occurrence window for the next canary.
+- Preserve exact identity, timing, event, and memory bounds.
+
+Exact per-frame coverage
+
+Frame 1: 1,943 persistent draws; 1,910 eligible occurrences; 1 emitted identity
+Frame 2: 1,943; 1,910; 1
+Frame 3: 1,943; 1,910; 1
+Frame 4: 1,942; 1,909; 1
+Frame 5: 1,945; 1,912; 1
+Total: 9,716 persistent draws; 9,551 eligible occurrences; 5 emitted identities
+
+Exact cumulative chain
+
+- persistent upload draws: 9,716
+- indexed-triangle draws: 9,701
+- readable bounded index draws: 9,701
+- interleaved blocks: 12,891
+- bounded index/vertex-size blocks: 12,861
+- attribute-0 blocks: 9,701
+- float32x3 blocks: 9,551
+- matching-stride blocks: 9,551
+- zero-frequency candidates: 9,551
+- eligible identity occurrences: 9,551
+- emitted identity entries: 5
+
+All per-frame and total counter invariants passed. No filter was widened, no mutation occurred, payload logging remained off, and guest memory remained untouched.
+
+Runtime proof
+
+- five frames completed from internal 2:27.761 through 2:28.268
+- foreground screenshot: 1,236,807 bytes; SHA-256 0b541ae967fcbe46940ba70969431b94d747dc109460624c2188f24ccc9f7470
+- 27 metrics samples: 24.902 mean / 26.770 median FPS; range 8.420-31.120
+- process CPU: 362.074% mean / 359.000% median
+- RSS: 1,589,192.593 KiB mean / 1,485,208 KiB median
+- coarse GPU busy: 42.889% mean / 0% median; instantaneous zeros retained
+- slowPPT: 14.690 W mean / 15.064 W median
+- active 48 kHz stereo audio
+- clean exact-process teardown
+
+These metrics describe reachability and are not a performance comparison. The screenshot proves scene/timing coverage, not occurrence ownership or HD rendering. No raw log, guest address, private source detail, local path, payload byte, game data, or secret is published. xpp-tool remains 2.3.0; decoded semantics, export, and injection remain false.

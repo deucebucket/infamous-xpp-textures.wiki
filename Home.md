@@ -6,7 +6,24 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime result — all 325 candidate slots covered; visible-Zeke target rejected
+## Current runtime result — 9,551 eligible occurrences collapsed to five entries
+
+The latest checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) proves the old census filters saw thousands of compatible uses. Its per-frame identity key reduced roughly 1,910 occurrences to one emitted entry.
+
+![Coverage census shows normal Zeke in the exact 2:28 window](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-coverage-foreground.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** five frames contained **9,551 eligible float32×3 occurrences** but only **five emitted entries**. Per-frame candidate/entry counts were **1910/1, 1910/1, 1910/1, 1909/1, and 1912/1**.
+- **What it means:** the one-candidate-per-frame result was a deduplication artifact, not a narrow-filter failure. The key hid **9,546 later uses** of the same identity.
+- **Why this revises the canary result:** the earlier canary changed the first matching occurrence per flip. A later use may draw visible Zeke under different context, but that is an **inference**; ownership remains unknown.
+- **What the next test proves:** add bounded occurrence ordinal plus stable program/transform context. Do not mutate all uses and do not raise memory limits.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-census-occurrence-summary.txt): **3,246 bytes**, SHA-256 `728b2f37ad492bbb5dd885b3966351f347ccc6907d944c073dca9d28f13e57fa`. No mutation, performance improvement, or HD result is claimed. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+
+## Prior result — all 325 slots of the first matching occurrence covered
+
+**Correction from the coverage counters:** the three windows covered the first matching occurrence, not every later use sharing the identity. The screenshots remain valid first-use negatives; visible ownership across later occurrences is unresolved.
 
 The latest checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) divided one exact 325-slot candidate into three bounded windows. Every slot was changed across accepted foreground runs while Zeke remained visually normal.
 

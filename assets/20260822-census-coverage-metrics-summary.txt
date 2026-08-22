@@ -1,0 +1,15 @@
+samples=27
+fps_mean=24.902
+fps_min=8.420
+fps_max=31.120
+cpu_mean=362.074
+rss_mean_kib=1589192.593
+gpu_mean=42.889
+ppt_mean_w=14.690
+column_3_median=26.770
+column_4_median=359.000
+column_5_median=1485208.000
+column_6_median=0.000
+column_7_median=15.064
+audio=PipeWire RPCS3 output_FL/output_FR active
+format=s16le stereo 48000 Hz

@@ -2,7 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
-- [Latest: complete 325-slot canary negative](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-complete-325-slot-canary-rejects-visible-zeke-identity)
+- [Latest: census occurrence coverage](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-census-dedup-hid-9546-later-occurrences)
 
 ## Tracking
 
