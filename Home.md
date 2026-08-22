@@ -6,7 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current tooling result — fragment sampler proof is wired; runtime result is pending
+## Current premerge diagnostic — screenshot-space replay reveals a seated character-shaped cluster
+
+[Issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54) remains **OPEN** on the premerge `xpp-tool` 2.16 branch. Its bounded replay aligns all **16 exact v3 draws** in screenshot space—screen-normalized GPU coordinates corresponding to the captured image, not the game's 3D world space.
+
+![Final screenshot-space replay of all 16 v3 draws](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-v3-final-screen-space-seated-cluster.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the report contains **6,312 captured positions / 4,261 triangles**; Blender references **3,926 vertices**. Every draw statically references a target sampler. The corrected final replay is deterministic and aligns the captured pieces to their screenshot positions.
+- **What it means:** the neutral-color render forms a coherent seated character-shaped cluster with head/face placeholder geometry, layered jacket and shirt, arms and hands, pants and legs, and the held book or newspaper. This is the strongest assembled visual checkpoint so far.
+- **Why the claim is bounded:** that description is visual inference, not ownership proof. The capture may omit occluded, culled, or other-pass pieces. It is not a complete body, complete character, world-space model, textured model, PBR result, UV/material binding, rig, skinning result, or mod-ready asset.
+- **What the next test proves:** complete and review the 2.16 implementation, then connect the screenshot-space evidence to owned geometry, missing passes, attributes, materials, and transforms without treating the diagnostic placement as an editable world-space character.
+
+The first-pass view is preserved in the full devlog. The earlier edge-on view was an axis-view setup mistake and is not presented as negative model evidence.
+
+## Current tooling result — fragment sampler proof is wired; premerge runtime analysis is active
 
 [`xpp-tool` 2.15.0](https://github.com/deucebucket/infamous-xpp-textures/pull/53) independently decodes the captured fragment program and reconciles the samplers it statically references with the target-bound texture slots. The new `runtime-fragment-sampler-census` command can reject the enabled-but-unused texture-slot class before a draw reaches assembly.
 
@@ -14,8 +29,8 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 - **What happened:** [issue #52](https://github.com/deucebucket/infamous-xpp-textures/issues/52) closed **COMPLETED** through merged [PR #53](https://github.com/deucebucket/infamous-xpp-textures/pull/53), merge [`1cdb8aa806af07f6798c7e35d904a76b1abc0ebc`](https://github.com/deucebucket/infamous-xpp-textures/commit/1cdb8aa806af07f6798c7e35d904a76b1abc0ebc). Verification passed **152 tests plus `compileall`**.
 - **What it means:** a target texture merely sitting in an enabled slot is no longer enough. The fragment program must also contain a static reference to that sampler before the tool counts it as referenced.
-- **Why the claim is bounded:** the corrected visual scope is **glasses plus the book being read**—partial prop recovery, not Zeke body geometry. Static sampler reference can remove enabled-but-unused bindings, but it cannot distinguish a legitimately sampled book draw from character geometry. No v3 runtime capture has run yet.
-- **What the next test proves:** run the v3 census over the prior glasses-and-book cluster. It will show which prop draws retain a statically referenced target sampler and whether any were admitted only by an unused enabled slot.
+- **Why the claim is bounded:** the corrected 2.14 visual scope is **glasses plus the book being read**—partial prop recovery, not Zeke body geometry. Static sampler reference can remove enabled-but-unused bindings, but it cannot by itself prove ownership or visible-pixel contribution. The later v3 capture is now under premerge 2.16 analysis above.
+- **What the next test proves:** finish the bounded 2.16 review and reconcile its screenshot-space cluster with owned geometry, missing passes, attributes, and materials.
 
 The wheel is **118,830 bytes**, SHA-256 `b6e38174f612a464d424c308f7ce11249e80ef69b07b679c9ffe651669a84881`. No fragment payload, capture bundle, texture, model artifact, or private path is published.
 

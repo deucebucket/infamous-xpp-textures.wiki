@@ -2,6 +2,8 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: premerge 2.16 screenshot-space replay](XPP-PSARC-Research-and-Dev-Log#2026-08-22--premerge-216-screenshot-space-replay-aligns-all-16-v3-draws)
+- [Open screen-space replay issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54)
 - [Latest: xpp-tool 2.15 fragment sampler gate](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2150-validates-fragment-referenced-sampler-bundles)
 - [Latest: xpp-tool 2.14 affine position replay](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2140-replays-affine-positions-into-the-first-coherent-assembly)
 - [Latest: xpp-tool 2.13 real program census](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2130-analyzes-the-real-16-event-program-census)
