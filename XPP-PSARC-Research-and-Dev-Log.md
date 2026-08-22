@@ -4,18 +4,65 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric decode/encode round trips. The last two `cmp32` arrays decode signed 11/11/10 fields from one 32-bit word, derive W as 1, and rebuild the original word exactly.
+`xpp-tool` **2.4.0** now has a fail-closed cross-build oracle. The first owned BCUS98119-to-NPUA80480 comparison found the same supported PSARC container contract and **2,296** slot-qualified shared packages, but not one shared package was byte-identical. NPUA also carries **446** additional packages and **444** basenames duplicated across its two archive slots. Direct replacement transfer is unauthorized.
 
-This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
+This completes [issue #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28) through merged [PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29). It does not authorize a mod for the NPUA build. The next separate gate is target-native, slot-qualified replacement routing and validation.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses, and the context census rejected a later shader/transform split for the 60-slot identity. The new format inventory now proves every bounded attribute-0 record excluded before float32×3 in the accepted scene is half-float3 with a 6-, 10-, or 16-byte stride. The next gate is half-float3 identity binding, not another 60-position canary. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses, and the context census rejected a later shader/transform split for the 60-slot identity. The new format inventory now proves every bounded attribute-0 record excluded before float32×3 in the accepted scene is half-float3 with a 6-, 10-, or 16-byte stride. The next gate is half-float3 identity binding, not another 60-position canary. The oracle changes none of those runtime findings; all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
-- **What happened:** `attr2` and `attr10`, the two previously unread `cmp32` arrays, now decode and reconstruct exactly. Numeric coverage is **5 / 5**, with zero unsupported arrays.
-- **What it means:** every active vertex tab can be turned into numbers and returned to the exact captured bytes. The numbers' model meanings remain unknown.
-- **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
-- **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
+- **What happened:** the oracle compared **2,296** slot-qualified shared package entries across the two owned packed profiles. All **2,296** changed; **2,034** changed without changing uncompressed size.
+- **What it means:** the archive layouts are structurally comparable, but the payloads are release-specific. Matching names and sizes do not make direct transfer safe.
+- **Why:** NPUA has **444** basenames repeated across archive slots. The real identity must include the slot and complete manifest name, and the candidate must be rebuilt for the target profile.
+- **What the next test proves:** a separate NPUA router can prove exact slot selection, target-native validation, and fail-closed handling of ambiguous names before any install or runtime experiment.
+
+## 2026-08-22 — xpp-tool 2.4.0 cross-build oracle
+
+[Issue #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28) is closed **COMPLETED** through merged [PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29), merge [`cb0d6ec52b0d859e9adb887f0e789bc959deff10`](https://github.com/deucebucket/infamous-xpp-textures/commit/cb0d6ec52b0d859e9adb887f0e789bc959deff10). The feature commits are [`8bb80de2226df53e301c3bf782bb5af78d32f207`](https://github.com/deucebucket/infamous-xpp-textures/commit/8bb80de2226df53e301c3bf782bb5af78d32f207) and [`951118522195d4217e6df5d8c2bd67ca3225449c`](https://github.com/deucebucket/infamous-xpp-textures/commit/951118522195d4217e6df5d8c2bd67ca3225449c).
+
+The new `profile-oracle` command compares two protected two-archive profiles by archive slot and case-insensitive full manifest name. It emits only aggregate format, count, byte-comparison, and routing results. It never authorizes direct cross-build replacement transfer.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The oracle read the two owned packed profiles under the same supported PSARC contract. BCUS contained **2,296** package entries and NPUA contained **2,742**. It paired **2,296** entries by archive slot and complete manifest name; all **2,296** had different bytes, although **2,034** kept the same uncompressed size.
+
+#### What does it mean?
+
+The releases share a recognizable package catalog and container shape, but their package payloads are not interchangeable. A same-size change can be a build-specific re-encode or content change; size equality does not prove semantic equality, mod compatibility, or permission to transfer bytes.
+
+#### Why must routing include the archive slot?
+
+A **PSARC** is the packed archive holding many XPP/XPPS packages. Its **manifest** is the ordered name list used to locate those entries. NPUA has **444 package basenames duplicated across `install1` and `install2`**, while BCUS has none. A basename-only rule can therefore point at more than one NPUA package. **Slot-qualified routing** uses the install slot plus the full manifest name, so ambiguous short names fail closed.
+
+#### What will the next test prove?
+
+A separate NPUA-native routing gate must take an owned replacement source, select the exact target slot and full manifest identity, rebuild it against the target profile, and pass target validation. Only after that structural proof should a protected install and runtime test be considered. This checkpoint does not authorize direct BCUS-to-NPUA payload copying.
+
+### Exact aggregate comparison
+
+Both archive pairs use the supported PSARC version **1.3** contract: zlib compression, **65,536-byte** blocks, **30-byte** entry records, and flags **3**.
+
+| Scope | BCUS packages | NPUA packages | Shared and compared | Byte-identical | Changed | Same-size changed | NPUA extra |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `install1` | 492 | 493 | 492 | 0 | 492 | 453 | 1 |
+| `install2` | 1,804 | 2,249 | 1,804 | 0 | 1,804 | 1,581 | 445 |
+| **Combined** | **2,296** | **2,742** | **2,296** | **0** | **2,296** | **2,034** | **446** |
+
+Pair-wide basename census: BCUS **0** duplicates; NPUA **444** duplicates. Slot-qualified full-name pairs were unambiguous, but flat basename routing is not. The oracle verdict is `routing-ambiguous`, and `direct_replacement_transfer_authorized` is `false`.
+
+### Evidence and release boundary
+
+- [Aggregate full-byte oracle](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-npua-cross-build-oracle.json): **3,647 bytes**, SHA-256 `23c8aa9856a91123f7fe7e3296851e14f2ced9ebb1f9f9230a176741decd8640`
+- Focused oracle tests: **7 passed**
+- Full test suite: **55 passed**
+- Wheel: **78,381 bytes**, SHA-256 `ebd365f00fee019e2dc63e687537f3887582cfac94349bb74d25314b41b60e15`
+
+The pre/post reference stat receipts matched exactly. They remain private and are not attached. No install, extraction, or live RPCS3 run was performed. The published JSON passed the path, package-name, license, executable, receipt, and archive-hash boundary scan: it contains aggregate counts and container parameters only. No game package, payload, per-package hash, local path, executable identity, archive hash, license material, or reference receipt is published.
+
+No screenshot accompanies this result because an image cannot prove whole-profile byte identity or routing safety. This is a tooling and catalog result, not runtime, HD, model, or injection proof.
 
 ## 2026-08-22 — Parent issue #24: visible format inventory finds a half-float3 pool
 
@@ -72,11 +119,11 @@ The 27 startup-and-scene samples measured **26.116 mean / 29.940 median FPS**, r
 - [Metrics summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-metrics-summary.txt): **275 bytes**, SHA-256 `bbfea9c047ad023f2a56c7425fb87610ff1e253b617100c41aa154e868a2433c`
 - [Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-summary.txt): **3,162 bytes**, SHA-256 `50dcb543b6cb868e99645635cca9d24bf5e10d7787c0f3cb75e3ccc220b1002d`
 
-### Future NPUA80480 cross-build profile
+### NPUA80480 cross-build profile boundary
 
-An immutable owner-supplied **NPUA80480 v1.00** reference can later serve as a separate cross-build comparison profile. It was not used by this runtime test and remains outside the live profile. Renderer-critical content is still packed in two PSARCs, with no loose XPP/XPPS files, so it is not automatic loose-file injection. BCUS98119 remains the primary native render authority; cross-release names or addresses require explicit reviewed mapping.
+An immutable owner-supplied **NPUA80480 v1.00** reference served the separate aggregate cross-build oracle above. It was not used by this runtime test and remains outside the live profile. Renderer-critical content is still packed in two PSARCs, with no loose XPP/XPPS files, so it is not automatic loose-file injection. BCUS98119 remains the primary native render authority; cross-release names, package identities, or addresses require explicit reviewed mapping.
 
-No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
+No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. The current tool release is **2.4.0**; parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
 
 ## 2026-08-22 — Parent issue #24: context census rejects the later-context hypothesis
 
@@ -1647,12 +1694,12 @@ The immediate next gate is narrower than conversion: correlate the three compres
 
 ## Tooling proof
 
-Current package version: `2.3.0`; complete numeric-coverage merge: [`883add96623f408c7927a9e431274b417dcdd53d`](https://github.com/deucebucket/infamous-xpp-textures/commit/883add96623f408c7927a9e431274b417dcdd53d)
+Current package version: `2.4.0`; cross-build-oracle merge: [`cb0d6ec52b0d859e9adb887f0e789bc959deff10`](https://github.com/deucebucket/infamous-xpp-textures/commit/cb0d6ec52b0d859e9adb887f0e789bc959deff10)
 
 | Check | Result |
 |---|---:|
-| Automated tests | **48 passed** |
-| Current capture-report checks | **compileall, two byte-identical schema-version-6 reports, and diff-check passed**; no CI configured |
+| Automated tests | **55 passed**; focused oracle suite **7 passed** |
+| Current oracle checks | **deterministic aggregate report, compileall, diff-check, CLI discovery, and wheel build passed** |
 | Visible topology draw binding | **1 exact record / 1 draw / 5 raw attributes structurally bound** |
 | Supported numeric round trips | **5 / 5 raw attributes exact**; unsupported numeric arrays **0**; coverage complete `true` |
 | Packed-stream binding | **Stream zero: 26 / 26 records, 260 / 260 bytes, one unique exact layout** |
@@ -1663,7 +1710,7 @@ Current package version: `2.3.0`; complete numeric-coverage merge: [`883add96623
 | Zero-replacement runtime control | Opening comic reached |
 | Safe enhanced-1× runtime control | Controllable rooftop gameplay reached |
 
-[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). [PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) merged strict preflight, JSON reporting, and observed startup-bound policy, closing [issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6). [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10) merged deterministic runtime identities and BCn mip-prefix allowlists, closing [issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8). [PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13) merged strict atomic host-replacement bundles, closing [issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12). [PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15) merged deterministic fail-closed character compatibility reports, closing [issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) and advancing [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9). [PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19) bound exact retail topology to a captured draw, closing [issue #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18). [PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21) bound raw RSX vertex descriptors to that draw, closing [issue #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20). [PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23) merged exact numeric round trips for the three initially supported descriptor formats, closing [issue #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22). [PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25) merged the unique stream-zero reconstruction checkpoint. [PR #27](https://github.com/deucebucket/infamous-xpp-textures/pull/27) completed numeric coverage by adding exact `cmp32` round trips, closing [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26); [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) remains open for stage-aware correlation and semantics. The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
+[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). [PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) merged strict preflight, JSON reporting, and observed startup-bound policy, closing [issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6). [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10) merged deterministic runtime identities and BCn mip-prefix allowlists, closing [issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8). [PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13) merged strict atomic host-replacement bundles, closing [issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12). [PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15) merged deterministic fail-closed character compatibility reports, closing [issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) and advancing [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9). [PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19) bound exact retail topology to a captured draw, closing [issue #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18). [PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21) bound raw RSX vertex descriptors to that draw, closing [issue #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20). [PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23) merged exact numeric round trips for the three initially supported descriptor formats, closing [issue #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22). [PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25) merged the unique stream-zero reconstruction checkpoint. [PR #27](https://github.com/deucebucket/infamous-xpp-textures/pull/27) completed numeric coverage by adding exact `cmp32` round trips, closing [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26); [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) remains open for stage-aware correlation and semantics. [PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29) added the fail-closed two-profile oracle and closed [issue #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28); direct cross-build package transfer remains unauthorized. The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
 
 ### RR — Really Readable rundown
 

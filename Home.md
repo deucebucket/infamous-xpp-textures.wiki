@@ -6,6 +6,19 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current tooling result — cross-build oracle rejects direct package transfer
+
+[`xpp-tool` 2.4.0](https://github.com/deucebucket/infamous-xpp-textures/pull/29) can now compare two owned packed profiles without exposing package names or payload identities. The first BCUS98119-to-NPUA80480 oracle found the same supported PSARC container contract, but **0 / 2,296** slot-qualified shared packages were byte-identical. Direct transfer is therefore unauthorized.
+
+### RR — Really Readable rundown
+
+- **What happened:** BCUS contained **2,296** package entries and NPUA contained **2,742**. All 2,296 slot-qualified shared packages changed; **2,034** retained the same uncompressed size. NPUA also has **446** extra packages and **444** basenames duplicated across its two archive slots.
+- **What it means:** the two releases organize a large common catalog through the same kind of PSARC, but the package bytes are release-specific. A matching short filename—or even a matching size—is not permission or proof that a BCUS replacement can be copied into NPUA.
+- **Why:** **slot-qualified routing** identifies a package by both its install archive (`install1` or `install2`) and its complete manifest name. That matters because NPUA intentionally repeats hundreds of basenames across slots; basename-only routing could select the wrong target.
+- **What the next test proves:** a separate NPUA-native routing gate must rebuild and validate each replacement against its exact target slot and full manifest identity before any runtime test. It must not reuse BCUS payloads by assumption.
+
+[Aggregate oracle report](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-npua-cross-build-oracle.json): **3,647 bytes**, SHA-256 `23c8aa9856a91123f7fe7e3296851e14f2ced9ebb1f9f9230a176741decd8640`. The report contains aggregate counts and container parameters only—no package names, payload hashes, archive hashes, license data, or local paths. No install, extraction, or live emulator run was performed.
+
 ## Current runtime result — excluded visible formats are a bounded half-float3 pool
 
 The latest sanitized checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) inventories every bounded attribute-0 block rejected by the old float32×3 gate in the accepted visible-Zeke scene.
@@ -19,7 +32,7 @@ The latest sanitized checkpoint for open [issue #24](https://github.com/deucebuc
 - **Why this is not model proof:** the screenshot proves visible Zeke scene coverage, not ownership or position/normal/skinning semantics. A three-number shape can serve several roles.
 - **What the next test proves:** bind stable half-float3 shapes to exact vertex/index/descriptor identities, then compare them with the proven visible-Zeke topology before any mutation.
 
-[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-summary.txt): **3,162 bytes**, SHA-256 `50dcb543b6cb868e99645635cca9d24bf5e10d7787c0f3cb75e3ccc220b1002d`. No mutation, performance improvement, HD result, or model ownership is claimed. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-summary.txt): **3,162 bytes**, SHA-256 `50dcb543b6cb868e99645635cca9d24bf5e10d7787c0f3cb75e3ccc220b1002d`. No mutation, performance improvement, HD result, or model ownership is claimed. The current tool release is **2.4.0**; parent issue #24 remains open, and semantic/export/injection gates remain false.
 
 ## Prior runtime result — tested context does not split the 60-position use
 
@@ -169,7 +182,7 @@ Across the three bounded runs, exact cross-run target search returned **0 / 5**,
 
 No runtime address, focused trace, candidate blob, captured payload, game data, or private source link is published. `xpp-tool` remains **2.3.0**; semantic, export, and injection gates remain false.
 
-## Current tooling result — all five RSX vertex arrays round-trip exactly
+## Prior tooling result — all five RSX vertex arrays round-trip exactly
 
 `xpp-tool` 2.3.0 adds the missing `cmp32` decoder and exact byte reconstruction. All five vertex arrays bound to the visible Zeke draw are now numerically readable and byte-rebuildable; unsupported numeric arrays are down to zero.
 
@@ -200,6 +213,7 @@ Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices
 - [Completed vertex-round-trip issue #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22) and [merged PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23)
 - [Open stream-correlation issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) and [merged stream-zero PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25)
 - [Completed `cmp32` issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26) and [merged PR #27](https://github.com/deucebucket/infamous-xpp-textures/pull/27)
+- [Completed cross-build oracle issue #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28) and [merged PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29)
 
 ## Runtime research checkpoint — three final arrays found inside one stable SPU output
 

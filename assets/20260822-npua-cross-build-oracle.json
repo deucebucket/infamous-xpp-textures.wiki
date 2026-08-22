@@ -1,0 +1,116 @@
+{
+  "archive_contracts_match": true,
+  "archives": [
+    {
+      "ambiguous_shared_full_names": 0,
+      "byte_compared_shared_packages": 492,
+      "byte_identical_shared_packages": 0,
+      "changed_shared_packages": 492,
+      "left": {
+        "archive_bytes": 290273263,
+        "contract": {
+          "block_size": 65536,
+          "compression": "zlib",
+          "entry_size": 30,
+          "flags": 3,
+          "version": "1.3"
+        },
+        "entries_with_manifest": 493,
+        "manifest_entries": 492,
+        "package_entries": 492
+      },
+      "left_only_full_names": 0,
+      "left_package_entries": 492,
+      "right": {
+        "archive_bytes": 291420449,
+        "contract": {
+          "block_size": 65536,
+          "compression": "zlib",
+          "entry_size": 30,
+          "flags": 3,
+          "version": "1.3"
+        },
+        "entries_with_manifest": 494,
+        "manifest_entries": 493,
+        "package_entries": 493
+      },
+      "right_only_full_names": 1,
+      "right_package_entries": 493,
+      "same_size_changed_shared_packages": 453,
+      "shared_basenames": 492,
+      "shared_full_names": 492,
+      "shared_uncompressed_bytes_left": 543843348,
+      "shared_uncompressed_bytes_right": 543832856,
+      "slot": "install1"
+    },
+    {
+      "ambiguous_shared_full_names": 0,
+      "byte_compared_shared_packages": 1804,
+      "byte_identical_shared_packages": 0,
+      "changed_shared_packages": 1804,
+      "left": {
+        "archive_bytes": 688075775,
+        "contract": {
+          "block_size": 65536,
+          "compression": "zlib",
+          "entry_size": 30,
+          "flags": 3,
+          "version": "1.3"
+        },
+        "entries_with_manifest": 1805,
+        "manifest_entries": 1804,
+        "package_entries": 1804
+      },
+      "left_only_full_names": 0,
+      "left_package_entries": 1804,
+      "right": {
+        "archive_bytes": 736935224,
+        "contract": {
+          "block_size": 65536,
+          "compression": "zlib",
+          "entry_size": 30,
+          "flags": 3,
+          "version": "1.3"
+        },
+        "entries_with_manifest": 2250,
+        "manifest_entries": 2249,
+        "package_entries": 2249
+      },
+      "right_only_full_names": 445,
+      "right_package_entries": 2249,
+      "same_size_changed_shared_packages": 1581,
+      "shared_basenames": 1804,
+      "shared_full_names": 1804,
+      "shared_uncompressed_bytes_left": 1286606692,
+      "shared_uncompressed_bytes_right": 1286644940,
+      "slot": "install2"
+    }
+  ],
+  "comparison_mode": "catalog-and-bytes",
+  "direct_replacement_transfer_authorized": false,
+  "kind": "xpp-cross-build-oracle",
+  "left_duplicate_package_basenames": 0,
+  "left_label": "BCUS98119",
+  "name_identity": "archive-slot-and-casefolded-full-manifest-name",
+  "next_gate": "validate or rebuild every replacement against the target profile; matching names, sizes, or retail bytes do not prove a modified package is safe",
+  "pair": {
+    "ambiguous_shared_full_names": 0,
+    "byte_compared_shared_packages": 2296,
+    "byte_identical_shared_packages": 0,
+    "changed_shared_packages": 2296,
+    "left_only_full_names": 0,
+    "left_package_entries": 2296,
+    "right_only_full_names": 446,
+    "right_package_entries": 2742,
+    "same_size_changed_shared_packages": 2034,
+    "shared_basenames": 2296,
+    "shared_full_names": 2296,
+    "shared_uncompressed_bytes_left": 1830450040,
+    "shared_uncompressed_bytes_right": 1830477796
+  },
+  "right_duplicate_package_basenames": 444,
+  "right_label": "NPUA80480",
+  "routing_unambiguous": false,
+  "schema_version": 1,
+  "verdict": "routing-ambiguous"
+}

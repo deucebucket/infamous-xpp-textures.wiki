@@ -2,7 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
-- [Latest: visible format inventory](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-visible-format-inventory-finds-a-half-float3-pool)
+- [Latest: NPUA cross-build oracle](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-240-cross-build-oracle)
 
 ## Tracking
 
@@ -18,6 +18,7 @@
 - [Vertex numeric round trips #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22)
 - [Packed-stream correlation #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24)
 - [`cmp32` numeric round trips #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26)
+- [Cross-build oracle #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28)
 - [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Host replacement bundles #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
@@ -31,6 +32,7 @@
 - [Vertex-round-trip PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23)
 - [Stream-zero binding PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25)
 - [`cmp32` decoder PR #27](https://github.com/deucebucket/infamous-xpp-textures/pull/27)
+- [Cross-build oracle PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository
