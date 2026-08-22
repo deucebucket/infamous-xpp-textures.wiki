@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current tooling checkpoint is `xpp-tool` **2.15.0**. It independently decodes captured fragment programs and reconciles their statically referenced sampler mask with the target-bound texture slots. This supplies the filter needed to reject enabled-but-unused texture bindings before assembly. No v3 runtime capture has run yet, so runtime branch execution, ownership, UVs, materials, and any change to the prior glasses-like or slab candidates remain unproved.
+The current tooling checkpoint is `xpp-tool` **2.15.0**. It independently decodes captured fragment programs and reconciles their statically referenced sampler mask with the target-bound texture slots. The corrected visual scope of the 2.14 assembly is **glasses plus the book being read**: partial prop recovery, not Zeke body or rig recovery. No v3 runtime capture has run yet, so runtime branch execution, source ownership, UVs, and materials remain unproved.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -50,15 +50,15 @@ The v1 and v2 bundle contracts remain compatible. V3 bundles are also accepted b
 
 In plain language, an object no longer enters the next assembly step merely because a relevant texture happened to be plugged in. The shader must at least contain an instruction that refers to that texture input.
 
-#### Why does this matter for the slab false positive?
+#### Why does this matter after the glasses-and-book correction?
 
-The broad affine replay showed that exact texture binding alone admitted a large slab-like draw beside the coherent tight cluster. The v3 gate filters the **enabled-but-unused** class before assembly. It is the correct discriminating test for that failure mode.
+The tight affine replay recovered glasses, while the broad event 2 geometry is the book being read. Both are props, not Zeke body geometry. The v3 gate still filters the **enabled-but-unused** texture-binding class before assembly, but it is not an object classifier: a book draw that genuinely references its sampler may correctly survive.
 
-**Unknown:** whether the exact earlier slab is in that class. No v3 runtime capture has run yet. Static reference also does not prove that a runtime branch executed, that sampled texels contributed to visible pixels, or that the draw owns a character, model, UV set, or material.
+**Unknown:** which prop draws used their statically referenced sampler on the executed runtime path. No v3 runtime capture has run yet. Static reference also does not prove that a branch executed, that sampled texels contributed to visible pixels, or that the capture identifies source ownership, UVs, or materials.
 
 #### What will the next test prove?
 
-Capture the same scene under v3 and run the sampler census. The result must show which earlier draws retain a target slot that the active fragment program statically references. That will either reject the slab candidate or show that a stronger runtime execution or pixel-contribution gate is still needed.
+Capture the same scene under v3 and run the sampler census. The result must show which glasses-and-book draws retain a target slot that the active fragment program statically references. A later runtime-execution or pixel-contribution gate is still required wherever static reference cannot distinguish actual sampling.
 
 ### Exact verification and publication boundary
 
@@ -94,17 +94,19 @@ The projection made from event 4 constants **263–266** validated. Events **4�
 
 ![Tight assembly, top view](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-tight-top.png)
 
-**Strong visual inference:** the two rounded lens surfaces, surrounding frame, and arms resemble complete eyeglasses or sunglasses. This is the first coherent assembled render evidence in the model lane.
+**Corrected visual identification:** the two rounded lens surfaces, surrounding frame, and arms are glasses. This is the first coherent multi-draw prop assembly evidence in the model lane.
 
-**Unknown:** object and character ownership, retail material, UV mapping, rigging, skeleton, skinning, and injection. The tight shape is **not** proved to belong to Zeke and is not a full Zeke model.
+**Unknown:** exact source-package ownership, retail material, UV mapping, and injection. The glasses do not establish Zeke's body, clothes, skin, rig, skeleton, or weights.
+
+The character-model goal remains an **editable and texturable Zeke**: complete body, clothes, and hair; UVs, normals, and tangents; material slots; skeleton and weights; inverse transforms; GLB/Blender editing; and a validated reverse import and repack path. Prop recovery is useful pipeline evidence but does not close those character gates.
 
 #### Why does the broad result matter?
 
-The event **1 + 2 + 3** assembly contains **336 vertices / 203 triangles**. Event 2 becomes a large slab-like object beside the coherent tight cluster:
+The event **1 + 2 + 3** assembly contains **336 vertices / 203 triangles**. Event 2 is the flat book being read beside the glasses:
 
-![Broad events 1–3 assembly with slab-like false positive](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-broad-progress.png)
+![Broad events 1–3 assembly showing glasses beside the book being read](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-broad-progress.png)
 
-That negative control is important: exact texture binding and a valid position replay are not enough to identify model ownership. A draw can pass both gates and still be unrelated to the coherent object.
+That broader result is still important: exact texture binding and a valid position replay are not enough to decide whether a draw belongs to the target character or to a nearby prop. The book is valid recovered geometry, but it is a false inclusion only when the intended assembly target is Zeke's character model.
 
 #### What will the next test prove?
 

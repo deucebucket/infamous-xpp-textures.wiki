@@ -14,14 +14,14 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 - **What happened:** [issue #52](https://github.com/deucebucket/infamous-xpp-textures/issues/52) closed **COMPLETED** through merged [PR #53](https://github.com/deucebucket/infamous-xpp-textures/pull/53), merge [`1cdb8aa806af07f6798c7e35d904a76b1abc0ebc`](https://github.com/deucebucket/infamous-xpp-textures/commit/1cdb8aa806af07f6798c7e35d904a76b1abc0ebc). Verification passed **152 tests plus `compileall`**.
 - **What it means:** a target texture merely sitting in an enabled slot is no longer enough. The fragment program must also contain a static reference to that sampler before the tool counts it as referenced.
-- **Why the claim is bounded:** static program reference does not prove that a runtime branch executed, that the texture was sampled for the visible pixels, or that the draw owns a model or material. No v3 runtime capture has run yet.
-- **What the next test proves:** run the v3 census over the prior cluster. It will show whether the large slab is actually rejected as enabled-but-unused and which tight-cluster draws retain a statically referenced target sampler.
+- **Why the claim is bounded:** the corrected visual scope is **glasses plus the book being read**—partial prop recovery, not Zeke body geometry. Static sampler reference can remove enabled-but-unused bindings, but it cannot distinguish a legitimately sampled book draw from character geometry. No v3 runtime capture has run yet.
+- **What the next test proves:** run the v3 census over the prior glasses-and-book cluster. It will show which prop draws retain a statically referenced target sampler and whether any were admitted only by an unused enabled slot.
 
 The wheel is **118,830 bytes**, SHA-256 `b6e38174f612a464d424c308f7ce11249e80ef69b07b679c9ffe651669a84881`. No fragment payload, capture bundle, texture, model artifact, or private path is published.
 
 ## Current model-lane result — affine replay produces the first coherent assembled render
 
-[`xpp-tool` 2.14.0](https://github.com/deucebucket/infamous-xpp-textures/pull/51) replays only a strictly bounded affine position path from captured RSX vertex inputs. The tight event 1 + 3 assembly forms two rounded lens surfaces, a frame, and arms. It strongly resembles complete eyeglasses or sunglasses, making this the first coherent multi-draw assembled render evidence in this lane.
+[`xpp-tool` 2.14.0](https://github.com/deucebucket/infamous-xpp-textures/pull/51) replays only a strictly bounded affine position path from captured RSX vertex inputs. The tight event 1 + 3 assembly is **glasses**. The broad event 2 geometry is the **book being read**. This is the first coherent multi-draw **prop** recovery evidence in this lane, not character-body recovery.
 
 ![Tight position-replay assembly, isometric view](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-tight-iso.png)
 
@@ -31,12 +31,14 @@ The wheel is **118,830 bytes**, SHA-256 `b6e38174f612a464d424c308f7ce11249e80ef6
 
 - **What happened:** [issue #50](https://github.com/deucebucket/infamous-xpp-textures/issues/50) closed **COMPLETED** through merged [PR #51](https://github.com/deucebucket/infamous-xpp-textures/pull/51), merge [`09727fd02e4007b473a722e58381325b3fc2371b`](https://github.com/deucebucket/infamous-xpp-textures/commit/09727fd02e4007b473a722e58381325b3fc2371b). Events 4–16 decomposed with exact residual **0**, and the selected projection matrix from event 4 validated.
 - **What it means:** the captured programs and constants can place multiple bounded draws into one coherent shape. The tight assembly contains **254 captured vertices / 155 triangles**, with **173 vertices referenced by Blender**.
-- **Why the conclusion is bounded:** “eyeglasses” is a strong visual **inference**, not proved ownership. Adding event 2 produces a large slab-like false positive, demonstrating that texture binding alone does not identify a model owner. This is not full Zeke and proves no material, UV, rig, skeleton, or injection.
+- **Why the conclusion is bounded:** the renders recover recognizable glasses and book props, but the technical capture still does not prove their source-package ownership or materials. They provide no Zeke body, clothes, skin, rig, or skeleton evidence.
 - **What the next test proves:** exact fragment-program and sampler analysis must show which bound texture a draw actually samples. That will filter unrelated draws and allow only proved materials to be attached.
 
-![Broad events 1–3 assembly, including the slab-like false positive](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-broad-progress.png)
+![Broad events 1–3 assembly showing the glasses beside the book being read](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-position-replay-broad-progress.png)
 
 All five normal-resolution progress views are published in the full devlog. No GLB, JSON report, vertex program, constant bank, captured payload, or texture is published.
+
+The character-model goal remains an **editable and texturable Zeke**: complete body, clothes, and hair; UVs, normals, and tangents; material slots; skeleton and weights; inverse transforms; GLB/Blender editing; and a validated reverse import and repack path. The recovered glasses and book do not close any of those body-model gates.
 
 ## Current tooling result — the real 16-event census narrows the transform hypothesis
 
