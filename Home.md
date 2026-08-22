@@ -6,6 +6,19 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current tooling result — fragment sampler proof is wired; runtime result is pending
+
+[`xpp-tool` 2.15.0](https://github.com/deucebucket/infamous-xpp-textures/pull/53) independently decodes the captured fragment program and reconciles the samplers it statically references with the target-bound texture slots. The new `runtime-fragment-sampler-census` command can reject the enabled-but-unused texture-slot class before a draw reaches assembly.
+
+### RR — Really Readable rundown
+
+- **What happened:** [issue #52](https://github.com/deucebucket/infamous-xpp-textures/issues/52) closed **COMPLETED** through merged [PR #53](https://github.com/deucebucket/infamous-xpp-textures/pull/53), merge [`1cdb8aa806af07f6798c7e35d904a76b1abc0ebc`](https://github.com/deucebucket/infamous-xpp-textures/commit/1cdb8aa806af07f6798c7e35d904a76b1abc0ebc). Verification passed **152 tests plus `compileall`**.
+- **What it means:** a target texture merely sitting in an enabled slot is no longer enough. The fragment program must also contain a static reference to that sampler before the tool counts it as referenced.
+- **Why the claim is bounded:** static program reference does not prove that a runtime branch executed, that the texture was sampled for the visible pixels, or that the draw owns a model or material. No v3 runtime capture has run yet.
+- **What the next test proves:** run the v3 census over the prior cluster. It will show whether the large slab is actually rejected as enabled-but-unused and which tight-cluster draws retain a statically referenced target sampler.
+
+The wheel is **118,830 bytes**, SHA-256 `b6e38174f612a464d424c308f7ce11249e80ef69b07b679c9ffe651669a84881`. No fragment payload, capture bundle, texture, model artifact, or private path is published.
+
 ## Current model-lane result — affine replay produces the first coherent assembled render
 
 [`xpp-tool` 2.14.0](https://github.com/deucebucket/infamous-xpp-textures/pull/51) replays only a strictly bounded affine position path from captured RSX vertex inputs. The tight event 1 + 3 assembly forms two rounded lens surfaces, a frame, and arms. It strongly resembles complete eyeglasses or sunglasses, making this the first coherent multi-draw assembled render evidence in this lane.

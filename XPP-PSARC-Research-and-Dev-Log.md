@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current tooling checkpoint is `xpp-tool` **2.14.0**. Its bounded affine position replay places captured draws into a common diagnostic space. The tight event 1 + 3 result is the first coherent multi-draw assembly evidence and strongly resembles complete eyeglasses or sunglasses. That appearance is an inference, not proved ownership, and the broad event 1 + 2 + 3 result retains a large slab-like false positive.
+The current tooling checkpoint is `xpp-tool` **2.15.0**. It independently decodes captured fragment programs and reconciles their statically referenced sampler mask with the target-bound texture slots. This supplies the filter needed to reject enabled-but-unused texture bindings before assembly. No v3 runtime capture has run yet, so runtime branch execution, ownership, UVs, materials, and any change to the prior glasses-like or slab candidates remain unproved.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +27,46 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.15.0 validates fragment-referenced sampler bundles
+
+[Issue #52](https://github.com/deucebucket/infamous-xpp-textures/issues/52) is closed **COMPLETED** through merged [PR #53](https://github.com/deucebucket/infamous-xpp-textures/pull/53), merge [`1cdb8aa806af07f6798c7e35d904a76b1abc0ebc`](https://github.com/deucebucket/infamous-xpp-textures/commit/1cdb8aa806af07f6798c7e35d904a76b1abc0ebc). The feature source is [`b99f3eee4e972f1e86a7198f8b01bd1f827bb617`](https://github.com/deucebucket/infamous-xpp-textures/commit/b99f3eee4e972f1e86a7198f8b01bd1f827bb617), with a completed [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/53#issuecomment-5383156267).
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The new `runtime-fragment-sampler-census` command independently decodes each captured fragment program. A **sampler** is the program input used to read a texture. The decoder handles the fragment texture opcodes and sampler numbers, constant slots, branch words, and the exact program end. It then reconciles three facts:
+
+1. which samplers the captured program statically references;
+2. which slots held target texture identities;
+3. which mask the runtime capture recorded.
+
+The v1 and v2 bundle contracts remain compatible. V3 bundles are also accepted by the existing transform-census and position-replay tools, so adding fragment proof does not break the earlier analysis chain.
+
+#### What does it mean?
+
+**Proven:** the offline tool can distinguish “target texture was enabled in a slot” from “the captured fragment program contains a static reference to that sampler.” Only the intersection qualifies for the sampler census.
+
+In plain language, an object no longer enters the next assembly step merely because a relevant texture happened to be plugged in. The shader must at least contain an instruction that refers to that texture input.
+
+#### Why does this matter for the slab false positive?
+
+The broad affine replay showed that exact texture binding alone admitted a large slab-like draw beside the coherent tight cluster. The v3 gate filters the **enabled-but-unused** class before assembly. It is the correct discriminating test for that failure mode.
+
+**Unknown:** whether the exact earlier slab is in that class. No v3 runtime capture has run yet. Static reference also does not prove that a runtime branch executed, that sampled texels contributed to visible pixels, or that the draw owns a character, model, UV set, or material.
+
+#### What will the next test prove?
+
+Capture the same scene under v3 and run the sampler census. The result must show which earlier draws retain a target slot that the active fragment program statically references. That will either reject the slab candidate or show that a stronger runtime execution or pixel-contribution gate is still needed.
+
+### Exact verification and publication boundary
+
+- Verification: **152 tests passed**, plus `compileall`
+- Wheel: **118,830 bytes**, SHA-256 `b6e38174f612a464d424c308f7ce11249e80ef69b07b679c9ffe651669a84881`
+- Compatibility: exact v1/v2 behavior retained; v3 transform census and position replay supported
+
+No fragment payload, capture bundle, program, texture, GLB, JSON report, model data, game data, or private path is published. This is a completed tooling gate with **no runtime result yet**, not a material, ownership, full-character, injection, render, or performance claim.
 
 ## 2026-08-22 — xpp-tool 2.14.0 replays affine positions into the first coherent assembly
 
