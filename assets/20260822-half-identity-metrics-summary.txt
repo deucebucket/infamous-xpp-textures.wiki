@@ -1,0 +1,15 @@
+samples=23
+fps_mean=26.234
+fps_median=29.980
+fps_min=10.680
+fps_max=32.330
+cpu_mean=361.739
+cpu_median=355.000
+rss_mean_kib=1554499.304
+rss_median_kib=1491560.000
+gpu_mean=38.870
+gpu_median=0.000
+ppt_mean_w=15.461
+ppt_median_w=16.007
+audio=RPCS3 active stereo S16LE 48000 Hz
+scope=startup and diagnostic target window; descriptive only, not an optimization benchmark

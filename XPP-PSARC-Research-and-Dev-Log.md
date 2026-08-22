@@ -8,7 +8,7 @@ Last updated: **2026-08-22**
 
 This completes [issue #32](https://github.com/deucebucket/infamous-xpp-textures/issues/32) through merged [PR #33](https://github.com/deucebucket/infamous-xpp-textures/pull/33). The key correction is that the source candidate contained changed bytes in all **85 chains**—**84 same-size re-encodes plus 1 promotion**—so copying the package or treating ordinal position as identity would not preserve the target build.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses, and the context census rejected a later shader/transform split for the 60-slot identity. The new format inventory now proves every bounded attribute-0 record excluded before float32×3 in the accepted scene is half-float3 with a 6-, 10-, or 16-byte stride. The next gate is half-float3 identity binding, not another 60-position canary. The oracle changes none of those runtime findings; all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses, and the context census rejected a later shader/transform split for the 60-slot identity. The format inventory proved every bounded attribute-0 record excluded before float32×3 in the accepted scene is half-float3. The follow-up identity census now excludes all **13 stable half-float attribute-0 identities** as known-Zeke topology candidates: exact index-hash and index-size overlaps are both zero. The next model gate is an offline correlator for the already known five-array Zeke draw, not another broad runtime mutation. The oracle changes none of those runtime findings; all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -16,6 +16,54 @@ A later runtime checkpoint follows the exact SPU output ranges into bounded RSX 
 - **What it means:** the target's NPUA80480 textures stay authoritative. Only the intended texture edit crosses builds; the 84 source-side re-encodes do not.
 - **Why:** descriptor position differs between builds. Exact retail texels plus shape—not ordinal—identify the corresponding target texture, and all unselected target chains are reverified before publication.
 - **What the next test proves:** a guarded install and runtime run can establish loading, scene use, visual correctness, and rollback. None of those runtime claims are made yet.
+
+## 2026-08-22 — Parent issue #24: stable half-float attr0 pool excluded from known Zeke topology
+
+This sanitized model-lane checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. A private runtime diagnostic tracked as issue #31 and merged PR #32 applied the read-only identity gate proposed by the prior format inventory.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Five visible-Zeke frames produced **150 candidates = 150 entries = 150 parsed rows**, exactly **30 per frame**. The census found **13 stable vertex/index/descriptor identity triples**, each present in every frame. It accepted only half-float3 attribute-0 blocks with zero frequency and matching array/block strides; payload logging was off and guest memory was untouched.
+
+#### What does it mean?
+
+All 13 stable half-float attribute-0 identities are eliminated as candidates for the **known Zeke XPP topology set** in this scene. Exact index-hash overlap was **0 / 16**, and index-buffer-size overlap was also **0 / 16**.
+
+The known Zeke binding remains the separately proven five-array draw: attribute 0 is float32 and attribute 9 is half-float3. That distinction narrows the Blender/model path away from the stable half-float attr0 pool and back toward reconstruction of the known draw.
+
+#### Why is this not export or ownership proof?
+
+**Proven:** the census completed without truncation while Zeke was visible, the aggregate is deterministic, and the 13 stable identities do not match the known Zeke topology hashes or sizes. **Unknown:** which models or passes own those 13 identities, and the semantic meaning of any array. They may still be valid data for other scene objects or passes.
+
+The screenshot proves reachability and scene coverage only. It does not identify a mesh, assign position/normal/UV/weight meaning, show an HD change, or authorize export or injection.
+
+#### What will the next test prove?
+
+Build an offline model correlator around the known Zeke five-array draw. It must reconstruct the draw and join it to skeleton, joint palette, weights, bind transforms, and material ownership. The immutable NPUA80480 reference remains a second cross-build oracle only; no reference detail or byte is used or published here.
+
+### Exact sanitized evidence
+
+| Check | Result |
+|---|---:|
+| Frames | **5** |
+| Candidates / entries / parsed rows | **150 / 150 / 150** |
+| Entries per frame | **30 / 30 / 30 / 30 / 30** |
+| Stable identity triples | **13**, each present in all five frames |
+| Known Zeke topology index hashes / sizes | **16 / 16** |
+| Exact hash overlap / size overlap | **0 / 0** |
+| Semantic labels / model export | **false / false** |
+
+- [Sanitized deterministic aggregate](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-half-identity-aggregate.json): **2,712 bytes**, SHA-256 `da96a2c86277c42a8d669e48efdcde9ade2e1c1bd0e88b0ac6699f96670bcc28`
+- [Metrics summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-half-identity-metrics-summary.txt): **367 bytes**, SHA-256 `2a1c1cd983f74ae1c257fe35677acf4f88c10c105bbb23bc9c5dc2ba6b62f24d`
+- [Metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-half-identity-metrics.csv): **844 bytes**, SHA-256 `5efc27e59a9cda609424f3e837837ee4b825901c1151aa3a565cd8f5b5b1ba4d`
+
+![Visible Zeke during the half-float identity census](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-half-identity-foreground.png)
+
+Screenshot: **1,235,948 bytes**, SHA-256 `d017fc785c64a76b6fab7035a864d05ef0457d7b0051fdd6ae65bbe59cfa311d`. The 23 descriptive startup-and-scene samples measured **26.234 mean / 29.980 median FPS**, range **10.680–32.330**; **361.739% mean / 355.000% median CPU**; **1,554,499.304 KiB mean / 1,491,560 KiB median RSS**; **38.870% mean / 0% median coarse GPU busy**; and **15.461 W mean / 16.007 W median slowPPT**. Audio was active in stereo at **48 kHz**. These numbers describe diagnostic reachability only; they are not a performance comparison or speed improvement.
+
+No private repository link, source history, raw log, guest address, local path, payload, game data, executable identity, or license material is published. `xpp-tool` remains **2.6.0**; parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
 
 ## 2026-08-22 — xpp-tool 2.6.0 cross-build texture rebase
 
@@ -1939,7 +1987,7 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 5. Generate a strict multi-record bundle with `runtime-bundle`; do not commit or distribute its game-derived manifest, metadata, or payloads.
 6. Require exact candidate log matches, foreground screenshots, longer traversal, pause/unpause, controlled movement, focused metrics, and a clean fallback to the one-record bundle.
 7. Stop at the first load failure, visual defect, missing candidate identity, or memory regression; widen only in controlled batches.
-8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: all five live arrays have exact numeric round trips and stream zero is reconstructed, but the three compressed-stream relationships and every semantic remain unresolved. Next perform stage-aware correlation before conversion or injection.
+8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: the 13 stable half-float attribute-0 identities do not match the known Zeke topology set. Next build an offline correlator for the known five-array Zeke draw and join it to skeleton, joint palette, weights, bind transforms, and material ownership before conversion or injection.
 
 ## Dev-log update standard
 

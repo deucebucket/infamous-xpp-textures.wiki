@@ -45,20 +45,24 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 [Aggregate oracle report](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-npua-cross-build-oracle.json): **3,647 bytes**, SHA-256 `23c8aa9856a91123f7fe7e3296851e14f2ced9ebb1f9f9230a176741decd8640`. The report contains aggregate counts and container parameters only—no package names, payload hashes, archive hashes, license data, or local paths. No install, extraction, or live emulator run was performed.
 
-## Current runtime result — excluded visible formats are a bounded half-float3 pool
+## Current model-lane result — stable half-float attr0 pool does not match known Zeke topology
 
-The latest sanitized checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) inventories every bounded attribute-0 block rejected by the old float32×3 gate in the accepted visible-Zeke scene.
+The latest sanitized checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) binds the prior half-float3 inventory to stable vertex, index, and descriptor identities while Zeke is visibly present.
 
-![Accepted format inventory visibly covers Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-foreground.png)
+![Accepted half-float identity census visibly covers Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-half-identity-foreground.png)
 
 ### RR — Really Readable rundown
 
-- **What happened:** five frames contained **8,565 bounded attribute-0 draws**. The existing path accepted **8,431** float32×3 candidates; the excluded path emitted **134 / 134** shape records with zero exact-shape ordinal mismatches.
-- **What it means:** every excluded record was **half-float3** with zero frequency and matching **6-, 10-, or 16-byte strides**. The “other format” pool is now an exact family.
-- **Why this is not model proof:** the screenshot proves visible Zeke scene coverage, not ownership or position/normal/skinning semantics. A three-number shape can serve several roles.
-- **What the next test proves:** bind stable half-float3 shapes to exact vertex/index/descriptor identities, then compare them with the proven visible-Zeke topology before any mutation.
+- **What happened:** five frames reconciled **150 candidates = 150 entries = 150 rows**, exactly **30 per frame**, and found **13 stable vertex/index/descriptor identity triples** present in every frame.
+- **What it means:** the 13 stable half-float attribute-0 identities have **0 exact hash overlap** and **0 index-size overlap** with the **16 known Zeke XPP topologies**. They are eliminated as known-Zeke topology candidates for this scene.
+- **Why this is not model proof:** the screenshot proves visible Zeke scene coverage, not ownership. The known Zeke draw remains a separate five-array binding with float32 attribute 0 and half-float3 attribute 9. Semantics, skeleton ownership, export, and injection remain unknown.
+- **What the next test proves:** an offline correlator must reconstruct the known five-array Zeke draw and join it to skeleton, joint palette, weights, bind transforms, and material ownership.
 
-[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-format-inventory-summary.txt): **3,162 bytes**, SHA-256 `50dcb543b6cb868e99645635cca9d24bf5e10d7787c0f3cb75e3ccc220b1002d`. No mutation, performance improvement, HD result, or model ownership is claimed. The current tool release is **2.6.0**; parent issue #24 remains open, and semantic/export/injection gates remain false.
+[Sanitized deterministic aggregate](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-half-identity-aggregate.json): **2,712 bytes**, SHA-256 `da96a2c86277c42a8d669e48efdcde9ade2e1c1bd0e88b0ac6699f96670bcc28`. No mutation, performance improvement, HD result, model ownership, export, or injection is claimed. The current tool release is **2.6.0**; parent issue #24 remains open.
+
+## Prior runtime result — excluded visible formats are a bounded half-float3 pool
+
+The preceding inventory classified every bounded attribute-0 record excluded before float32×3 as half-float3 with a 6-, 10-, or 16-byte stride. The identity census above completed that proposed gate and excluded its 13 stable identities from the known Zeke topology set. See the [full dev-log entry](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-visible-format-inventory-finds-a-half-float3-pool).
 
 ## Prior runtime result — tested context does not split the 60-position use
 

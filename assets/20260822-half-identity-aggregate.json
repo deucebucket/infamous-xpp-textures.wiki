@@ -1,0 +1,126 @@
+{
+  "candidate_entry_reconciliation": {
+    "candidates": 150,
+    "entries": 150,
+    "parsed_rows": 150
+  },
+  "conclusion": "stable_half_attr0_pool_does_not_match_known_zeke_topology",
+  "entries": 150,
+  "entries_per_frame": {
+    "1": 30,
+    "2": 30,
+    "3": 30,
+    "4": 30,
+    "5": 30
+  },
+  "format": "infamous-rpcs3-half-identity-aggregate",
+  "frames": 5,
+  "invariants": {
+    "guest_memory_untouched": true,
+    "half_float3_only": true,
+    "matching_array_block_stride_only": true,
+    "no_cap_truncation": true,
+    "payload_logging": false,
+    "zero_frequency_only": true
+  },
+  "known_zeke_topology_comparison": {
+    "exact_hash_overlap": 0,
+    "exact_size_overlap": 0,
+    "observed_half_index_hashes": 13,
+    "observed_half_index_sizes": 13,
+    "ownership_proved": false,
+    "target_index_hashes": 16,
+    "target_index_sizes": 16
+  },
+  "log_sha256": "d47a25da129cd1dd25bdbb43d0f44d7076415d087a4100caea0b052b61304175",
+  "model_export_ready": false,
+  "semantic_labels_proved": false,
+  "shape_counts": [
+    {
+      "array_stride": 6,
+      "index_count": 252,
+      "occurrences": 5,
+      "range_count": 121
+    },
+    {
+      "array_stride": 6,
+      "index_count": 156,
+      "occurrences": 5,
+      "range_count": 145
+    },
+    {
+      "array_stride": 6,
+      "index_count": 201,
+      "occurrences": 5,
+      "range_count": 191
+    },
+    {
+      "array_stride": 6,
+      "index_count": 330,
+      "occurrences": 5,
+      "range_count": 216
+    },
+    {
+      "array_stride": 6,
+      "index_count": 1422,
+      "occurrences": 25,
+      "range_count": 366
+    },
+    {
+      "array_stride": 6,
+      "index_count": 549,
+      "occurrences": 5,
+      "range_count": 433
+    },
+    {
+      "array_stride": 6,
+      "index_count": 684,
+      "occurrences": 5,
+      "range_count": 491
+    },
+    {
+      "array_stride": 6,
+      "index_count": 1908,
+      "occurrences": 10,
+      "range_count": 518
+    },
+    {
+      "array_stride": 10,
+      "index_count": 432,
+      "occurrences": 25,
+      "range_count": 216
+    },
+    {
+      "array_stride": 10,
+      "index_count": 624,
+      "occurrences": 10,
+      "range_count": 235
+    },
+    {
+      "array_stride": 10,
+      "index_count": 1356,
+      "occurrences": 20,
+      "range_count": 685
+    },
+    {
+      "array_stride": 16,
+      "index_count": 24,
+      "occurrences": 5,
+      "range_count": 16
+    },
+    {
+      "array_stride": 16,
+      "index_count": 564,
+      "occurrences": 25,
+      "range_count": 376
+    }
+  ],
+  "unique": {
+    "descriptor_hashes": 3,
+    "index_hashes": 13,
+    "pairs_present_in_every_frame": 13,
+    "vertex_hashes": 13,
+    "vertex_index_descriptor_pairs": 13
+  },
+  "version": 1
+}
