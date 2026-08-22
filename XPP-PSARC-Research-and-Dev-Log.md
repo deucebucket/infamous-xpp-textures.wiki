@@ -17,6 +17,74 @@ A separate runtime checkpoint now places three known final RSX arrays intact ins
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
 
+## 2026-08-22 — Parent issue #24 intact stream-zero SPU DMA hypothesis rejected
+
+This runtime-only checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the repository or `xpp-tool`. The exact contiguous **260-byte** stream-zero block was searched across approximately four minutes in the same controllable rooftop scene. The observer loaded the two missing final-array targets totaling **532 bytes**, but saw no matching input and therefore armed no output window.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The full stream-zero block produced **zero exact input matches, zero armed windows, zero captured outputs, and zero output-target matches**. The foreground game remained controllable in the same scene and shut down cleanly.
+
+#### What does it mean?
+
+**Proven:** stream zero is not consumed as one intact matching SPU DMA block through this observer boundary in this scene. The two missing final arrays therefore do not follow the same complete-block path as packed streams 1–3.
+
+This cleanly separates two facts: stream zero still reconstructs the two final interleaved arrays exactly, while its runtime transport differs from the positive 560-byte packed-stream output path.
+
+#### Why does this not reveal the actual transport or semantics?
+
+The observer only tested one exact contiguous-block hypothesis. Smaller SPU fragments, a larger containing read, PPU or RSX copying, or data already resident in another allocation remain possible. Exact transport also would not by itself identify position, normal, tangent, UV, joint, or weight roles. Injection remains false.
+
+#### What will the next test prove?
+
+A fragment-level search can test whether the 260 bytes are divided or gathered by SPU reads. Separately observing PPU/RSX memory-copy boundaries can test non-SPU transport. The next accepted mapping must be exact and repeatable without publishing guest addresses.
+
+### Aggregate result
+
+| Evidence | Result |
+|---|---|
+| Input hypothesis | One exact contiguous **260-byte** stream-zero block |
+| Missing output targets | **264 + 268 = 532 bytes** |
+| Foreground duration | Approximately **4 minutes** |
+| Input matches | **0** |
+| Armed output windows | **0** |
+| Captured outputs | **0** |
+| Output-target matches | **0** |
+| Runtime boundary | Same controllable rooftop scene; clean exact teardown; no remaining emulator process |
+
+### Current truth
+
+| Class | Claim |
+|---|---|
+| **Proven** | The intact 260-byte stream-zero block did not enter the observed exact-match SPU DMA path in this scene. |
+| **Proven** | Prior exact stream-zero-to-RSX byte reconstruction remains valid. |
+| **Inference** | Unchanged stream zero uses a different transport shape or boundary from packed streams 1–3. |
+| **Unknown** | Smaller fragments, larger containing transfer, PPU/RSX copying, or already-resident bytes. |
+| **False** | Decoded semantics, export, replacement authorization, and injection. |
+
+### Foreground reachability and descriptive metrics
+
+![Controllable rooftop gameplay during the stream-zero transport checkpoint](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-stream0-gameplay.png)
+
+Screenshot: **1,692,957 bytes**, SHA-256 `999f710e9c043d1896c879d1c13656dd364e6e0419804ef4d5d9028242e03090`. It proves the diagnostic reached the matching rooftop scene with Cole, Zeke, HUD, minimap, and tutorial prompt. It is reachability evidence, not an HD or replacement comparison.
+
+| Metric | Ten-sample descriptive result |
+|---|---:|
+| Mean / median FPS | **28.964 / 29.170** |
+| FPS range | **27.12–30.04** |
+| Mean process CPU | **448.7%** |
+| Mean RSS | **1,783,986.4 KiB** |
+| Mean slowPPT | **15.035 W** |
+| Mean coarse GPU busy | **99.1%** |
+
+These values are not comparable to the prior three-target run because matcher count, target lengths, and match frequency differ. No performance conclusion is allowed.
+
+- [Descriptive metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-stream0-metrics.csv): **700 bytes**, SHA-256 `230e1cce996c21d546846639f64356710976e1de75f1e4392381f0322983fc4e`
+
+Only the screenshot and metrics CSV are published for this checkpoint. No focused trace, transfer destination, local target blob, captured output payload, game data, or private source link is present. `xpp-tool` remains **2.3.0** with **5 / 5** numeric round trips, and parent issue #24 remains open.
+
 ## 2026-08-22 — Parent issue #24 direct packed-input-to-final-byte checkpoint
 
 This runtime research checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24). Two independent bounded output arms produced the same 560-byte result. Three final RSX array hashes already documented by the public tooling report appeared inside both copies at the same offsets. Private implementation history, focused traces, transfer destinations, and payloads are intentionally not linked or published here.

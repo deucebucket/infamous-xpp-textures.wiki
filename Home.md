@@ -66,6 +66,25 @@ Full 560-byte output SHA-256: `037553b543866e268a9b183047557d50f5560ebc101f5b420
 
 No focused trace, transfer destination, target blob, captured output payload, game data, or private source link is published. The metrics are descriptive only: **13.373 mean / 13.440 median FPS**, **444.7% mean process CPU**, **1,768,785.6 KiB mean RSS**, and **14.689 W mean slowPPT**. `xpp-tool` remains **2.3.0** with **5 / 5** numeric round trips; semantic, export, and injection gates remain false.
 
+## Runtime negative checkpoint — intact stream zero did not enter the observed SPU path
+
+A subsequent runtime-only test for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) searched the same rooftop scene for the exact contiguous **260-byte** XPP stream-zero block and the two missing final arrays totaling **532 bytes**. Across approximately four minutes it recorded **zero input matches, zero armed windows, zero captured outputs, and zero target matches**.
+
+![Controllable rooftop gameplay during the stream-zero transport checkpoint](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-stream0-gameplay.png)
+
+Screenshot: **1,692,957 bytes**, SHA-256 `999f710e9c043d1896c879d1c13656dd364e6e0419804ef4d5d9028242e03090`. It proves scene parity and reachability, not HD rendering, replacement, or a semantic result.
+
+### RR — Really Readable rundown
+
+- **What happened:** the complete 260-byte stream-zero block never appeared as one exact SPU DMA input in the bounded observer, so no output search was armed.
+- **What it means:** this rejects one narrow hypothesis: unchanged stream zero does not use the same intact-block SPU DMA path seen for packed streams 1–3 in this scene. That explains why its two reconstructed final arrays were absent from the positive 560-byte output without invalidating their byte-exact reconstruction.
+- **Why this does not identify the real path:** the bytes could travel as smaller fragments, inside a larger transfer, through PPU or RSX copying, or already be resident. Zero intact-block matches do not prove that an SPU never touches them.
+- **What the next test proves:** fragment-level matching or PPU/RSX copy-boundary observation can distinguish the remaining transport routes. Attribute semantics and injection remain false.
+
+- [Descriptive metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-stream0-metrics.csv): **700 bytes**, SHA-256 `230e1cce996c21d546846639f64356710976e1de75f1e4392381f0322983fc4e`
+
+The metrics (**28.964 mean / 29.170 median FPS**, **448.7% CPU**, **1,783,986.4 KiB RSS**, **15.035 W slowPPT**) describe this diagnostic run only. They are not comparable to the three-target run because matcher count, target lengths, and match frequency differ. No focused trace, transfer destination, local target blob, captured payload, game data, or private source link is published. `xpp-tool` remains **2.3.0**, and parent issue #24 remains open.
+
 ## Host replacement bundles — xpp-tool 1.6.0
 
 ### RR — Really Readable rundown
