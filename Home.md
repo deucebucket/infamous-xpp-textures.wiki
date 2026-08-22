@@ -6,6 +6,19 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current tooling result — transform inputs now survive the strict bundle gate
+
+[`xpp-tool` 2.12.0](https://github.com/deucebucket/infamous-xpp-textures/pull/47) validates the new runtime-bundle v2 contract. Each draw can now carry its fixed **8,708-byte vertex program plus entry data** and **8,192-byte transform-constant bank** through the same immutable, deterministic checks as its topology payloads. The v1 contract remains supported.
+
+### RR — Really Readable rundown
+
+- **What happened:** [issue #46](https://github.com/deucebucket/infamous-xpp-textures/issues/46) closed **COMPLETED** through merged [PR #47](https://github.com/deucebucket/infamous-xpp-textures/pull/47), merge [`8fd5e36f7bd42c9cbbd8ba2835500b4b7ebdee1a`](https://github.com/deucebucket/infamous-xpp-textures/commit/8fd5e36f7bd42c9cbbd8ba2835500b4b7ebdee1a). Verification passed **32 focused / 127 full tests**.
+- **What it means:** a captured draw can now be studied with the exact vertex instructions and constant bank that accompanied it, not just a guessed translation applied after capture.
+- **Why this is still bounded:** shared program families and differing constant banks provide the inputs needed for transform analysis. They do **not** identify bone matrices, prove shader sampling or ownership, establish a rig, or assemble full Zeke.
+- **What the next test proves:** correlate repeated program families with their changing constant banks and resulting geometry. That can test which values place or skin each draw before any candidate is promoted into character assembly.
+
+The release wheel is **103,793 bytes**, SHA-256 `75575c2a26ffaef9a62665238f487a4ebb659aa4986a46b922c94dcc534fb0ca`. No captured payload, GLB, transform bank, vertex program, private path, or runtime log is published here.
+
 ## Current gameplay-timed result — 16 captured draws remain unowned candidates
 
 Run 5 moved the existing 501-identity census into a later gameplay window without changing emulator source. It captured the configured maximum of **16 draws** across five frames. Every draw validated deterministically. Events 3–16 mostly bind real Zeke material identities, but the contact sheet and failed combined render still do not establish a recognizable full character.

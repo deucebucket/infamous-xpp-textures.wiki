@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current runtime checkpoint uses `xpp-tool` **2.11.0** identities in a later gameplay window. It captured the configured maximum of **16 bounded draws** and validated all sixteen twice, but the renders remain unowned pieces rather than a recognizable Zeke model. This proves wider scene coverage; it does not prove draw, XPP, character, or body-part ownership.
+The current tooling checkpoint is `xpp-tool` **2.12.0**. The strict runtime bundle now carries the exact vertex program and transform-constant bank that accompanied each captured draw while preserving the v1 contract. This supplies the missing inputs for shader/constant analysis; it does not yet decode bones, prove ownership, or assemble Zeke.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +27,43 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.12.0 validates vertex-program and transform-constant inputs
+
+[Issue #46](https://github.com/deucebucket/infamous-xpp-textures/issues/46) is closed **COMPLETED** through merged [PR #47](https://github.com/deucebucket/infamous-xpp-textures/pull/47), merge [`8fd5e36f7bd42c9cbbd8ba2835500b4b7ebdee1a`](https://github.com/deucebucket/infamous-xpp-textures/commit/8fd5e36f7bd42c9cbbd8ba2835500b4b7ebdee1a). The release is `xpp-tool` **2.12.0**.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The runtime-topology validator now accepts a v2 bundle containing two fixed inputs for every draw:
+
+| New per-draw input | Exact size |
+|---|---:|
+| Vertex program plus entry data | **8,708 bytes** |
+| Transform-constant bank | **8,192 bytes** |
+
+The existing v1 bundle remains valid. The new inputs pass the same immutable-file, exact-name, exact-size, exact-hash, descriptor, index, and payload-bound checks as the earlier geometry-only contract.
+
+Verification passed **32 focused tests / 127 full tests**. The wheel is **103,793 bytes**, SHA-256 `75575c2a26ffaef9a62665238f487a4ebb659aa4986a46b922c94dcc534fb0ca`.
+
+#### What does it mean?
+
+**Proven:** the tool can carry a draw's exact vertex instructions and constant bank into deterministic offline analysis without weakening the v1 path. The corresponding runtime gate captured 16 v2 draws; one event validated twice to byte-identical **6,616-byte** GLBs, SHA-256 `5608e52ee82b3cb8dcec5f494ec1db4fb54618348452c9d7b124387ecdd1b827`, and byte-identical JSON reports, SHA-256 `e17a215f3a5094bb2ee2fe5daf175ec9b4d2d2ac9a1d8986e4f022c1d9d3729f`.
+
+**Inference:** repeated vertex-program families paired with different constant banks are the relationship needed to explain why the earlier source-center translation did not assemble the draws. The captured constants may include placement, skinning, camera, lighting, or other state; their meanings are not yet decoded.
+
+**Unknown:** bone matrices, joint ownership, shader sampling, XPP ownership, rigging, and full-character assembly. A valid program and constant bank do not prove that a draw belongs to Zeke.
+
+#### Why does this matter?
+
+The prior bundle preserved geometry but not the GPU inputs that transform it. That left the assembly experiment trying one crude translation. Version 2 preserves the actual program family and constant state so the next analysis can compare draws that share code but differ in state.
+
+#### What will the next test prove?
+
+Analyze shared program families against their changing constant banks and resulting positions. A successful gate must identify a reproducible placement or skinning relationship; otherwise the values remain captured state rather than proved bone transforms.
+
+No runtime payload, GLB, JSON report, transform bank, vertex program, game texture, private path, or full log is published. This is a tooling and evidence-contract milestone, not a model, HD proof, injection result, or performance improvement.
 
 ## 2026-08-22 — Gameplay-timed full-identity census publishes 16 unowned candidates
 

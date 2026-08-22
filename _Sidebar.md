@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: xpp-tool 2.12 transform-input gate](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2120-validates-vertex-program-and-transform-constant-inputs)
 - [Latest: 16 gameplay-timed candidates](XPP-PSARC-Research-and-Dev-Log#2026-08-22--gameplay-timed-full-identity-census-publishes-16-unowned-candidates)
 - [Latest: xpp-tool 2.11 full-identity capture](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2110-full-identity-gate-captures-one-still-unowned-draw)
 - [Latest: dummy-texture topology false positive](XPP-PSARC-Research-and-Dev-Log#2026-08-22--texture-bound-topology-capture-completes-but-the-texture-is-a-dummy-false-positive)
