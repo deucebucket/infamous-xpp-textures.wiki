@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current tooling checkpoint is `xpp-tool` **2.11.0**: it converts the cross-build oracle into a deterministic, bounded runtime-identity allowlist. The first full-identity foreground capture found one draw, but Blender shows disconnected flat panels rather than recognizable Zeke geometry. This proves the expanded pipeline works; it does not prove draw, XPP, character, or body-part ownership.
+The current runtime checkpoint uses `xpp-tool` **2.11.0** identities in a later gameplay window. It captured the configured maximum of **16 bounded draws** and validated all sixteen twice, but the renders remain unowned pieces rather than a recognizable Zeke model. This proves wider scene coverage; it does not prove draw, XPP, character, or body-part ownership.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +27,115 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — Gameplay-timed full-identity census publishes 16 unowned candidates
+
+Run 5 calibrated timing only: it reused the accepted census and 501-hash allowlist with `min_age_ms=250000` and a five-frame window. No emulator source changed.
+
+![Foreground proof for the gameplay-timed capture](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-capture-foreground.png)
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The durable completion reached the **16-draw capture cap**:
+
+| Contract field | Result |
+|---|---:|
+| Target hashes | **501** |
+| Minimum age / frames | **250,000 ms / 5** |
+| Captured draws / cap reached | **16 / yes** |
+| Payload files / bytes | **48 / 40,512** |
+| Observed / target uploads | **31,032 / 28** |
+| Bound addresses | **28** |
+| Shader reference proved | **no** |
+| Guest memory | **untouched** |
+
+All sixteen events validated twice with byte-identical outputs. Every export used an explicit attribute-0 **float32×3** position hypothesis. Candidate sizes ranged from **4 to 476 vertices** and **2 to 272 triangles**.
+
+#### What does it mean?
+
+**Proven:** later gameplay timing exposes substantially more texture-bound geometry than the earlier one-draw window. The capture cap, payload bounds, guest-memory boundary, and deterministic validation all held.
+
+**Unknown:** which objects own the draws. There is no proved UV, sampled-material assignment, rig, skeleton, XPP owner, or Zeke owner. The contact sheet shows many bounded pieces, but not one recognizable complete Zeke.
+
+![All 16 gameplay candidates in one contact sheet](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidates-contact-sheet.png)
+
+Events 3–16 mostly bind exact BCUS `male_base_Zeke` texture descriptors **18, 19, and 1**: descriptor 19 is the Zeke color atlas, descriptor 18 is the grayscale/spec atlas, and descriptor 1 is the strap/belt mask. This proves **Zeke-material binding**, not shader sampling or object ownership.
+
+Reinserting those events with each recorded `source_bounds_center` into raw source space did **not** assemble Zeke. The combined bounds were approximately **17,835×7,807×2,666**, and outliers dominated the frame:
+
+![Failed source-center assembly for events 3–16](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-events-03-16-failed-assembly.png)
+
+#### Why are all sixteen still candidates?
+
+The selector proves an enabled texture identity was bound at each capture. It does not prove the shader sampled that texture, and it does not make the draw a character asset. `shader_reference_proven=0` for the completion. Shape alone is also insufficient: panels, strips, and small closed forms may belong to environment, effects, props, or other passes.
+
+#### What will the next test prove?
+
+Correlate each candidate with sampled-texture evidence and the per-draw shader and bone transforms needed to place it. The failed combined render proves simple source-center translation is insufficient. Promote only candidates whose ownership and transforms survive those tests; do not assemble all sixteen by appearance.
+
+### All sixteen immediate progress renders
+
+Each image is a quick normal-resolution view. These are **unowned candidates**, not 4K output, a full body, or a full Zeke model.
+
+![Event 01 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-01.png)
+
+![Event 02 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-02.png)
+
+![Event 03 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-03.png)
+
+![Event 04 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-04.png)
+
+![Event 05 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-05.png)
+
+![Event 06 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-06.png)
+
+![Event 07 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-07.png)
+
+![Event 08 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-08.png)
+
+![Event 09 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-09.png)
+
+![Event 10 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-10.png)
+
+![Event 11 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-11.png)
+
+![Event 12 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-12.png)
+
+![Event 13 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-13.png)
+
+![Event 14 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-14.png)
+
+![Event 15 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-15.png)
+
+![Event 16 candidate](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidate-event-16.png)
+
+### Published image receipts
+
+| Image | Size | SHA-256 |
+|---|---:|---|
+| Foreground | **1,514,317** | `d447ded2eb1f8e6c7cc749b782b7049617cd8d16936449a3ce6e036855d0937a` |
+| Contact sheet | **199,869** | `b729f6cffdbf4b15ade93dc7b26e2f3798537fc4b2eaf28b338590918be4bfe1` |
+| Failed events 3–16 assembly | **817,488** | `dbe3c747c6eae2b4dfbd26892f68218c5e414d8ecf91d01d008d83bea944e6da` |
+| Event 01 | **888,972** | `f8226875caa8c6dee53b36eafd4e6b559b3c93d4689149cdd9dcfa97188ae572` |
+| Event 02 | **883,887** | `301b6ae02467863ac926bf5d49a2b7b51e433d57943eed1d8cdcd41aa7b651c0` |
+| Event 03 | **896,201** | `2d67a391e49d5fd4b04678e3a0adac2252dbf386b0490756c9dbccd4916711a2` |
+| Event 04 | **822,355** | `2f2dd368749bbbc8e5cff72436a7851b6c826d10e87e15334b47d98243f5ef28` |
+| Event 05 | **874,610** | `29c59e4e7520d91f2cb61bff8e131f8418252aad0e556454e1a582eade1f588e` |
+| Event 06 | **819,271** | `65a989e7d7b7ccfe2b89d2e0860faf57ee093af5e9fb499a297469a7b8e4b69a` |
+| Event 07 | **877,736** | `1a702ad54ad639d452c2a73fd4027d1feedf118c795b2743533d1826c42d66c3` |
+| Event 08 | **874,410** | `1f9b739214c9355b75d124c6b4bed1124ba249fac21052febbf0ce3f6f620be1` |
+| Event 09 | **838,819** | `b46efedff97f657c370e31d705c96788c8ebda2f859606581c784c0443b72614` |
+| Event 10 | **844,341** | `c20b6a8787a629cfc345b7f4a4076c5f7379bdf527396236a60d6ce9dc10b9be` |
+| Event 11 | **856,251** | `bfc69b38dc384b6f8a72ab801ddb6006f1e92472a052c0278387ec766a9f34f8` |
+| Event 12 | **830,473** | `23a540923fca5aedc15b950bd24f5c84f7d168e033d43beb2719e2ad4256a6b4` |
+| Event 13 | **872,973** | `182d0365865230e0b3f9be63ee923b1d893bb6af28fe7dbba4d0b9066e851ba0` |
+| Event 14 | **869,780** | `223ada3f209c60ef25ec9e35d9bbc78bb59c6646e6998988ab7628c522c6ca0f` |
+| Event 15 | **856,146** | `186d8c683f6fd076fd02293f9f0b18b17e6e56c3df6b7d35cc35bb4e953e3117` |
+| Event 16 | **858,737** | `6244757f3e9eebf60e3f700ce7893934fdfcf85f7abe8d31a862fef5ef8c9b52` |
+
+No decoded retail texture image, GLB, JSON report, raw payload, runtime log, private path, or game data is published. The full-Zeke 4K policy remains unchanged.
 
 ## 2026-08-22 — xpp-tool 2.11.0 full-identity gate captures one still-unowned draw
 
@@ -2139,7 +2248,7 @@ The bundle remains local. No game archive, transformed texture, generated manife
 - Old 4× file: rejected; descriptor 1 has **11 explicit mips versus 9 embedded mips**
 - Completed gate: [issue #11 and live proof comment](https://github.com/deucebucket/infamous-xpp-textures/issues/11#issuecomment-5369235109)
 
-The invalid old 4× file at `/home/deck/infamous-hd/xpp-hd/male_base_Zeke.xpp` demonstrates the validator's benefit: a stale embedded mip count is caught before the package reaches a PSARC or runtime test.
+The invalid old 4× file demonstrates the validator's benefit: a stale embedded mip count is caught before the package reaches a PSARC or runtime test.
 
 ### RR — Really Readable rundown
 

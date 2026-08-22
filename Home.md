@@ -6,6 +6,25 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current gameplay-timed result — 16 captured draws remain unowned candidates
+
+Run 5 moved the existing 501-identity census into a later gameplay window without changing emulator source. It captured the configured maximum of **16 draws** across five frames. Every draw validated deterministically. Events 3–16 mostly bind real Zeke material identities, but the contact sheet and failed combined render still do not establish a recognizable full character.
+
+![Foreground proof for the gameplay-timed capture](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-capture-foreground.png)
+
+![Contact sheet for all 16 unowned gameplay candidates](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-candidates-contact-sheet.png)
+
+![Failed source-center assembly for events 3–16](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-gameplay-events-03-16-failed-assembly.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the existing census used `min_age_ms=250000`, five frames, and the unchanged **501-hash** allowlist. It reached **16 / 16 draws**, publishing **48 payload files / 40,512 bytes** after **31,032 observed uploads** and **28 target uploads / bound addresses**.
+- **What it means:** later gameplay timing exposes a broader pool than the earlier one-draw capture. All sixteen exports were byte-identical across two validation passes and use an explicit attribute-0 float32×3 position hypothesis.
+- **Why this is not a model:** the candidates range from **4–476 vertices** and **2–272 triangles**. Events 3–16 mostly bind Zeke's color, grayscale/spec, or strap/belt-mask descriptors, but `shader_reference_proven=0`; binding does not prove sampling or object ownership. UVs, rigging, and character assembly remain unproved.
+- **What the next test proves:** recorded source-center translation produced combined bounds of roughly **17,835×7,807×2,666** and was dominated by outliers. Per-draw shader and bone transforms—not another simple translation—are the next assembly gate.
+
+The 16 normal-resolution renders and contact sheet are published immediately below in the full devlog. They are progress evidence, not a 4K render, full body, or full-character gate.
+
 ## Current model-lane result — full texture identities capture a draw, but it is still not Zeke
 
 [`xpp-tool` 2.11.0](https://github.com/deucebucket/infamous-xpp-textures/pull/45) expands the cross-build texture oracle into a bounded runtime allowlist. The first full-identity capture found one draw through two real surface-sized texture identities, but its Blender views remain disconnected flat panels. This is progress for the capture pipeline, **not Zeke, a full character, or a recognizable body part**.
