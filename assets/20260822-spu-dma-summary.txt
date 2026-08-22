@@ -1,0 +1,51 @@
+inFAMOUS packed-stream SPU DMA observer — public aggregate checkpoint
+Date: 2026-08-22 America/Chicago
+
+Scope and data boundary
+- Source implementation and focused trace remain in a private RPCS3 fork.
+- Payload logging was disabled.
+- No target blob, game data, guest address, raw output payload, or focused log is published.
+
+Exact artifact identities
+- RPCS3 binary: 59,279,408 bytes
+- RPCS3 binary SHA-256: 7b6eb36ac5d515c19f8f6eb1b9ae0b984d908d56cdd78f81a1fa94661d44ae73
+- Gameplay screenshot: 1,691,621 bytes
+- Gameplay screenshot SHA-256: fb7545dd0517b1949fcfc5e6c3d96a0dcd119d3f996b91d69a3566d5abf0bb6d
+- Metrics CSV: 698 bytes
+- Metrics CSV SHA-256: 6ebbae4194d04efc37d6bdbf3e363ad3138aae45a86fa2edded2b2616fb5565d
+
+Aggregate observer result
+- Exact input targets: 3
+- Total target bytes: 283
+- Capped input events: 64
+- Per-target match counts: 42, 11, 11
+- Workers observed: 5
+- Same-worker/same-input-PC complete sets: 2
+- Captured writes per complete set: 32
+- Captured writes total: 64
+- Captured output bytes: 171,840
+- Distinct output hashes: 58
+- Distinct output sizes: 29
+- Distinct output PCs: 4
+- Exact matches against five known final RSX hashes: 0
+
+Evidence boundary
+- A complete set marks a repeatable SPU processing boundary, but is not yet proved to be one single job.
+- No captured output is assigned to a semantic or final RSX array.
+- No model export, replacement, HD result, or injection is proved or authorized.
+- The screenshot proves foreground controllable-gameplay reachability only.
+- Metrics are descriptive only and are not a controlled performance baseline.
+
+Ten-sample descriptive metrics
+- Mean process CPU: 505.0%
+- Mean RSS: 1,783,058 KiB
+- Mean slowPPT: 14.924 W
+- Mean FPS: 14.078
+- Median FPS: 14.310
+- FPS range: 12.03–15.09
+- Coarse mean GPU busy: 89.5%; includes one instantaneous 0% sample
+
+Next gate
+- Correlate bounded output address ranges and timing with the captured RSX buffers without publishing guest addresses.
+- Tighten observation around the candidate write or list element.
+- Keep semantic and injection gates closed until a repeatable final-array relationship is proved.

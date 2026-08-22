@@ -8,12 +8,83 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
+A separate runtime checkpoint now places all three packed-stream targets together at a repeatable SPU processing boundary and records two bounded output windows. None of those outputs exactly equals a known final RSX array, so the xpp-tool status and all semantic/export/injection gates remain unchanged.
+
 ### RR — Really Readable rundown
 
 - **What happened:** `attr2` and `attr10`, the two previously unread `cmp32` arrays, now decode and reconstruct exactly. Numeric coverage is **5 / 5**, with zero unsupported arrays.
 - **What it means:** every active vertex tab can be turned into numbers and returned to the exact captured bytes. The numbers' model meanings remain unknown.
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
+
+## 2026-08-22 — Parent issue #24 SPU DMA observer checkpoint
+
+This runtime research checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24). A disabled-by-default, payload-free observer in a private RPCS3 fork recognized the three exact packed inputs and captured two bounded output windows. The private implementation history and focused trace are intentionally not linked or published here.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Three exact packed-stream targets totaling **283 bytes** produced **64** capped input matches across five SPU workers, split **42 / 11 / 11** by target. Twice, one worker saw the complete three-target set at the same input program point. Each complete set armed the next **32** output writes.
+
+#### What does it mean?
+
+The search is now bounded to two small windows after a repeatable SPU processing boundary. A **DMA** transfer moves bytes into or out of an SPU's local store; an output write moves processed bytes back to memory. The result narrows where issue #24 should correlate data.
+
+A complete set is **not yet proved to be one single job**. Same-worker and same-input-point grouping does not rule out queued, repeated, or overlapping work.
+
+#### Why is this not model, HD, or injection proof?
+
+The windows contain **64 outputs / 171,840 bytes / 58 distinct hashes / 29 transfer sizes** across four output program points. None exactly matches any of the five known final RSX array hashes. No output is assigned to position, normal, UV, joint, weight, index, or a final rendered buffer.
+
+#### What will the next test prove?
+
+Correlating the private output address ranges and timing with the already captured RSX buffers can test whether one write or list element contributes to a known final array. Guest addresses remain private; only aggregate conclusions will be published.
+
+### Current truth
+
+| Class | Claim | Evidence |
+|---|---|---|
+| **Proven** | All three exact packed inputs reached the same SPU processing point twice, producing two bounded 32-write windows. | 64 input events, five workers, two complete sets, 64 outputs |
+| **Proven** | The instrumented run reached controllable rooftop gameplay and shut down cleanly. | Foreground screenshot and exact teardown record |
+| **Unknown** | Whether either complete set is one job and which output, if any, contributes to a final RSX array. | Zero exact matches against five known final hashes; no address/range and timing binding yet |
+
+### Aggregate observer evidence
+
+| Property | Result |
+|---|---|
+| Exact input targets | **3 / 283 bytes** |
+| Capped input events | **64**, split **42 / 11 / 11** |
+| Workers observed | **5** |
+| Complete target sets | **2**, each same-worker / same-input-point |
+| Bounded outputs | **32 per set / 64 total / 171,840 bytes** |
+| Output diversity | **58 hashes / 29 sizes / four program points** |
+| Exact matches against five known final RSX hashes | **0** |
+| Observer binary | **59,279,408 bytes**, SHA-256 `7b6eb36ac5d515c19f8f6eb1b9ae0b984d908d56cdd78f81a1fa94661d44ae73` |
+
+The negative exact-hash result rules out “one bounded output already equals one known final array” for these 64 writes. It does not rule out partial writes, range assembly, scatter/gather output, later transfers, or additional transformation.
+
+### Foreground reachability and descriptive metrics
+
+![Controllable rooftop gameplay during the SPU observer checkpoint](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-dma-gameplay.png)
+
+Screenshot: **1,691,621 bytes**, SHA-256 `fb7545dd0517b1949fcfc5e6c3d96a0dcd119d3f996b91d69a3566d5abf0bb6d`. It proves foreground gameplay reachability and control with Zeke, HUD, minimap, and the tutorial prompt present. It is not HD-image, model-replacement, semantic, output-binding, or injection proof.
+
+| Metric | Ten-sample descriptive result |
+|---|---:|
+| Mean / median FPS | **14.078 / 14.310** |
+| FPS range | **12.03–15.09** |
+| Mean process CPU | **505.0%** |
+| Mean RSS | **1,783,058 KiB** |
+| Mean slowPPT | **14.924 W** |
+| Mean coarse GPU busy | **89.5%**; includes one instantaneous 0% sample |
+
+These values describe the instrumented run only. They are not a controlled performance baseline, speed improvement, or reliable GPU-occupancy estimate.
+
+- [Public aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-dma-summary.txt): **2,137 bytes**, SHA-256 `afb82c786c7e0280637146e954cb6413ef116897f63eeb750dedfb1d5940938f`
+- [Descriptive metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-spu-dma-metrics.csv): **698 bytes**, SHA-256 `6ebbae4194d04efc37d6bdbf3e363ad3138aae45a86fa2edded2b2616fb5565d`
+
+Payload logging was disabled. No focused trace, guest address, target blob, game data, captured output payload, or private repository link is published. The xpp-tool release remains **2.3.0** with **5 / 5** numeric round trips; decoded semantics, export, and injection remain false.
 
 ## 2026-08-22 — xpp-tool 2.3.0 complete numeric vertex coverage
 
