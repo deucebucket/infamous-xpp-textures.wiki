@@ -4,11 +4,13 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The first **runtime-complete Zeke geometry component** is now proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
+The current tooling checkpoint is `xpp-tool` **2.9.0**: its cross-build character oracle matched all **31 texture descriptors** and all **16 character contracts** uniquely across the two owned builds without relying on descriptor numbers or storage locations. This is compatibility evidence, not a decoded model, render, repack, export, or injection result.
+
+The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
 “Runtime-complete” is component-scoped: the XPP record, runtime topology, position payload, and rendered shape reconcile. It does **not** mean the whole character is assembled or that UVs, retail materials, skinning, skeleton ownership, rigging, 4× textures, or injection are complete.
 
-`xpp-tool` **2.8.0**, merged through [PR #39](https://github.com/deucebucket/infamous-xpp-textures/pull/39), now supports both the earlier exact-binding diagnostic path and complete runtime-only topology bundles. The proved hair checkpoint uses the component path whose source and runtime ownership are both established; version 2.8 does not weaken that ownership requirement.
+`xpp-tool` **2.9.0**, merged through [PR #43](https://github.com/deucebucket/infamous-xpp-textures/pull/43), adds location-independent cross-build texture and character matching on top of the 2.8 runtime-topology tooling. The proved hair checkpoint uses the component path whose source and runtime ownership are both established; the oracle does not weaken that ownership requirement.
 
 ### RR — Really Readable rundown
 
@@ -25,6 +27,43 @@ The first **runtime-complete Zeke geometry component** is now proved: `male_base
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.9.0 cross-build character oracle
+
+[Issue #42](https://github.com/deucebucket/infamous-xpp-textures/issues/42) is closed **COMPLETED** through merged [PR #43](https://github.com/deucebucket/infamous-xpp-textures/pull/43). The feature commit is [`f677ce9f0d921b58dda36178f57dce10d926f0ad`](https://github.com/deucebucket/infamous-xpp-textures/commit/f677ce9f0d921b58dda36178f57dce10d926f0ad), merged as [`469d2b0d1191709603c8224ad198aa2ef9c2cb00`](https://github.com/deucebucket/infamous-xpp-textures/commit/469d2b0d1191709603c8224ad198aa2ef9c2cb00). The [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/43#issuecomment-5382646818) completed before merge.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The new `character-oracle` compared sanitized texture and character contracts from two owned builds while deliberately ignoring storage-location fields.
+
+- **31 / 31 texture descriptors** matched uniquely, with **0 missing** and **0 ambiguous**. All 31 occupied different descriptor indices between builds.
+- Each build contained **852 texture identities** representing **536 unique exact hashes**. The exact texture allowlist is reusable; descriptor numbers are not portable.
+- **16 / 16 character contracts** matched location-independently, with **0 missing** and **0 ambiguous**.
+- The character contracts covered **7,453 descriptor-local vertices**, **30,429 indices**, **10,143 triangles**, and **48 packed streams**.
+
+Two final reports were byte-identical at **6,704 bytes**, SHA-256 `b2118d39965f127cb7073a6e1bbb23f916a2846d49fa7281ec5b8af749c4bfa8`. The full suite passed **102 tests**. The fresh `xpp-tool` 2.9.0 wheel is **99,761 bytes**, SHA-256 `e55dc61bab87f8023ff41f784e689e8d4b247a9b12edb5a257bfa92e93e9d74a`.
+
+#### What does it mean?
+
+**Proven:** texture and character identities can be recognized across these builds by their exact content and structural contracts even when their numeric positions change.
+
+In plain language, descriptor index is an address, not an identity. The oracle finds the same logical record after the build rearranges it. That gives the texture lane a reusable exact allowlist and gives the model lane a deterministic way to compare all 16 known character contracts without hard-coding offsets.
+
+#### Why is this not an export or model result?
+
+The oracle compares existing evidence; it does not decode a complete retail vertex stream or authorize mutation. **Repack, export, and injection remain false.** There is no new render because a screenshot would not demonstrate cross-build identity matching.
+
+During self-review, a preliminary owned-build report failed because live parser contracts used tuples while saved JSON reports used lists. The normalizer was corrected to handle both representations and the fixture now uses tuples to prevent regression. That rejected preliminary report is **setup and tool-validation evidence**, not semantic negative evidence about the character data.
+
+#### What does the next test prove?
+
+The next gate remains one complete decoded retail character vertex stream. It must correlate packed stream bytes, decoded values, runtime arrays, exact topology, and character ownership. Closing that gate would advance reconstruction; this oracle alone does not prove UVs, materials, skinning, a rig, a full-character export, or runtime injection.
+
+### Publication boundary
+
+The raw reports, private paths, package details, archive and license material, payload identities, and proprietary data remain outside this wiki. Only aggregate counts, deterministic report receipt, public source links, and test/build receipts are recorded here.
 
 ## 2026-08-22 — xpp-tool 2.8.0 validates runtime-only topology exports
 

@@ -6,6 +6,27 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current cross-build result — xpp-tool 2.9 proves location-independent character matches
+
+[`xpp-tool` 2.9.0](https://github.com/deucebucket/infamous-xpp-textures/pull/43) adds a **cross-build character oracle**: a strict comparison that recognizes the same logical texture and character contracts across owned builds without assuming that descriptor numbers or file locations stayed fixed. [Issue #42](https://github.com/deucebucket/infamous-xpp-textures/issues/42) is closed **COMPLETED** through merged [PR #43](https://github.com/deucebucket/infamous-xpp-textures/pull/43).
+
+### RR — Really Readable rundown
+
+- **What happened:** all **31 / 31** texture descriptors matched uniquely even though every descriptor moved to a different index. All **16 / 16** character contracts also matched after location-only fields were removed from the comparison.
+- **What it means:** the exact texture allowlist can be reused across the two builds, but descriptor numbers cannot. The character topology contracts can likewise be recognized by their structure and identity rather than by where they happened to be stored.
+- **Why the result is bounded:** this proves cross-build matching, not a decoded or editable character. Repack, export, and injection authorization remain **false**. A rejected preliminary report exposed a tuple-versus-list normalizer bug; it is setup/tool evidence, not negative evidence about the character data.
+- **What the next test proves:** decode one complete retail character vertex stream and correlate its packed data, runtime arrays, topology, and owner. That is the next gate toward model reconstruction; this oracle alone does not produce a render.
+
+### Exact evidence
+
+- Texture mapping: **31 / 31 unique**, **31 reordered**, **0 missing**, **0 ambiguous**. Each build supplied **852 identities** and **536 unique exact hashes**.
+- Character mapping: **16 / 16 unique**, **0 missing**, **0 ambiguous**; totals were **7,453 descriptor-local vertices**, **30,429 indices**, **10,143 triangles**, and **48 packed streams**.
+- Determinism: two owned-build reports were byte-identical. Each was **6,704 bytes**, SHA-256 `b2118d39965f127cb7073a6e1bbb23f916a2846d49fa7281ec5b8af749c4bfa8`.
+- Verification: **102 tests** passed. The `xpp-tool` 2.9.0 wheel is **99,761 bytes**, SHA-256 `e55dc61bab87f8023ff41f784e689e8d4b247a9b12edb5a257bfa92e93e9d74a`.
+- Source: feature [`f677ce9f0d921b58dda36178f57dce10d926f0ad`](https://github.com/deucebucket/infamous-xpp-textures/commit/f677ce9f0d921b58dda36178f57dce10d926f0ad), merge [`469d2b0d1191709603c8224ad198aa2ef9c2cb00`](https://github.com/deucebucket/infamous-xpp-textures/commit/469d2b0d1191709603c8224ad198aa2ef9c2cb00), and [completed self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/43#issuecomment-5382646818).
+
+The raw reports, private paths, archive and license details, and proprietary data remain unpublished. No render exists for this checkpoint because a screenshot cannot prove location-independent contract matching.
+
 ## Current model result — first runtime-complete Zeke geometry component
 
 The first component-level chain now closes from a proven `male_base_Zeke.xpp` record through its exact runtime index and position payload to Blender: **record 533752 is Zeke's hair component**, with **184 vertices and 294 triangles**. Runtime index identity begins `231100e4…`.
