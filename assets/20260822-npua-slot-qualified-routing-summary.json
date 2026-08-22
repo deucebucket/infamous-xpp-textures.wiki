@@ -1,0 +1,32 @@
+{
+  "archives": [
+    {
+      "entries_with_manifest_audited": 494,
+      "manifest_entries": 493,
+      "replaced_entries": 1,
+      "slot": "install1",
+      "source_output_archive_identical": false,
+      "unchanged_entries": 492
+    },
+    {
+      "entries_with_manifest_audited": 2250,
+      "manifest_entries": 2249,
+      "replaced_entries": 0,
+      "slot": "install2",
+      "source_output_archive_identical": true,
+      "unchanged_entries": 2249
+    }
+  ],
+  "chain_delta_bytes": 0,
+  "entries_with_manifest_audited": 2744,
+  "kind": "npua-slot-qualified-zero-change-proof",
+  "live_install_performed": false,
+  "package_delta_bytes": 0,
+  "padded_chain_delta_bytes": 0,
+  "payload_entries_audited": 2742,
+  "promoted_records": 0,
+  "reference_stat_exact_match": true,
+  "replacement_count": 1,
+  "schema_version": 1,
+  "structural_status": "pass"
+}

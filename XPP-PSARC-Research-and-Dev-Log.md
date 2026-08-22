@@ -4,20 +4,80 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-`xpp-tool` **2.4.0** now has a fail-closed cross-build oracle. The first owned BCUS98119-to-NPUA80480 comparison found the same supported PSARC container contract and **2,296** slot-qualified shared packages, but not one shared package was byte-identical. NPUA also carries **446** additional packages and **444** basenames duplicated across its two archive slots. Direct replacement transfer is unauthorized.
+`xpp-tool` **2.5.0** now routes NPUA80480 packed-profile replacements by explicit archive slot and exact manifest-relative path. One zero-change replacement passed the complete structural build and audit: the selected slot rebuilt, the unselected slot remained byte-identical, and all content deltas stayed at zero.
 
-This completes [issue #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28) through merged [PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29). It does not authorize a mod for the NPUA build. The next separate gate is target-native, slot-qualified replacement routing and validation.
+This completes [issue #30](https://github.com/deucebucket/infamous-xpp-textures/issues/30) through merged [PR #31](https://github.com/deucebucket/infamous-xpp-textures/pull/31). It proves routing, validation, publication, and rollback-safe preservation of the protected reference—not a content change, live install, emulator result, or visible mod.
 
 A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses, and the context census rejected a later shader/transform split for the 60-slot identity. The new format inventory now proves every bounded attribute-0 record excluded before float32×3 in the accepted scene is half-float3 with a 6-, 10-, or 16-byte stride. The next gate is half-float3 identity binding, not another 60-position canary. The oracle changes none of those runtime findings; all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
-- **What happened:** the oracle compared **2,296** slot-qualified shared package entries across the two owned packed profiles. All **2,296** changed; **2,034** changed without changing uncompressed size.
-- **What it means:** the archive layouts are structurally comparable, but the payloads are release-specific. Matching names and sizes do not make direct transfer safe.
-- **Why:** NPUA has **444** basenames repeated across archive slots. The real identity must include the slot and complete manifest name, and the candidate must be rebuilt for the target profile.
-- **What the next test proves:** a separate NPUA router can prove exact slot selection, target-native validation, and fail-closed handling of ambiguous names before any install or runtime experiment.
+- **What happened:** one explicitly routed replacement rebuilt only its selected slot. The audit covered **2,744 entries including manifests / 2,742 payload entries**; chain, padded-chain, and package deltas were **0 bytes**, with **0 promoted records**.
+- **What it means:** duplicate basenames across archives no longer make target selection unsafe. The legacy flat layout remains available only when one basename has one unambiguous owner across the entire profile.
+- **Why:** the tool resolves explicit `install1` / `install2` routing first, then an exact manifest-relative path within that slot. Wrong-slot, ambiguous, and duplicate-target requests fail before publication.
+- **What the next test proves:** an authorized NPUA80480-native content change can test the same routing and structural gates; a later protected runtime test must separately prove scene use and visual correctness.
+
+## 2026-08-22 — xpp-tool 2.5.0 slot-qualified NPUA80480 routing
+
+[Issue #30](https://github.com/deucebucket/infamous-xpp-textures/issues/30) is closed **COMPLETED** through merged [PR #31](https://github.com/deucebucket/infamous-xpp-textures/pull/31). The source commit is [`b7977545503e1dbf51e36f27eb253f8f45fafd5e`](https://github.com/deucebucket/infamous-xpp-textures/commit/b7977545503e1dbf51e36f27eb253f8f45fafd5e), merged as [`746b7b80d3acdd27120f8b3692d84591426c2296`](https://github.com/deucebucket/infamous-xpp-textures/commit/746b7b80d3acdd27120f8b3692d84591426c2296).
+
+The success condition was narrow: select one package without relying on an ambiguous basename, rebuild only its intended archive slot, audit the entire packed profile, preserve the other archive byte-for-byte, and leave the protected reference unchanged. The zero-change proof met that condition.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+One replacement was routed explicitly to its archive slot and exact manifest-relative path. The selected slot rebuilt and passed structural validation; the unselected slot was byte-identical to its input. Across the full profile, **2,744 entries including manifests / 2,742 payload entries** were audited. Chain delta, padded-chain delta, and package delta were each **0 bytes**; **0 records** were promoted.
+
+#### What does it mean?
+
+**Proven:** the packed-profile pipeline can now address one NPUA80480 target unambiguously even when the same short basename exists elsewhere. The older flat replacement layout is still supported when a basename has exactly one owner across the complete profile.
+
+**Unknown:** no modified content was installed or rendered. This checkpoint does not prove image quality, runtime acceptance, scene use, or a working NPUA80480 texture mod.
+
+#### Why does explicit routing matter?
+
+A **slot** is one of the two packed install archives, `install1` or `install2`. A **manifest-relative path** is the complete path stored inside that archive's manifest. The tool now resolves in this order:
+
+1. An explicit archive slot selects the correct packed namespace.
+2. An exact manifest-relative path distinguishes repeated basenames inside that slot.
+3. A legacy flat basename is accepted only when it has one global owner.
+4. A wrong-slot request, ambiguous match, or duplicate target fails before output publication.
+
+This keeps convenient legacy profiles working while making duplicate-name profiles fail closed instead of guessing.
+
+#### What will the next test prove?
+
+A separately authorized NPUA80480-native content change must pass exact routing, strict package validation, whole-profile audit, and protected-reference checks. Only a later guarded install and runtime test can prove that the changed content loads and is used in a scene.
+
+### Exact aggregate proof
+
+| Check | Result |
+|---|---:|
+| Routed replacements | **1** |
+| Entries audited, including manifests | **2,744 / 2,744** |
+| Payload entries audited | **2,742 / 2,742** |
+| Selected slot | Rebuilt; **1 replacement / 492 unchanged payloads** |
+| Unselected slot | **Byte-identical; 2,249 unchanged payloads** |
+| Chain / padded-chain / package deltas | **0 / 0 / 0 bytes** |
+| Promoted records | **0** |
+| Structural status | **Pass** |
+| Protected reference size and modification time | **Exact before/after match** |
+| Live install or emulator run | **Not performed** |
+
+### Release and evidence boundary
+
+- [Sanitized aggregate routing proof](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-npua-slot-qualified-routing-summary.json): **861 bytes**, SHA-256 `d0de5194255e1b42dee06425f494b729470112e4bd3f800c17bcbb02bef8705d`
+- Full test suite: **63 passed**
+- Focused pipeline/PSARC suite: **18 passed**
+- Additional checks: `compileall` and diff-check passed
+- Fresh wheel: **79,670 bytes**, SHA-256 `fc38c9aea2eb0245bd5ae770f9af7eba2419665a09a50675907e0d88cba3b2b4`
+
+The published summary contains only archive-slot labels, aggregate counts, byte deltas, and pass/fail booleans. No package name, game payload, private path, license material, RAP, executable identity, source/output archive hash, or private identifier is published. The reference remained outside Git and the live emulator profile. No screenshot accompanies this structural checkpoint because an image cannot prove routing identity or whole-profile audit completeness.
 
 ## 2026-08-22 — xpp-tool 2.4.0 cross-build oracle
+
+> **Resolved next gate:** `xpp-tool` 2.5.0 now provides the slot-qualified, fail-closed routing required by this oracle. The 2.4.0 result remains the reason direct cross-build payload transfer is unauthorized.
 
 [Issue #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28) is closed **COMPLETED** through merged [PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29), merge [`cb0d6ec52b0d859e9adb887f0e789bc959deff10`](https://github.com/deucebucket/infamous-xpp-textures/commit/cb0d6ec52b0d859e9adb887f0e789bc959deff10). The feature commits are [`8bb80de2226df53e301c3bf782bb5af78d32f207`](https://github.com/deucebucket/infamous-xpp-textures/commit/8bb80de2226df53e301c3bf782bb5af78d32f207) and [`951118522195d4217e6df5d8c2bd67ca3225449c`](https://github.com/deucebucket/infamous-xpp-textures/commit/951118522195d4217e6df5d8c2bd67ca3225449c).
 
@@ -123,7 +183,7 @@ The 27 startup-and-scene samples measured **26.116 mean / 29.940 median FPS**, r
 
 An immutable owner-supplied **NPUA80480 v1.00** reference served the separate aggregate cross-build oracle above. It was not used by this runtime test and remains outside the live profile. Renderer-critical content is still packed in two PSARCs, with no loose XPP/XPPS files, so it is not automatic loose-file injection. BCUS98119 remains the primary native render authority; cross-release names, package identities, or addresses require explicit reviewed mapping.
 
-No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. The current tool release is **2.4.0**; parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
+No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. The current tool release is **2.5.0**; parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
 
 ## 2026-08-22 — Parent issue #24: context census rejects the later-context hypothesis
 
@@ -1694,12 +1754,12 @@ The immediate next gate is narrower than conversion: correlate the three compres
 
 ## Tooling proof
 
-Current package version: `2.4.0`; cross-build-oracle merge: [`cb0d6ec52b0d859e9adb887f0e789bc959deff10`](https://github.com/deucebucket/infamous-xpp-textures/commit/cb0d6ec52b0d859e9adb887f0e789bc959deff10)
+Current package version: `2.5.0`; slot-qualified-routing merge: [`746b7b80d3acdd27120f8b3692d84591426c2296`](https://github.com/deucebucket/infamous-xpp-textures/commit/746b7b80d3acdd27120f8b3692d84591426c2296)
 
 | Check | Result |
 |---|---:|
-| Automated tests | **55 passed**; focused oracle suite **7 passed** |
-| Current oracle checks | **deterministic aggregate report, compileall, diff-check, CLI discovery, and wheel build passed** |
+| Automated tests | **63 passed**; focused pipeline/PSARC suite **18 passed** |
+| Current routing checks | **zero-change full-profile proof, compileall, diff-check, and fresh wheel build passed** |
 | Visible topology draw binding | **1 exact record / 1 draw / 5 raw attributes structurally bound** |
 | Supported numeric round trips | **5 / 5 raw attributes exact**; unsupported numeric arrays **0**; coverage complete `true` |
 | Packed-stream binding | **Stream zero: 26 / 26 records, 260 / 260 bytes, one unique exact layout** |
