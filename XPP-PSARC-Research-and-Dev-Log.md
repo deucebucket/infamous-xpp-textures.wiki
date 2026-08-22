@@ -4,16 +4,81 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-Three raw arrays from the visible Zeke draw now pass exact numeric decode/encode round trips. `attr0` (`float32`), `attr3` (`unorm8`), and `attr9` (`float16`) decode to finite values and encode back to the same selected capture bytes. `attr2` and `attr10` use `cmp32`; that packing is not proved and remains fail-closed.
+XPP stream zero now has one unique, exact package-to-RSX reconstruction for the visible Zeke draw. Each ten-byte retail record is rebuilt by joining four bytes from `attr3` with six bytes from `attr9`; all 26 records and all 260 bytes match.
 
-This closes the supported-format numeric-reader gate. It does not close the semantic gate: the report still refuses to call any array a position, normal, texture coordinate, bone index, or weight. The prior visible-draw and structural-binding proofs remain valid and separate.
+This closes one stream-layout checkpoint, not [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24). The report still refuses to call any field a position, normal, texture coordinate, bone index, or weight. `cmp32` remains unproved, and the other compressed XPP streams may pass through runtime transformation stages before RSX output.
 
 ### RR — Really Readable rundown
 
-- **What happened:** the tool decoded three supported vertex-array formats and reconstructed the exact selected bytes. Two separate local report runs produced the same 21,588-byte report hash.
-- **What it means:** the numeric reader is deterministic for `float32`, `float16`, and `unorm8`. Exact byte recovery proves parsing, not what those numbers mean in the model.
-- **Why:** RSX arrays are big-endian and can have interleaved strides. Decoding, encoding, and hashing the selected bytes exposes endian, width, stride, or packing errors without publishing the captured payload.
-- **What the next test proves:** mathematical correlation with the three packed XPP streams can establish whether the decoded arrays and retail streams describe the same values. `attr0` is the first candidate, but its semantic field stays null until proved.
+- **What happened:** one of two structurally valid layouts reconstructed stream zero exactly: `attr3` bytes 0–3 followed by `attr9` bytes 4–9 for every record.
+- **What it means:** the live GPU arrays and one packed XPP stream are now connected byte-for-byte. The field meanings remain unknown.
+- **Why:** one independent hash covers the retail stream and the reconstruction, all 26 records are distinct, and the source contains 43 distinct byte values. Incomplete, constant, or ambiguous matches are rejected.
+- **What the next test proves:** exact `cmp32` / `X11G11Z10` decoding can close the remaining live-array format gap. Stage-aware correlation can then test the compressed XPP streams without assuming their bytes survive decompression, blend shapes, skinning, and output compression unchanged.
+
+## 2026-08-22 — xpp-tool 2.2.0 stream-zero checkpoint
+
+[PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25) is merged at [`c7f6ebe5308096e824ab663a80b2a2684922412e`](https://github.com/deucebucket/infamous-xpp-textures/commit/c7f6ebe5308096e824ab663a80b2a2684922412e). The feature commit is [`eb3d9e952da77c3408ae00b0aef6310b0aed8f2d`](https://github.com/deucebucket/infamous-xpp-textures/commit/eb3d9e952da77c3408ae00b0aef6310b0aed8f2d), followed by hardening commit [`dc8ea4e9b0e444fce04a640f17523abd25ee36d9`](https://github.com/deucebucket/infamous-xpp-textures/commit/dc8ea4e9b0e444fce04a640f17523abd25ee36d9). The PR's [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/25#pullrequestreview-4999594529) found no blocking issue. [Issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) remains **open** because only stream zero is bound; the [checkpoint comment](https://github.com/deucebucket/infamous-xpp-textures/issues/24#issuecomment-5379165730) preserves that boundary.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The tool tested two structurally possible ways to join supported RSX arrays into the retail XPP record. Exactly one worked: take four bytes from `attr3`, then six bytes from `attr9`, and repeat that ten-byte splice for all 26 vertices. The result matches the full retail stream byte-for-byte.
+
+#### What does it mean?
+
+We now know how one packed XPP page reaches the GPU arrays for this draw. A **stream** is a repeated per-vertex byte record inside the XPP; an RSX **attribute** is one GPU-facing view of part of that record. The connection is exact, but the bytes still have no proven artistic or skeletal names.
+
+#### Why is this proof strong but incomplete?
+
+The accepted layout covers the whole 260-byte stream without gaps or overlaps, stays inside the matched geometry heap, and is the only exact candidate. All 26 records are distinct and the source uses 43 distinct byte values, so a constant or low-information coincidence cannot satisfy the gate. The two `cmp32` arrays and the remaining compressed XPP streams are still unsolved.
+
+#### What will the next test prove?
+
+An exact `cmp32` decoder for the observed `X11G11Z10` packing can reconstruct the remaining arrays without guessing. After that, a stage-aware comparison can test how the other packed streams relate to post-processing RSX output while keeping every semantic field null until it is uniquely proved.
+
+### Current truth
+
+| Class | Claim | Evidence |
+|---|---|---|
+| **Proven** | XPP stream zero is reconstructed exactly from `attr3` and `attr9` for this captured draw. | One unique exact layout, complete 26-record coverage, matching source/reconstruction SHA-256 |
+| **Inference** | The other three compressed streams may not byte-match the post-skin RSX arrays directly because the documented pipeline can transform vertex data before output. | The official Edge stage order includes vertex decompression, blend shapes, skinning, compression, and output; the specific inFAMOUS mapping is not yet proved |
+| **Unknown** | Position, normal, UV, joint, and weight meanings; the two `cmp32` arrays; and the remaining stream correlations. | Semantic gates remain false and issue #24 stays open |
+
+### Exact stream-zero evidence
+
+| Property | Result |
+|---|---|
+| XPP stream | Index **0**, offset **875,632** |
+| Record shape | **26 records**, stride **10**, **260 compared bytes** |
+| Structural search | **2 candidate layouts**, **1 exact match** |
+| Discrimination | **26 distinct records**, **43 distinct byte values** |
+| Bytes 0–3 | `attr3`, `unorm8 × 4`, four bytes |
+| Bytes 4–9 | `attr9`, `float16 × 3`, six bytes |
+| XPP SHA-256 | `944f0eac05297fc4a7b1aa98d1a7fe82f6f70959d001e2c0c4890f5596badc97` |
+| Reconstruction SHA-256 | `944f0eac05297fc4a7b1aa98d1a7fe82f6f70959d001e2c0c4890f5596badc97` |
+
+The report gates are: stream-zero byte binding `true`; stream-zero numeric reconstruction `true`; semantic `null`; decoded semantics `false`; export `false`; injection `false`; serialized payload bytes `false`.
+
+### Local report and input boundary
+
+The owned inputs are the same exact pair used for the 2.1.0 checkpoint: retail `male_base_Zeke.xpp` SHA-256 `c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c`; visible-draw capture **90,269,201 bytes**, SHA-256 `6f250c7665ed1c351c3ad5315f732e6a0bb53a709b2f0d6201363628dcd74191`.
+
+Two local schema-version-5 reports are each **23,194 bytes**, SHA-256 `bf258396705d0c8c674968fdea72b2d28f5391cb883b9ca4a4c7cb05a95c1f29`, and byte-identical. The XPP, capture, payload bytes, per-vertex values, and generated reports remain outside Git.
+
+No screenshot is added for this checkpoint. A rendered image cannot prove byte identity; the exact source/reconstruction hashes are the relevant evidence.
+
+### Why direct compressed-stream equality is not required
+
+The official [PLAYSTATION Edge GDC presentation](https://www.jonolick.com/uploads/7/9/2/1/7921194/gdc_edge_07_final.pdf) documents an SPU geometry pipeline with vertex decompression, blend shapes, skinning, triangle culling, compression, and output. **Inference:** because those stages can transform vertex values, the three compressed XPP streams do not necessarily byte-match the later RSX arrays. This reference supports a stage-aware test design; it does not prove the specific inFAMOUS mapping.
+
+### Release checks and decision
+
+- Package: `xpp-tool` **2.2.0**; report schema **version 5**
+- Verification: **47 tests passed**, including unique-positive, low-information rejection, and ambiguous-layout rejection
+- Additional checks: `compileall` and diff-check passed
+- Repository automation: no CI workflow is configured, so no CI run is claimed
+- Decision: merge the fail-closed stream-zero checkpoint, keep issue #24 open, and retain all semantic/export/injection gates
 
 ## 2026-08-22 — xpp-tool 2.1.0 numeric vertex round trips
 
@@ -683,7 +748,7 @@ The invalid old 4× file at `/home/deck/infamous-hd/xpp-hd/male_base_Zeke.xpp` d
 - **What happened:** `character-report` can inventory the proven topology of a retail inFAMOUS skinned XPP and validate the container, shapes, skin instances, and bone references of an owned Fallout 4/76 NIF. It produces the same sorted JSON report for the same inputs.
 - **What it means:** there is now a reproducible checklist showing what both model formats prove and what still blocks conversion. The command deliberately returns `injection_authorized=false`; it does not build an injectable character.
 - **Why:** **NIF** is Bethesda's model container, **glTF** is the neutral interchange format planned between source and target, and the retail **XPP template** owns inFAMOUS-specific pointers, streams, materials, skeleton bindings, wrappers, and fixups. A safe importer must translate meaning across all three, not merely copy triangles.
-- **What the next test proves:** mathematical correlation between the three newly decoded arrays and the three packed retail XPP streams can prove the first source-to-runtime relationship. `attr0` is the starting candidate, but its semantic remains deliberately null.
+- **What the next test proves:** exact `cmp32` / `X11G11Z10` reconstruction can close the remaining live-array format gap. Stage-aware correlation can then extend the proven stream-zero relationship without assuming compressed pre-skin bytes equal post-skin output.
 
 ### Real owner-corpus evidence — hashes and counts only
 
@@ -719,7 +784,7 @@ Because animation-critical meaning is still missing, the report status is `block
 5. Prove a strict semantic export/import round trip.
 6. Validate animation, visibility, and bounds in a controlled runtime scene.
 
-The immediate next gate is narrower than conversion: correlate the three decoded live arrays with the three packed XPP streams, beginning with `attr0`, while leaving every semantic label null until the numeric relationship is proved. Palette, weight, hierarchy, and material mapping remain later gates.
+The immediate next gate is narrower than conversion: decode and round-trip `cmp32` / `X11G11Z10`, then correlate the remaining compressed streams with awareness of the documented decompression, blend-shape, skinning, and compression stages. Every semantic label remains null. Palette, weight, hierarchy, and material mapping remain later gates.
 
 ### Tool release proof
 
@@ -731,14 +796,15 @@ The immediate next gate is narrower than conversion: correlate the three decoded
 
 ## Tooling proof
 
-Current package version: `2.1.0`; numeric vertex-round-trip merge: [`3d589cc361ab293b2363f4e7f86f915a0b0a6541`](https://github.com/deucebucket/infamous-xpp-textures/commit/3d589cc361ab293b2363f4e7f86f915a0b0a6541)
+Current package version: `2.2.0`; stream-zero merge: [`c7f6ebe5308096e824ab663a80b2a2684922412e`](https://github.com/deucebucket/infamous-xpp-textures/commit/c7f6ebe5308096e824ab663a80b2a2684922412e)
 
 | Check | Result |
 |---|---:|
-| Automated tests | **45 passed** |
-| Current capture-report checks | **compileall, exact local reproduction, and diff-check passed**; no CI configured |
+| Automated tests | **47 passed** |
+| Current capture-report checks | **compileall, two byte-identical local reports, and diff-check passed**; no CI configured |
 | Visible topology draw binding | **1 exact record / 1 draw / 5 raw attributes structurally bound** |
 | Supported numeric round trips | **3 / 5 raw attributes exact** (`float32`, `unorm8`, `float16`); two `cmp32` arrays fail closed |
+| Packed-stream binding | **Stream zero: 26 / 26 records, 260 / 260 bytes, one unique exact layout** |
 | Retail source packages processed | **204** |
 | Retained derived outputs checked | **408** (204 1× + 204 2×) |
 | Retained derived outputs byte-identical | **408 / 408** |
@@ -746,14 +812,14 @@ Current package version: `2.1.0`; numeric vertex-round-trip merge: [`3d589cc361a
 | Zero-replacement runtime control | Opening comic reached |
 | Safe enhanced-1× runtime control | Controllable rooftop gameplay reached |
 
-[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). [PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) merged strict preflight, JSON reporting, and observed startup-bound policy, closing [issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6). [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10) merged deterministic runtime identities and BCn mip-prefix allowlists, closing [issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8). [PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13) merged strict atomic host-replacement bundles, closing [issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12). [PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15) merged deterministic fail-closed character compatibility reports, closing [issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) and advancing [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9). [PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19) bound exact retail topology to a captured draw, closing [issue #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18). [PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21) bound raw RSX vertex descriptors to that draw, closing [issue #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20). [PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23) merged exact numeric round trips for the three supported descriptor formats, closing [issue #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22). The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
+[PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2) merged the payload-relative writer correction, lossless scale derivation, selective profile controls, PSARC rebuilding, and tests. [Issue #1](https://github.com/deucebucket/infamous-xpp-textures/issues/1) closed the structural tool contract. [PR #5](https://github.com/deucebucket/infamous-xpp-textures/pull/5) then merged the audited two-archive profile workflow and closed [issue #4](https://github.com/deucebucket/infamous-xpp-textures/issues/4). [PR #7](https://github.com/deucebucket/infamous-xpp-textures/pull/7) merged strict preflight, JSON reporting, and observed startup-bound policy, closing [issue #6](https://github.com/deucebucket/infamous-xpp-textures/issues/6). [PR #10](https://github.com/deucebucket/infamous-xpp-textures/pull/10) merged deterministic runtime identities and BCn mip-prefix allowlists, closing [issue #8](https://github.com/deucebucket/infamous-xpp-textures/issues/8). [PR #13](https://github.com/deucebucket/infamous-xpp-textures/pull/13) merged strict atomic host-replacement bundles, closing [issue #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12). [PR #15](https://github.com/deucebucket/infamous-xpp-textures/pull/15) merged deterministic fail-closed character compatibility reports, closing [issue #14](https://github.com/deucebucket/infamous-xpp-textures/issues/14) and advancing [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9). [PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19) bound exact retail topology to a captured draw, closing [issue #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18). [PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21) bound raw RSX vertex descriptors to that draw, closing [issue #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20). [PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23) merged exact numeric round trips for the three supported descriptor formats, closing [issue #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22). [PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25) merged the unique stream-zero reconstruction checkpoint; [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) remains open for `cmp32`, stage-aware correlation, and semantics. The format findings were also merged into the separate decomp documentation through [PR #597](https://github.com/deucebucket/infamous-decomp/pull/597), closing [issue #576](https://github.com/deucebucket/infamous-decomp/issues/576).
 
 ### RR — Really Readable rundown
 
-- **What happened:** automated tests, archive audits, runtime identities, capture controls, topology binding, descriptor binding, and three exact numeric round trips now cover distinct layers from package bytes to numeric arrays.
-- **What it means:** the tool can faithfully read three array formats, but “decoded correctly” and “identified as a model semantic” are still separate claims.
-- **Why:** byte hashes prove exact storage, draw commands prove consumption, descriptors prove layout, and numeric ranges expose the values. Only a mathematical relationship to the packed XPP stream can support the next semantic claim.
-- **What the next test proves:** correlating the three decoded arrays with the three packed retail streams can establish the first source-to-runtime mapping before any character conversion is authorized.
+- **What happened:** automated tests, archive audits, runtime identities, capture controls, topology binding, descriptor binding, three numeric round trips, and one complete XPP stream reconstruction now cover distinct layers from package bytes to GPU arrays.
+- **What it means:** one source-to-runtime byte layout is proved, but “connected exactly” and “identified as a model semantic” remain separate claims.
+- **Why:** a unique 260-byte match establishes stream zero. The official pipeline stages show why other compressed inputs may need transformation-aware comparison instead of direct equality.
+- **What the next test proves:** `cmp32` reconstruction and stage-aware correlation can extend the byte mapping while keeping conversion unauthorized until semantics are uniquely supported.
 
 ## Profile and experiment matrix
 
@@ -848,7 +914,7 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 5. Generate a strict multi-record bundle with `runtime-bundle`; do not commit or distribute its game-derived manifest, metadata, or payloads.
 6. Require exact candidate log matches, foreground screenshots, longer traversal, pause/unpause, controlled movement, focused metrics, and a clean fallback to the one-record bundle.
 7. Stop at the first load failure, visual defect, missing candidate identity, or memory regression; widen only in controlled batches.
-8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: three raw arrays now pass exact numeric round trips, but `cmp32` remains unsupported and every semantic remains null. Next correlate those arrays mathematically with the three packed XPP streams, starting with `attr0`, before conversion or injection.
+8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: stream zero is reconstructed exactly from `attr3` and `attr9`, but `cmp32`, the other packed streams, and every semantic remain unresolved. Next prove `X11G11Z10`, then perform stage-aware correlation before conversion or injection.
 
 ## Dev-log update standard
 

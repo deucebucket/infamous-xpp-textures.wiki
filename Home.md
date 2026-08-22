@@ -6,20 +6,20 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current result — three vertex arrays decode and round-trip exactly
+## Current result — XPP stream zero reconstructed exactly
 
-`xpp-tool` 2.1.0 decodes the supported numeric formats in three of the five raw RSX vertex attributes bound to the visible Zeke draw. It then encodes each array again and proves that the selected bytes are identical to the capture. The two `cmp32` attributes remain unsupported and fail closed.
+`xpp-tool` 2.2.0 found one unique, exact relationship between retail XPP stream zero and the captured RSX arrays. For each of 26 records, `attr3` supplies the first four bytes and `attr9` supplies the next six; the reconstructed 260-byte stream is byte-identical to the retail source.
 
 ### RR — Really Readable rundown
 
-- **What happened:** `float32`, `float16`, and `unorm8` readers decoded `attr0`, `attr9`, and `attr3`; each supported array encoded back to the exact selected capture bytes. Two independent local reports are byte-identical.
-- **What it means:** the numeric reader is reproducible for those three formats. It does **not** yet prove that any array is a position, normal, texture coordinate, bone index, or skin weight.
-- **Why:** a byte-exact decode/encode round trip catches endian, stride, component-count, and packing mistakes. Unsupported `cmp32` remains an explicit error instead of becoming guessed data.
-- **What the next test proves:** mathematical correlation against the three packed XPP streams can test whether a decoded array and a retail stream represent the same values. `attr0` is the first candidate, but its semantic label remains null until that comparison passes.
+- **What happened:** exactly one of two structurally valid layouts rebuilt all 26 ten-byte XPP stream-zero records. `attr3` contributes bytes 0–3 and `attr9` contributes bytes 4–9.
+- **What it means:** stream zero's package-to-RSX byte layout is proved for this captured draw. Its fields still have no proven names; position, normal, texture coordinate, joint, and weight labels remain unknown.
+- **Why:** all 260 bytes match one independently hashed XPP stream, with 26 distinct records and 43 distinct byte values. That rules out a constant-data coincidence, while ambiguous or incomplete layouts still fail closed.
+- **What the next test proves:** an exact `cmp32` / `X11G11Z10` decoder can reconstruct the remaining arrays. A stage-aware comparison can then account for the documented decompression, blend-shape, skinning, compression, and output stages instead of requiring pre- and post-processing bytes to match directly.
 
-No new screenshot accompanies this result. A screenshot cannot demonstrate an exact numeric round trip. The earlier rooftop image remains evidence for the prior visible-draw gate, not for the new decoder.
+No new screenshot accompanies this result. A screenshot cannot demonstrate byte identity. The earlier rooftop image remains evidence for the prior visible-draw gate, not for the stream reconstruction.
 
-Exact checkpoint: retail Zeke SHA-256 `c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c`; local capture **90,269,201 bytes**, SHA-256 `6f250c7665ed1c351c3ad5315f732e6a0bb53a709b2f0d6201363628dcd74191`; two local reports, each **21,588 bytes**, SHA-256 `bb9cf4664f61cd33917914ca8d3f43158349118ea84180cbecbbb0885b5d6de5`. The capture, reports, and game data remain outside Git.
+Exact checkpoint: XPP stream index **0**, offset **875,632**, **26 records × 10 bytes = 260 bytes**; XPP and reconstruction SHA-256 `944f0eac05297fc4a7b1aa98d1a7fe82f6f70959d001e2c0c4890f5596badc97`. Two local version-5 reports are each **23,194 bytes**, SHA-256 `bf258396705d0c8c674968fdea72b2d28f5391cb883b9ca4a4c7cb05a95c1f29`, and byte-identical. The capture, reports, and game data remain outside Git.
 
 Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices**, 144-byte index SHA-256 `d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f`, location 0 address `0x00850400`, replay command **47,555**, method word `0x00041808` (`NV4097_SET_BEGIN_END`, offset `0x1808`), value `0`.
 
@@ -35,6 +35,7 @@ Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices
 - [Completed draw-binding issue #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18) and [merged PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19)
 - [Completed vertex-descriptor issue #20](https://github.com/deucebucket/infamous-xpp-textures/issues/20) and [merged PR #21](https://github.com/deucebucket/infamous-xpp-textures/pull/21)
 - [Completed vertex-round-trip issue #22](https://github.com/deucebucket/infamous-xpp-textures/issues/22) and [merged PR #23](https://github.com/deucebucket/infamous-xpp-textures/pull/23)
+- [Open stream-correlation issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) and [merged stream-zero PR #25](https://github.com/deucebucket/infamous-xpp-textures/pull/25)
 
 ## Host replacement bundles — xpp-tool 1.6.0
 
@@ -86,6 +87,6 @@ The one-record Zeke gate is complete. Next, identify what descriptor 1 visibly c
 - **What happened:** the tool can now read the parts of a retail Zeke model and an owned Fallout 76 model that are actually understood, prove their structural counts, and name every missing conversion contract.
 - **What it means:** the research has moved from a plan to a reproducible compatibility report. It has **not** produced an injectable model; `injection_authorized=false` is the correct result.
 - **Why:** a rigged model is geometry attached to bones through weights, palettes, transforms, materials, and wrappers. Matching a skeleton-shaped structure is not enough to preserve animation safely.
-- **What the next test proves:** mathematically correlating the newly decoded arrays with the three packed retail XPP streams will test the first semantic mapping. `attr0` is the starting candidate, but remains unlabeled until the relationship is proved.
+- **What the next test proves:** decoding `cmp32` / `X11G11Z10` exactly, then comparing the remaining compressed streams with awareness of the documented runtime stages, can extend the source-to-RSX mapping. Semantic labels remain null until uniquely proved.
 
 Owner-corpus proof stayed local: retail Zeke closes **16/16** topology contracts with **10,143 triangles**, **7,453 descriptor-local vertices**, and **48 packed streams**; the owned Fallout 76 Wanamingo NIF closes **97 blocks**, **2 shapes/skin instances**, and **84 unique bones**. Two report runs were byte-identical at **49,584 bytes**, SHA-256 `11c12d7d49985a9b83f8fc093ae89af8649764b79e449e93407e0343de804720`. No source asset or report bytes are published here.
