@@ -2,7 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
-- [Latest: stable 60-vertex canary negative](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-stable-60-vertex-canary-visual-negative)
+- [Latest: complete 325-slot canary negative](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-complete-325-slot-canary-rejects-visible-zeke-identity)
 
 ## Tracking
 

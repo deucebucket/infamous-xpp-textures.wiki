@@ -6,7 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime result — stable 60-vertex candidate is a visual negative
+## Current runtime result — all 325 candidate slots covered; visible-Zeke target rejected
+
+The latest checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) divided one exact 325-slot candidate into three bounded windows. Every slot was changed across accepted foreground runs while Zeke remained visually normal.
+
+![Final 256–324 window shows Zeke visibly normal](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-partial-canary-256-324.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** windows **0–127**, **128–255**, and **256–324** changed **128 / 128 / 69 components** and **512 / 512 / 276 bytes** per event. Each completed three exact events.
+- **What it means:** the partial-window diagnostic works without raising the 512-byte ceiling, but the complete 325-slot candidate is not Zeke's visible position stream in this rooftop scene.
+- **Why the rejection is scoped:** the buffer may still feed an off-screen, depth, shadow, collision, or other pass. Its ownership remains unknown.
+- **What the next test proves:** broaden the visible-consumer census beyond the first eligible draw, then correlate new candidates with the known packed-input-to-GPU shapes before another canary.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-partial-canary-summary.txt): **3,981 bytes**, SHA-256 `cae7215db7f0cf5b705606c21968a1a47ca8dfda8af61e2843b2cc9290295ad7`. No FPS improvement or HD result is claimed. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+
+## Prior runtime result — stable 60-vertex candidate is a visual negative
 
 The first timing-corrected follow-up for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) changed the exact stable 60-vertex candidate three times across **151 ms**. The mechanism passed, but both inspected automatic frames show normal Zeke.
 

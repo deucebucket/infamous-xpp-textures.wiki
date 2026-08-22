@@ -1,0 +1,75 @@
+inFAMOUS 1 model research — complete 325-slot partial-canary result
+Date: 2026-08-22
+Scope: sanitized aggregate runtime result for open public issue #24
+
+RR — Really Readable rundown
+
+What happened:
+- A bounded-window canary covered all 325 Z slots of one exact candidate across three separate foreground runs.
+- Window 0-127 changed 128 components / 512 bytes per event and completed three events.
+- Window 128-255 changed 128 / 512 per event and completed three events.
+- Window 256-324 changed 69 / 276 per event and completed three events.
+- Zeke was visible and visually normal in all three screenshots.
+
+What it means:
+- The partial-window diagnostic works without raising the 512-byte mutation ceiling.
+- The complete 325-slot candidate is rejected as Zeke's visible position stream in this rooftop scene.
+
+Why the result is scoped:
+- The candidate may still feed an off-screen, depth, shadow, collision, or other pass.
+- The evidence does not prove that the buffer is universally unused.
+- Its object/pass ownership remains unknown.
+
+What the next test proves:
+- Stop spending runs on this candidate.
+- Broaden the visible-consumer census beyond the first eligible candidate per frame.
+- Correlate the expanded candidates with known packed-input-to-GPU shapes and the exact rooftop time window before any new canary.
+
+Exact candidate
+
+- vertex SHA-256: 9019c20f8b6f86d878b2f47b2fa893c64c9dcbc6f113921d4c7ed6dab135078f
+- vertex shape: 3,900 bytes / 325 position-shaped slots
+- descriptor SHA-256: e22764573650cd1da094728a1232ac4169c342627b256cd18041600c15a849b8
+- index SHA-256: dff2c1a64588fe661f66451e960ea378a6b5b393e89d3a95c709160ac67d0e31
+- index shape: 3,090 bytes / 1,545 indices
+- mutation: selected Z values changed to 10000.0 in temporary upload copies only
+- payload logging: off
+- guest memory: untouched
+
+Window evidence
+
+0-127:
+- 128 components / 512 bytes per event
+- 3 events; 185 ms completion window
+- replacement SHA-256: 9cd171fead9d079ee5c20123fb4eeb0ebb128b8af896af55cf1dc51d96af434a
+- screenshot: 1,236,103 bytes; SHA-256 39b369d4aa6bd6adda8b165d0cc13bc0d1cafa6e6c3b4b887e7d6d40c385c939
+
+128-255:
+- 128 components / 512 bytes per event
+- 3 events; 206 ms completion window
+- replacement SHA-256: cec09fed12dd0cd92c1eb13d057a8d9b2e3988a7349e1a73032d65e724a54999
+- screenshot: 1,237,917 bytes; SHA-256 fd222f7abe419768b2ddbaefb0bd7f7c692869ecf10fee9cd5246aa3f88784ac
+
+256-324:
+- 69 components / 276 bytes per event
+- 3 events; 167 ms completion window
+- replacement SHA-256: 752b48bb83869591d23cf0bebffa681f603b6d891c1baa355d32022ecc670784
+- screenshot: 1,236,766 bytes; SHA-256 fc2a9db7ba640b8761d4ac87889b6a0ce341facafa6251b0c2666dca90b092c5
+
+Validation and provenance
+
+- Legacy full-range input remained compatible.
+- Zero components, an over-range component count, a 516-byte request, and a start beyond the 325-slot range failed closed.
+- The early compatibility/invalid/0-127 evidence used a bounded-only build whose executable was later overwritten; no binary hash is invented for it.
+- The invalid-start and accepted 128-255 / 256-324 evidence used the later archived build.
+- The first 128-255 attempt stalled before the observer armed and contributes no model-identity evidence.
+
+Descriptive metrics
+
+- 0-127: 15 samples; 27.494 mean / 27.530 median FPS; 417.8% mean CPU; 1,761,837 KiB mean RSS
+- 128-255: 10 samples; 27.245 / 27.455 FPS; 402.4% CPU; 1,774,720 KiB RSS
+- 256-324: 10 samples; 27.115 / 27.325 FPS; 409.1% CPU; 1,778,384 KiB RSS
+- active 48 kHz stereo audio in all accepted runs
+- clean exact-process teardown after every accepted run
+
+These metrics describe reachability and are not a performance comparison. The screenshots prove visible-scene coverage and an obvious-deformation negative, not HD rendering or subtle pixel identity. No raw log, guest address, private source detail, local path, payload byte, game data, or secret is published. xpp-tool remains 2.3.0; decoded semantics, export, and injection remain false.
