@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two candidates. The first hash-gated follow-up has now rejected the repeated 128-vertex candidate as a visible character/model position stream for the tested rooftop scene and timing. The other candidate and broader color-contributing formats remain open. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two candidates. The first hash-gated follow-up rejected the repeated 128-vertex candidate for its tested scene/window. A timing-corrected census now captures visible Zeke at the established 2:28 window and narrows the next gate to a 325-vertex pair and a stable 60-vertex pair. Neither has Zeke identity proof yet. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -16,6 +16,55 @@ A later runtime checkpoint follows the exact SPU output ranges into bounded RSX 
 - **What it means:** every active vertex tab can be turned into numbers and returned to the exact captured bytes. The numbers' model meanings remain unknown.
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
+
+## 2026-08-22 — Parent issue #24: active Zeke-window census narrows targets
+
+This sanitized checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. Its success condition was five completed census frames inside the established Zeke timing window, a foreground screenshot visibly containing Zeke, and at least one active consumer in the previously observed structural family.
+
+The gate passed. Identity remains unproved.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+A read-only runtime census captured **five frames from internal 2:27.794 through 2:28.214**. Zeke is centered and visible in the requested foreground screenshot. Frame 1 recorded one **325-vertex / 1,545-index** pair. Frames 2–5 repeated one exact **60-vertex / 114-index** pair.
+
+#### What does it mean?
+
+The prior runtime canary sampled around **2:39**, roughly **11 seconds after** the established 2:28 Zeke processing window. Correcting that timing found a different, stable set of active main-memory indexed triangle consumers while Zeke was actually visible. This is strong narrowing.
+
+#### Why is neither pair called Zeke yet?
+
+**Proven:** the five frames completed, Zeke is visibly present, and both pairs use descriptor `e2276457…`, one float32×3 attribute, stride 12, unsigned-16 indices, and indexed triangles. **Inference:** one or both pairs may contribute to Zeke because timing and structural family align with prior observations. **Unknown:** which pair, if either, controls Zeke. Scene co-occurrence is not model identity.
+
+#### What will the next test prove?
+
+Run two separate exact, bounded canaries at the same 111-second gate: one for the 325-vertex frame-1 pair and one for the stable 60-vertex pair. A visible, attributable Zeke deformation is the acceptance signal. A clean frame rejects only that exact pair in that window.
+
+### Exact aggregate result
+
+| Frames | Vertex identity and shape | Index identity and shape | Shared draw contract |
+|---|---|---|---|
+| 1 | `9019c20f8b6f86d878b2f47b2fa893c64c9dcbc6f113921d4c7ed6dab135078f`; **3,900 bytes / 325 vertices** | `dff2c1a64588fe661f66451e960ea378a6b5b393e89d3a95c709160ac67d0e31`; **3,090 bytes / 1,545 indices** | Descriptor `e22764573650cd1da094728a1232ac4169c342627b256cd18041600c15a849b8`; main memory; indexed triangles; float32×3; stride 12 |
+| 2–5 | `ef8f92292629a4237f53c9e7d9914ac6178990399bc0c3d6f7bfbe1644ecd235`; **720 bytes / 60 vertices** | `fc4a52e7f751e563ea125d017054e85139587cb29dcd07f321909bd8eae2fab6`; **228 bytes / 114 indices** | Same exact descriptor and draw contract across all four frames |
+
+The result is **five entries / five frames / two exact consumer pairs**. Payload logging stayed off and guest memory remained untouched. The records are position-shaped candidates; neither semantic ownership nor model injection is established.
+
+### Screenshot-linked foreground proof
+
+![Zeke centered in the active-window census frame](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke-window-census-foreground.png)
+
+Screenshot: **1,235,047 bytes**, SHA-256 `fc5d5f5ff22febec98c1051c314b7c89ccb5b86cae95ce8451bcf5034f8a964d`. The image proves scene coverage and reachability. It is not HD proof and does not identify either consumer as Zeke.
+
+### Sanitized evidence
+
+- [Aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke-window-census-summary.txt): **3,134 bytes**, SHA-256 `1f1c8d5a846b778c777b3197c2d00b93288569424dde37abd6102e50f35bc5af`
+- [Runtime bounds](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke-window-census-bounds.tsv): **106 bytes**, SHA-256 `b3ed92fb8b995d55861405840bbc63c5784cae1b30159f213d94047aa1e64778`
+- [Metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke-window-census-metrics.csv): **607 bytes**, SHA-256 `8c90d5512790ebcbf747150844bfd4d30cad25c8b5c7262d38037fb766c87d6d`
+
+Fifteen post-census samples measured **26.539 mean / 27.290 median FPS**, **423.733% mean process CPU**, **1,789,094.4 KiB mean RSS**, **100% coarse GPU busy**, and **14.986 W mean slowPPT**. Audio was active at **48 kHz, 16-bit, stereo**. These metrics are descriptive, not a performance comparison or improvement claim.
+
+The runtime diagnostic was private-fork-only, opt-in, and read-only. No focused raw log, guest address, path, private source detail, payload byte, game data, or secret is published here. Clean exact-process teardown left no emulator process. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, and injection remain false.
 
 ## 2026-08-22 — Parent issue #24: repeated consumer passed mechanically, failed visually
 

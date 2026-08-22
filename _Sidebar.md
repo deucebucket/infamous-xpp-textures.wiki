@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: active Zeke-window census](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-active-zeke-window-census-narrows-targets)
 
 ## Tracking
 

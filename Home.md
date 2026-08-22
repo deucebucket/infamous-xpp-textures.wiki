@@ -6,7 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime result — repeated consumer visually rejected in this scene/window
+## Current runtime result — corrected Zeke window narrows the search to two consumers
+
+The latest sanitized checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) captured five frames across the active 2:28 Zeke window. It found one 325-vertex pair on frame 1 and one exact 60-vertex pair repeated on frames 2–5.
+
+![Foreground frame with Zeke centered in the corrected census window](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke-window-census-foreground.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** five frames completed from **2:27.794 through 2:28.214** with Zeke visibly centered. Frame 1 recorded **325 vertices / 1,545 indices**; frames 2–5 repeated **60 vertices / 114 indices**.
+- **What it means:** the previous runtime canary sampled near 2:39, about **11 seconds late**. Correcting the timing found a different, stable set of active main-memory indexed triangle consumers.
+- **Why this is not Zeke identity proof:** timing and structural family make one or both pairs plausible Zeke contributors, but being drawn while Zeke is visible does not identify object ownership.
+- **What the next test proves:** separate exact canaries at the same 111-second gate can test the 325-vertex and 60-vertex pairs. Only an attributable visual change can bind either one to Zeke.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-zeke-window-census-summary.txt): **3,134 bytes**, SHA-256 `1f1c8d5a846b778c777b3197c2d00b93288569424dde37abd6102e50f35bc5af`. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+
+## Prior runtime result — repeated consumer visually rejected in this scene/window
 
 The first hash-gated follow-up for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) changed all 128 candidate Z components on three consecutive flips. The temporary-copy mechanism passed, but Cole, Zeke, and the obvious rooftop geometry remained intact.
 

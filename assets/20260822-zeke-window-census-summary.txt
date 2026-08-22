@@ -1,0 +1,65 @@
+inFAMOUS 1 model research — active Zeke-window census
+Date: 2026-08-22
+Scope: sanitized aggregate runtime result for open public issue #24
+
+RR — Really Readable rundown
+
+What happened:
+- A read-only census captured five completed frames from internal 2:27.794 through 2:28.214.
+- The foreground screenshot visibly contains Zeke centered in frame.
+- Frame 1 recorded one 325-vertex / 1,545-index pair.
+- Frames 2 through 5 repeated one exact 60-vertex / 114-index pair.
+
+What it means:
+- The earlier runtime canary sampled near 2:39, about 11 seconds after the established 2:28 Zeke window.
+- Correcting the timing found a different, stable set of active main-memory indexed triangle consumers.
+- This is strong target narrowing, not proof that either pair belongs to Zeke.
+
+Why identity remains unknown:
+- Proven: Zeke is visible, five frames completed, and both pairs use the same descriptor, float32x3 data, stride 12, and indexed triangles.
+- Inference: one or both pairs may contribute to Zeke because timing and structural family align.
+- Unknown: which pair, if either, visibly controls Zeke.
+
+What the next test proves:
+- Test the frame-1 325-vertex pair and stable 60-vertex pair in separate exact canaries at the same 111-second gate.
+- Only an attributable visual change can bind a consumer to Zeke.
+
+Exact aggregate identities
+
+Frame 1:
+- vertex SHA-256: 9019c20f8b6f86d878b2f47b2fa893c64c9dcbc6f113921d4c7ed6dab135078f
+- vertex shape: 3,900 bytes / 325 vertices
+- index SHA-256: dff2c1a64588fe661f66451e960ea378a6b5b393e89d3a95c709160ac67d0e31
+- index shape: 3,090 bytes / 1,545 indices
+
+Frames 2-5:
+- vertex SHA-256: ef8f92292629a4237f53c9e7d9914ac6178990399bc0c3d6f7bfbe1644ecd235
+- vertex shape: 720 bytes / 60 vertices
+- index SHA-256: fc4a52e7f751e563ea125d017054e85139587cb29dcd07f321909bd8eae2fab6
+- index shape: 228 bytes / 114 indices
+
+Shared contract:
+- descriptor SHA-256: e22764573650cd1da094728a1232ac4169c342627b256cd18041600c15a849b8
+- main-memory indexed triangles
+- one float32x3 attribute, stride 12
+- unsigned-16 index data
+- payload logging off
+- guest memory untouched
+
+Runtime proof
+
+- 15 samples: 26.539 mean / 27.290 median FPS; range 22.99-29.13
+- process CPU: 423.733% mean / 424% median
+- RSS: 1,789,094.4 KiB mean / 1,789,104 KiB median
+- coarse GPU busy: 100% in all 15 samples
+- slowPPT: 14.986 W mean / 15.173 W median
+- audio: active 48 kHz, 16-bit, stereo
+- clean exact-process teardown; no emulator remained
+
+Artifact identities
+
+- foreground screenshot: 1,235,047 bytes; SHA-256 fc5d5f5ff22febec98c1051c314b7c89ccb5b86cae95ce8451bcf5034f8a964d
+- metrics CSV: 607 bytes; SHA-256 8c90d5512790ebcbf747150844bfd4d30cad25c8b5c7262d38037fb766c87d6d
+- bounds TSV: 106 bytes; SHA-256 b3ed92fb8b995d55861405840bbc63c5784cae1b30159f213d94047aa1e64778
+
+The screenshot proves scene coverage and reachability, not HD rendering or model identity. Metrics are descriptive and are not a performance comparison. No payload bytes, guest addresses, private source details, local paths, game data, or secrets are published. xpp-tool remains 2.3.0; decoded semantics, export, and injection remain false.
