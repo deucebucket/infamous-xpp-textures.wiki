@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame consumer census has now reduced the search to two exact candidates. The repeated 128-vertex identity is the first candidate for a separate bounded canary, but neither candidate has a character label. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two candidates. The first hash-gated follow-up has now rejected the repeated 128-vertex candidate as a visible character/model position stream for the tested rooftop scene and timing. The other candidate and broader color-contributing formats remain open. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -16,6 +16,70 @@ A later runtime checkpoint follows the exact SPU output ranges into bounded RSX 
 - **What it means:** every active vertex tab can be turned into numbers and returned to the exact captured bytes. The numbers' model meanings remain unknown.
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
+
+## 2026-08-22 — Parent issue #24: repeated consumer passed mechanically, failed visually
+
+This sanitized checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. The pass condition had two parts: exact bounded mutation of the repeated 128-vertex consumer, and an attributable visual change in the automatic screenshot window.
+
+The mechanical condition passed. The visual condition failed.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The exact vertex, descriptor, and index identities matched on flips **3490, 3491, and 3492**. Each event changed all **128 Z components / 512 bytes** in one temporary upload copy. Three events completed in a **205 ms** active window and requested screenshots. Adjacent requests coalesced to one saved automatic canary frame.
+
+#### What does it mean?
+
+**Proven:** the hash-gated upload-copy mechanism worked under its component, byte, flip, time, screenshot, and guest-memory bounds. **Scoped negative:** the repeated 128-vertex consumer is not the visible Cole/Zeke character-position stream for this exact scene and time window.
+
+#### Why is the target not declared universally invisible?
+
+The canary frame, same-run post-canary control, and earlier same-timing census control show intact Cole, Zeke, couch, rug, televisions, fence, rooftop, and obvious props. Their differences are ordinary Cole idle animation and lighting. The candidate could still feed occluded/off-camera geometry, a depth-only or other non-color pass, or a shader path where attribute 0 is not final clip position. Those possibilities are **inferences**, not identified roles.
+
+#### What will the next test prove?
+
+The next bounded test can target the other census identity. If that is also silent, broaden the census to compressed and multi-attribute position formats plus evidence that a draw contributes to the color result. No stream receives a character or model label without an attributable screenshot change.
+
+### Exact mechanical result
+
+| Flip | Event age | Window offset | Changed components / bytes | Replacement SHA-256 |
+|---:|---:|---:|---:|---|
+| 3490 | **123,028 ms** | **28 ms** | **128 / 512** | `1be84caac37e287a91c56ef067f25a0c5d6d8c70a581dea923e9b278e835c056` |
+| 3491 | **123,121 ms** | **121 ms** | **128 / 512** | Same exact identity |
+| 3492 | **123,205 ms** | **205 ms** | **128 / 512** | Same exact identity; completed |
+
+Candidate identities:
+
+- Vertex: `ae8111c39d39ad6374e9dd1ec501aaa9863b03b32fdeed177a03b383eea7653d`
+- Descriptor: `e22764573650cd1da094728a1232ac4169c342627b256cd18041600c15a849b8`
+- Index: `e8d4f61335094f6c1c9174250c1511f72e811b647422fa2636f9d51913e5a538`
+
+Across three temporary copies, the canary performed **1,536 transient byte writes**. Guest memory remained untouched.
+
+### Visual comparison
+
+Canary frame:
+
+![Canary frame with intact visible scene](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-canary-frame.png)
+
+Same-run post-canary control:
+
+![Post-canary control with normal idle-animation and lighting differences](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-canary-control.png)
+
+Canary frame: **1,692,051 bytes**, SHA-256 `5dfec68831dbc129f21bf80aeefe1f713043e31c3a1abc66fedfddbf6d3301b2`. Same-run control: **1,695,569 bytes**, SHA-256 `1fed3fa19abab84bfc389a1b1e84f220421c1a0a10e32b0d2591c4b1728cfb04`. Earlier same-timing census control: SHA-256 `19d3bbdd27bffb0003c4dbc87676a4b6e31a0fbe4175112f1320872dcbd4bf54`.
+
+The visible evidence supports normal animation/lighting differences and no attributable missing, exploded, or displaced geometry.
+
+### Sanitized evidence
+
+- [Aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-canary-summary.txt): **2,458 bytes**, SHA-256 `8e4b4483f9ecd24157d72eceafadc91206f3c6cce8fbd881c281c845340e01b6`
+- [Sanitized canary log](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-canary-sanitized.log): **1,698 bytes**, SHA-256 `985d3bf48b54c70d520c0682278a210e7b02388d34cc35d0dc2fecc4b829021a`
+- [Metrics CSV](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-canary-metrics.csv): **641 bytes**, SHA-256 `23810f7cfa6d9547ad6da4393fbe8dd82cf86e1323926ea70727c55102281216`
+
+Final ten samples: **28.358 mean / 29.205 median FPS**, **510.4% mean CPU**, **1,760,744.4 KiB mean RSS**, **99.8% mean coarse GPU busy**, and **15.183 W mean slowPPT**. Audio was active at **48 kHz, 16-bit, stereo**. These metrics are descriptive; no performance improvement is claimed.
+
+The runtime canary is private-fork-only, default-off, and upload-copy-only. No upstream submission was made. No runtime address, private source detail, path, filename, raw trace, payload byte, manifest, game data, or guest-memory modification is published. Fatal/assert markers were zero, and exact teardown left no emulator process. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, and injection remain false.
 
 ## 2026-08-22 — Parent issue #24: visible-frame census found two consumer identities
 

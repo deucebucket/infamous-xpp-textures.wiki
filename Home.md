@@ -6,7 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime result — visible frames reduced the search to two consumers
+## Current runtime result — repeated consumer visually rejected in this scene/window
+
+The first hash-gated follow-up for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) changed all 128 candidate Z components on three consecutive flips. The temporary-copy mechanism passed, but Cole, Zeke, and the obvious rooftop geometry remained intact.
+
+![Canary frame shows intact Cole, Zeke, and rooftop props](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-canary-frame.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** flips **3490–3492** each changed **128 components / 512 bytes** in a private upload copy. The three-event window finished in **205 ms**.
+- **What it means:** the repeated 128-vertex consumer is rejected as the visible character/model position stream for this exact rooftop scene and timing.
+- **Why the rejection is scoped:** it could feed off-camera/occluded geometry, a depth or non-color pass, or an attribute not used as final clip position. Those are inferences, not proven identities.
+- **What the next test proves:** test the other census candidate or broaden the census to compressed, multi-attribute, and color-contributing position formats.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-consumer-canary-summary.txt): **2,458 bytes**, SHA-256 `8e4b4483f9ecd24157d72eceafadc91206f3c6cce8fbd881c281c845340e01b6`. No performance improvement or whole-scene identity is claimed. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and semantic/export/injection gates remain false.
+
+## Prior runtime result — visible frames reduced the search to two consumers
 
 The latest checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) recorded three consecutive completed flips during real Cole/Zeke rooftop gameplay. Three entries collapsed to two exact index/vertex consumer identities; a 128-vertex identity repeated unchanged in frames 2 and 3.
 
