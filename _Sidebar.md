@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: dummy-texture topology false positive](XPP-PSARC-Research-and-Dev-Log#2026-08-22--texture-bound-topology-capture-completes-but-the-texture-is-a-dummy-false-positive)
 - [Latest: xpp-tool 2.9 cross-build character oracle](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-290-cross-build-character-oracle)
 - [Latest: xpp-tool 2.8 runtime export](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-280-validates-runtime-only-topology-exports)
 - [Latest: runtime-complete component chain](XPP-PSARC-Research-and-Dev-Log#2026-08-22--runtime-complete-capture-closes-the-first-component-export-chain)

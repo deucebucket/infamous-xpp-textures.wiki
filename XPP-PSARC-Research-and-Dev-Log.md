@@ -28,6 +28,57 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
 
+## 2026-08-22 — Texture-bound topology capture completes, but the texture is a dummy false positive
+
+The first healthy texture-bound topology capture completed in the foreground game scene and produced a strict offline export. Its success condition was not merely “produce a file”; it had to select a draw through a meaningful Zeke texture identity and yield recognizable character geometry. It failed that identity condition.
+
+![Foreground proof for the completed texture-bound capture](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-texture-bound-capture-foreground.png)
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Event 1 used a **31-target exact texture allowlist** and selected one draw. The bounded capture contained **66 unsigned 16-bit indices**, **3 interleaved blocks**, **5 attributes**, and **133 captured vertices**. The source draw used `range_first=7`; the strict exporter initially rejected that nonzero base because its payload had already been sliced locally. After normalizing the bundle to local range zero without changing the captured bytes, all **22 / 22 triangles** were valid and nondegenerate.
+
+The deterministic exporter produced the same **4,820-byte** GLB twice, SHA-256 `8173ecffba7be750f2c0f443468653d97914bbeaa98f69d35fdd38a8cfe40124`, and the same **1,950-byte** JSON report twice, SHA-256 `bd0c52cea82cf5df882846807ab83f3325c4ae1bc98f2d199bdf608d733b8428`.
+
+#### What does it mean?
+
+**Proven:** runtime texture-slot selection, bounded draw capture, strict normalization, deterministic GLB export, and Blender import all completed for this draw.
+
+**Also proven:** three Blender 5.2 quick renders show disconnected, unrecognizable triangles. They do **not** show Zeke, a complete character, or a recognizable body component.
+
+![Quick angle 1: disconnected triangles](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-texture-bound-false-positive-angle-01.png)
+
+![Quick angle 2: disconnected triangles](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-texture-bound-false-positive-angle-02.png)
+
+![Quick angle 3: disconnected triangles](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-texture-bound-false-positive-angle-03.png)
+
+#### Why was the selected draw not Zeke evidence?
+
+The bound texture SHA-256 `6e1395fcd6729a616dfded8fd8f67e5553c9889b77bd47f177796536213cc118` maps cleanly across builds—BCUS descriptor **22**, NPUA descriptor **25**—but it is only a **1×1, 8-byte, format `0x86`** texture. That shape is consistent with a dummy or broadly shared utility identity, not a discriminating character texture.
+
+The runtime binding contract records only an enabled fragment-texture address. **Shader sampling was not proved, and draw ownership was not proved.** Therefore, the cross-build texture match was exact while the Zeke correlation was a false positive. This is a useful negative: it validates the pipeline and identifies a precise allowlist class to exclude.
+
+#### What will the next test prove?
+
+Exclude tiny and dummy-like texture identities before the next bounded visible-scene capture. A candidate advances only if its texture identity is meaningful, its capture contract stays exact, and its topology is recognizable or independently tied to a proved character component.
+
+The existing render policy is unchanged: progress images publish immediately at quick normal resolution. The first new-policy 3840×2160 image remains the fully assembled, textured Zeke with head, hair, body/skin, clothes, and gear together. A 4× source texture scale remains separate from a 4K output canvas.
+
+### Tool and publication boundary
+
+The Blender tool state moved **present-unwired → reused Flatpak Blender → returned-with-evidence**. An initial `EEVEE_NEXT` invocation failed only because Blender 5.2 expected the `BLENDER_EEVEE` engine enum; the corrected invocation produced all three images. This was a narrow setup correction, not a geometry result.
+
+| Published image | Size | SHA-256 |
+|---|---:|---|
+| Foreground capture proof | **1,514,569 bytes** | `b78a361c652cf5f3237f7c7aa77ac82397603bbeebe3ee10c2d6695b197b4a60` |
+| Blender angle 1 | **851,566 bytes** | `4a8094b09cb2e3b8ca5245e7a7477fa3a524da2683387a0d37ff55cfa7c4a1b6` |
+| Blender angle 2 | **859,298 bytes** | `e8bedd614e368912a935345d6c59601453f79299cba81036ad774a2ccf4b2b39` |
+| Blender angle 3 | **849,717 bytes** | `11585ddea9bc9274c275c0194032bcfa1fec987309a8767c2448d0ecc16f0ffb` |
+
+No GLB, JSON export report, captured payload, binding table, local path, raw game data, or proprietary geometry is published.
+
 ## 2026-08-22 — xpp-tool 2.9.0 cross-build character oracle
 
 [Issue #42](https://github.com/deucebucket/infamous-xpp-textures/issues/42) is closed **COMPLETED** through merged [PR #43](https://github.com/deucebucket/infamous-xpp-textures/pull/43). The feature commit is [`f677ce9f0d921b58dda36178f57dce10d926f0ad`](https://github.com/deucebucket/infamous-xpp-textures/commit/f677ce9f0d921b58dda36178f57dce10d926f0ad), merged as [`469d2b0d1191709603c8224ad198aa2ef9c2cb00`](https://github.com/deucebucket/infamous-xpp-textures/commit/469d2b0d1191709603c8224ad198aa2ef9c2cb00). The [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/43#issuecomment-5382646818) completed before merge.

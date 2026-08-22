@@ -6,6 +6,36 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current model-lane negative — texture-bound capture selected a dummy texture
+
+The first completed texture-bound topology capture carried one runtime draw through the strict exporter and into Blender, but it did **not** identify Zeke or any recognizable character component. The selected texture was a shared-looking **1×1, 8-byte, format `0x86`** identity, so enabled-slot matching produced a false positive.
+
+![Foreground proof that the texture-bound capture completed in the intended game scene](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-texture-bound-capture-foreground.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** event 1 used a 31-target texture allowlist and selected one draw with **66 unsigned 16-bit indices**, **3 interleaved blocks / 5 attributes**, and **133 captured vertices**. After normalizing its nonzero `range_first=7` into the local captured slice, the strict exporter accepted **22 / 22 nondegenerate triangles**.
+- **What it means:** the runtime-capture-to-export-to-Blender pipeline works end to end for the selected draw. The three quick renders below show disconnected, unrecognizable triangles; they are **not Zeke, a full character, or a proved body part**.
+- **Why it was a false positive:** the bound texture SHA-256 `6e1395fcd6729a616dfded8fd8f67e5553c9889b77bd47f177796536213cc118` is BCUS descriptor **22** and NPUA descriptor **25**. Its tiny identical payload looks like a dummy or shared utility texture. Shader sampling and object ownership were already unproved, so an enabled texture slot was not enough to establish character identity.
+- **What the next test proves:** remove tiny and dummy-like identities from the allowlist, then repeat the bounded visible-scene capture. A new candidate must have a meaningful texture identity and recognizable topology before it can advance the Zeke assembly lane.
+
+![Quick Blender angle 1: disconnected false-positive triangles](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-texture-bound-false-positive-angle-01.png)
+
+![Quick Blender angle 2: disconnected false-positive triangles](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-texture-bound-false-positive-angle-02.png)
+
+![Quick Blender angle 3: disconnected false-positive triangles](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-texture-bound-false-positive-angle-03.png)
+
+The exporter produced two byte-identical **4,820-byte** GLBs, SHA-256 `8173ecffba7be750f2c0f443468653d97914bbeaa98f69d35fdd38a8cfe40124`, and two byte-identical **1,950-byte** JSON reports, SHA-256 `bd0c52cea82cf5df882846807ab83f3325c4ae1bc98f2d199bdf608d733b8428`. Those local geometry artifacts remain unpublished.
+
+The Blender tool state moved **present-unwired → reused Flatpak Blender → returned-with-evidence**. An initial `EEVEE_NEXT` engine-enum invocation was a narrow setup failure; using Blender 5.2's accepted `BLENDER_EEVEE` enum completed the three quick renders. This does not change the render policy: partials publish immediately at quick normal resolution, while the first new-policy 4K render remains reserved for fully assembled, textured Zeke—head, hair, body/skin, clothes, and gear together.
+
+Published image receipts:
+
+- Foreground: **1,514,569 bytes**, SHA-256 `b78a361c652cf5f3237f7c7aa77ac82397603bbeebe3ee10c2d6695b197b4a60`
+- Angle 1: **851,566 bytes**, SHA-256 `4a8094b09cb2e3b8ca5245e7a7477fa3a524da2683387a0d37ff55cfa7c4a1b6`
+- Angle 2: **859,298 bytes**, SHA-256 `e8bedd614e368912a935345d6c59601453f79299cba81036ad774a2ccf4b2b39`
+- Angle 3: **849,717 bytes**, SHA-256 `11585ddea9bc9274c275c0194032bcfa1fec987309a8767c2448d0ecc16f0ffb`
+
 ## Current cross-build result — xpp-tool 2.9 proves location-independent character matches
 
 [`xpp-tool` 2.9.0](https://github.com/deucebucket/infamous-xpp-textures/pull/43) adds a **cross-build character oracle**: a strict comparison that recognizes the same logical texture and character contracts across owned builds without assuming that descriptor numbers or file locations stayed fixed. [Issue #42](https://github.com/deucebucket/infamous-xpp-textures/issues/42) is closed **COMPLETED** through merged [PR #43](https://github.com/deucebucket/infamous-xpp-textures/pull/43).
