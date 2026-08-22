@@ -4,18 +4,71 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-`xpp-tool` **2.6.0** now rebases one explicitly selected texture change onto an NPUA80480 target package while preserving every unselected target chain. The resulting packed profile passed offline structural validation and complete archive audit. It is install-ready, but it was **not installed or tested at runtime**.
+`xpp-tool` **2.7.0** now exports one exact, hash-bound RSX draw as a deterministic diagnostic GLB for local Blender inspection. Blender 5.2.0 LTS imported and rendered the proof case as **one mesh, 26 vertices, 24 triangles, zero UV layers, and zero armatures**. The visual is a real diagnostic result, but it is not a complete Zeke model, rigged character, textured asset, 4× upgrade, or injectable game replacement.
 
-This completes [issue #32](https://github.com/deucebucket/infamous-xpp-textures/issues/32) through merged [PR #33](https://github.com/deucebucket/infamous-xpp-textures/pull/33). The key correction is that the source candidate contained changed bytes in all **85 chains**—**84 same-size re-encodes plus 1 promotion**—so copying the package or treating ordinal position as identity would not preserve the target build.
+This completes [issue #34](https://github.com/deucebucket/infamous-xpp-textures/issues/34) through merged [PR #35](https://github.com/deucebucket/infamous-xpp-textures/pull/35), merge [`f890c2cffb25ab7ae118ae8ae40cd9b3ea12a44e`](https://github.com/deucebucket/infamous-xpp-textures/commit/f890c2cffb25ab7ae118ae8ae40cd9b3ea12a44e). The exporter requires a complete RSX binding report, an exact hash-bound attribute payload, and an explicit caller choice of which attribute to test as a position hypothesis. It never infers that semantic.
 
-A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. After rejecting the tracked 324-byte lineage range as visible character positions, a visible-frame census reduced the search to two emitted identities. A timing-corrected census then captured visible Zeke and found a 325-slot pair plus a stable 60-slot pair. Their first matching uses were visual negatives. Coverage counters proved the filters saw thousands of repeated uses, and the context census rejected a later shader/transform split for the 60-slot identity. The format inventory proved every bounded attribute-0 record excluded before float32×3 in the accepted scene is half-float3. The follow-up identity census now excludes all **13 stable half-float attribute-0 identities** as known-Zeke topology candidates: exact index-hash and index-size overlaps are both zero. The next model gate is an offline correlator for the already known five-array Zeke draw, not another broad runtime mutation. The oracle changes none of those runtime findings; all semantic/export/injection gates remain unchanged.
+The earlier runtime work still matters: it proved the exact draw topology and payload identity, while also excluding the stable half-float attribute-0 pool from the known Zeke topology set. Version 2.7 turns one proved draw into inspectable geometry without silently promoting the unproved position hypothesis. The next gate is scene-wide model correlation and ownership, not cosmetic smoothing of this fragment.
 
 ### RR — Really Readable rundown
 
-- **What happened:** one selected promotion mapped by exact retail chain content and texture shape to a different target ordinal. The other **84** target chains remained unchanged. The selected chain grew by **16 bytes**; padded-chain and package deltas were **0**.
-- **What it means:** the target's NPUA80480 textures stay authoritative. Only the intended texture edit crosses builds; the 84 source-side re-encodes do not.
-- **Why:** descriptor position differs between builds. Exact retail texels plus shape—not ordinal—identify the corresponding target texture, and all unselected target chains are reverified before publication.
-- **What the next test proves:** a guarded install and runtime run can establish loading, scene use, visual correctness, and rollback. None of those runtime claims are made yet.
+- **What happened:** the exact draw exported twice identically, imported into Blender, and rendered as two disconnected geometry islands.
+- **What it means:** the project has a reproducible Blender inspection path for one captured draw, not a finished character pipeline.
+- **Why:** exact topology and payload identity are proved, but position meaning, UVs, materials, weights, joints, skeleton ownership, rigging, full-model assembly, and injection are still unknown.
+- **What the next test proves:** inventory every exact Zeke draw piece, classify each stream, and connect the pieces to their XPP, LOD, material, palette, and skeleton owners before a complete rigged export.
+
+## 2026-08-22 — xpp-tool 2.7.0 Blender diagnostic export
+
+[Issue #34](https://github.com/deucebucket/infamous-xpp-textures/issues/34) is closed **COMPLETED** through merged [PR #35](https://github.com/deucebucket/infamous-xpp-textures/pull/35), merge [`f890c2cffb25ab7ae118ae8ae40cd9b3ea12a44e`](https://github.com/deucebucket/infamous-xpp-textures/commit/f890c2cffb25ab7ae118ae8ae40cd9b3ea12a44e). The success condition was narrow: export one exact draw deterministically, import it into Blender without inventing missing semantics, render the resulting geometry, and keep proprietary geometry artifacts outside Git.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+`character-export` produced the same deterministic GLB twice from one complete RSX binding report and its exact hash-bound attribute payload. The caller explicitly selected attribute 0 as a **position hypothesis**; the tool recorded that choice but did not infer or approve it.
+
+Blender 5.2.0 LTS imported the local GLB and completed a 1600×1000 Workbench render. The imported scene contains **one mesh object, 26 vertices, 24 triangles, zero UV layers, and zero armatures**. The render visibly contains **two disconnected geometry islands**.
+
+#### What does it mean?
+
+**Proven:** exact triangle topology and exact payload identity can travel through a deterministic diagnostic GLB into Blender and produce reproducible inspectable geometry.
+
+In plain language, one real captured draw can now be looked at in a standard 3D tool. The result is intentionally small and unpolished because the tool refuses to manufacture missing model structure.
+
+#### Why is this not a Zeke model or injection result?
+
+**Inference:** attribute 0 may represent position because the caller selected it for this diagnostic and the result forms geometry. **Unknown:** whether those values are original model-space positions or already transformed draw-time data.
+
+UVs, retail materials, skin weights, joint indices, joint palettes, skeleton hierarchy, inverse bind transforms, full-character assembly, rigging, texture assignment, 4× content, round-trip replacement, and injection all remain unproved. A topology-correct fragment is not a complete character.
+
+#### What will the next test prove?
+
+1. Inventory all exact Zeke draw pieces in a controlled scene.
+2. Classify which exact streams are pre-skin positions, UVs, weights, and joint indices.
+3. Bind each piece to its XPP wrapper, LOD, material, palette, and skeleton owner.
+4. Export a complete rigged character only after those relationships reconcile.
+5. Add 4× textures only after UV and material identity are proved, then require a fail-closed Blender round trip and game replacement test.
+
+### Exact proof and publication boundary
+
+| Check | Result |
+|---|---:|
+| Blender version / engine | **5.2.0 LTS / Workbench** |
+| Mesh objects | **1** |
+| Vertices / triangles | **26 / 24** |
+| UV layers / armatures | **0 / 0** |
+| Position semantic proved | **false** |
+| Rigged / injection authorized | **false / false** |
+| Post-merge tests | **89 passed** |
+| Wheel | **88,418 bytes**, SHA-256 `59f0b8680a020f3e8ad70ffb410d6a59ed7d42b3dfaec0dbed0d725c6e906ab4` |
+
+![Blender diagnostic render of the exact draw fragment](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/zeke-record-536488-diagnostic-render.png)
+
+The accepted local render is **1,540,927 bytes**, SHA-256 `668047672eaf0c7364e6ea5f4964165a39c6e0505e00f2ecf1e667731b3f7776`. Its PNG metadata contained a workstation path, so that exact byte stream remains local. The published PNG is a metadata-free lossless re-encode with the same decoded 1600×1000 RGBA pixels: **1,201,487 bytes**, SHA-256 `9fbaa3ab4264f3700bb0f635e088a03982c2e2ad21121a3c9ab8acd454864a6a`. Decoded-frame MD5 is `1b8ce1f319bd6b8a8fab99128a8800c1` for both files.
+
+- [Sanitized Blender import summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-blender-import-summary.json): **653 bytes**, SHA-256 `a876fb029f2a79db3e3fb003683d1cbf9398f75ede1478a18d1130d8c3c69bf6`
+
+The GLB, `.blend`, raw attribute payload, complete export report, render script, and their identities remain local. No path, model payload, game geometry file, license material, or private implementation artifact is published. This is a diagnostic export milestone, not a full model, texture upgrade, injection, or game-runtime result.
 
 ## 2026-08-22 — Parent issue #24: stable half-float attr0 pool excluded from known Zeke topology
 
@@ -63,7 +116,7 @@ Build an offline model correlator around the known Zeke five-array draw. It must
 
 Screenshot: **1,235,948 bytes**, SHA-256 `d017fc785c64a76b6fab7035a864d05ef0457d7b0051fdd6ae65bbe59cfa311d`. The 23 descriptive startup-and-scene samples measured **26.234 mean / 29.980 median FPS**, range **10.680–32.330**; **361.739% mean / 355.000% median CPU**; **1,554,499.304 KiB mean / 1,491,560 KiB median RSS**; **38.870% mean / 0% median coarse GPU busy**; and **15.461 W mean / 16.007 W median slowPPT**. Audio was active in stereo at **48 kHz**. These numbers describe diagnostic reachability only; they are not a performance comparison or speed improvement.
 
-No private repository link, source history, raw log, guest address, local path, payload, game data, executable identity, or license material is published. `xpp-tool` remains **2.6.0**; parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
+No private repository link, source history, raw log, guest address, local path, payload, game data, executable identity, or license material is published. At this checkpoint `xpp-tool` was **2.6.0**; version 2.7.0 now adds only the fail-closed diagnostic export described above. Parent issue #24 remains open, and decoded semantics, rigged export, injection, and payload serialization remain false.
 
 ## 2026-08-22 — xpp-tool 2.6.0 cross-build texture rebase
 
@@ -298,7 +351,7 @@ The 27 startup-and-scene samples measured **26.116 mean / 29.940 median FPS**, r
 
 An immutable owner-supplied **NPUA80480 v1.00** reference served the separate aggregate cross-build oracle above. It was not used by this runtime test and remains outside the live profile. Renderer-critical content is still packed in two PSARCs, with no loose XPP/XPPS files, so it is not automatic loose-file injection. BCUS98119 remains the primary native render authority; cross-release names, package identities, or addresses require explicit reviewed mapping.
 
-No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. The current tool release is **2.6.0**; parent issue #24 remains open, and decoded semantics, export, injection, and payload serialization remain false.
+No private repository link, private source or PR history, raw runtime log, local path, guest address, program data, payload, game/reference bytes, executable or archive identity, or license information is published here. At this checkpoint the tool release was **2.6.0**; version 2.7.0 now adds only the diagnostic export above. Parent issue #24 remains open, and decoded semantics, rigged export, injection, and payload serialization remain false.
 
 ## 2026-08-22 — Parent issue #24: context census rejects the later-context hypothesis
 
@@ -1987,7 +2040,7 @@ Keep retail and modded archives isolated. Never replace archives while RPCS3 is 
 5. Generate a strict multi-record bundle with `runtime-bundle`; do not commit or distribute its game-derived manifest, metadata, or payloads.
 6. Require exact candidate log matches, foreground screenshots, longer traversal, pause/unpause, controlled movement, focused metrics, and a clean fallback to the one-record bundle.
 7. Stop at the first load failure, visual defect, missing candidate identity, or memory regression; widen only in controlled batches.
-8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: the 13 stable half-float attribute-0 identities do not match the known Zeke topology set. Next build an offline correlator for the known five-array Zeke draw and join it to skeleton, joint palette, weights, bind transforms, and material ownership before conversion or injection.
+8. Keep rigged-model work in [issue #9](https://github.com/deucebucket/infamous-xpp-textures/issues/9#issuecomment-5369466475) fail-closed: one exact draw now renders in Blender, but the position semantic, UVs, weights, joints, skeleton, materials, full-character assembly, rigging, 4× textures, and injection remain unproved. Next inventory all exact Zeke draw pieces and join them to their XPP wrapper, LOD, material, palette, and skeleton owners before conversion or injection.
 
 ## Dev-log update standard
 

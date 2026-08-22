@@ -2,7 +2,8 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
-- [Latest: NPUA80480 texture rebase](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-260-cross-build-texture-rebase)
+- [Latest: xpp-tool 2.7 Blender diagnostic](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-270-blender-diagnostic-export)
+- [NPUA80480 texture rebase](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-260-cross-build-texture-rebase)
 - [Latest model lane: half identities excluded](XPP-PSARC-Research-and-Dev-Log#2026-08-22--parent-issue-24-stable-half-float-attr0-pool-excluded-from-known-zeke-topology)
 
 ## Tracking
@@ -22,6 +23,7 @@
 - [Cross-build oracle #28](https://github.com/deucebucket/infamous-xpp-textures/issues/28)
 - [Slot-qualified routing #30](https://github.com/deucebucket/infamous-xpp-textures/issues/30)
 - [Cross-build texture rebase #32](https://github.com/deucebucket/infamous-xpp-textures/issues/32)
+- [Blender diagnostic export #34](https://github.com/deucebucket/infamous-xpp-textures/issues/34)
 - [Runtime-proven Zeke canary #11](https://github.com/deucebucket/infamous-xpp-textures/issues/11)
 - [Host replacement bundles #12](https://github.com/deucebucket/infamous-xpp-textures/issues/12)
 - [Texture tooling PR #2](https://github.com/deucebucket/infamous-xpp-textures/pull/2)
@@ -38,6 +40,7 @@
 - [Cross-build oracle PR #29](https://github.com/deucebucket/infamous-xpp-textures/pull/29)
 - [Slot-qualified routing PR #31](https://github.com/deucebucket/infamous-xpp-textures/pull/31)
 - [Cross-build texture rebase PR #33](https://github.com/deucebucket/infamous-xpp-textures/pull/33)
+- [Blender diagnostic export PR #35](https://github.com/deucebucket/infamous-xpp-textures/pull/35)
 - [Format contract #576](https://github.com/deucebucket/infamous-decomp/issues/576)
 
 ## Repository

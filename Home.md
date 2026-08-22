@@ -6,7 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current tooling result — one texture rebased onto the NPUA80480 target
+## Current tooling and model result — one exact draw reaches Blender as diagnostic geometry
+
+[`xpp-tool` 2.7.0](https://github.com/deucebucket/infamous-xpp-textures/pull/35) can export one exact hash-bound RSX draw as a deterministic diagnostic GLB—a compact binary 3D interchange file—for local Blender inspection. Blender 5.2.0 LTS imported the proof case as **one mesh, 26 vertices, 24 triangles, zero UV layers, and zero armatures**.
+
+![Sanitized Blender diagnostic render showing two disconnected geometry islands](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/zeke-record-536488-diagnostic-render.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** one exact draw exported twice identically, imported into Blender, and rendered as two disconnected geometry islands. Exact topology and payload identity are proven.
+- **What it means:** the XPP/RSX research now has a reproducible visual-inspection bridge into Blender. It displays the captured draw honestly instead of pretending one fragment is a finished character.
+- **Why this is limited:** treating attribute 0 as position was an explicit caller-supplied hypothesis, not a discovered semantic. There are no proved UVs, retail materials, skin weights, skeleton, rig, 4× textures, full-character assembly, or game injection.
+- **What the next test proves:** inventory all exact Zeke draw pieces, classify their streams, and bind each piece to its XPP wrapper, LOD, material, joint palette, and skeleton owner before attempting a complete rigged export.
+
+[Sanitized Blender import summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-blender-import-summary.json): **653 bytes**, SHA-256 `a876fb029f2a79db3e3fb003683d1cbf9398f75ede1478a18d1130d8c3c69bf6`. The published 1600×1000 PNG has the exact accepted pixels with local metadata removed: **1,201,487 bytes**, SHA-256 `9fbaa3ab4264f3700bb0f635e088a03982c2e2ad21121a3c9ab8acd454864a6a`.
+
+## Prior texture-tooling result — one texture rebased onto the NPUA80480 target
 
 [`xpp-tool` 2.6.0](https://github.com/deucebucket/infamous-xpp-textures/pull/33) can now transfer one explicitly selected texture change between builds while preserving the target package as the base. The offline output passed structural validation and a complete packed-profile audit. It is install-ready evidence, but it was **not installed or tested at runtime**.
 
@@ -45,7 +60,7 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 [Aggregate oracle report](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-npua-cross-build-oracle.json): **3,647 bytes**, SHA-256 `23c8aa9856a91123f7fe7e3296851e14f2ced9ebb1f9f9230a176741decd8640`. The report contains aggregate counts and container parameters only—no package names, payload hashes, archive hashes, license data, or local paths. No install, extraction, or live emulator run was performed.
 
-## Current model-lane result — stable half-float attr0 pool does not match known Zeke topology
+## Prior model-lane result — stable half-float attr0 pool does not match known Zeke topology
 
 The latest sanitized checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) binds the prior half-float3 inventory to stable vertex, index, and descriptor identities while Zeke is visibly present.
 
@@ -58,7 +73,7 @@ The latest sanitized checkpoint for open [issue #24](https://github.com/deucebuc
 - **Why this is not model proof:** the screenshot proves visible Zeke scene coverage, not ownership. The known Zeke draw remains a separate five-array binding with float32 attribute 0 and half-float3 attribute 9. Semantics, skeleton ownership, export, and injection remain unknown.
 - **What the next test proves:** an offline correlator must reconstruct the known five-array Zeke draw and join it to skeleton, joint palette, weights, bind transforms, and material ownership.
 
-[Sanitized deterministic aggregate](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-half-identity-aggregate.json): **2,712 bytes**, SHA-256 `da96a2c86277c42a8d669e48efdcde9ade2e1c1bd0e88b0ac6699f96670bcc28`. No mutation, performance improvement, HD result, model ownership, export, or injection is claimed. The current tool release is **2.6.0**; parent issue #24 remains open.
+[Sanitized deterministic aggregate](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-half-identity-aggregate.json): **2,712 bytes**, SHA-256 `da96a2c86277c42a8d669e48efdcde9ade2e1c1bd0e88b0ac6699f96670bcc28`. No mutation, performance improvement, HD result, model ownership, export, or injection is claimed. The current tool release is **2.7.0**; parent issue #24 remains open.
 
 ## Prior runtime result — excluded visible formats are a bounded half-float3 pool
 

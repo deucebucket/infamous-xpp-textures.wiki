@@ -1,0 +1,34 @@
+{
+  "armatures": 0,
+  "blender_version": "5.2.0 LTS",
+  "bounds_max": [
+    4.49560546875,
+    5.46142578125,
+    16.014404296875
+  ],
+  "bounds_min": [
+    -4.49560546875,
+    -5.46142578125,
+    -16.014404296875
+  ],
+  "diagnostic_only": true,
+  "dimensions": [
+    8.9912109375,
+    10.9228515625,
+    32.02880859375
+  ],
+  "injection_authorized": false,
+  "input_glb": "zeke-record-536488-diagnostic.glb",
+  "material_proved": false,
+  "mesh_objects": 1,
+  "position_semantic_proved": false,
+  "render_engine": "BLENDER_WORKBENCH",
+  "resolution": [
+    1600,
+    1000
+  ],
+  "rigged": false,
+  "triangles": 24,
+  "uv_layers": 0,
+  "vertices": 26
+}
