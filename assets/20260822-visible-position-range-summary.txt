@@ -1,0 +1,48 @@
+inFAMOUS 1 visible-position range checkpoint
+Date: 2026-08-22
+
+Scope
+- Sanitized aggregate evidence for open packed-stream correlation issue #24.
+- No runtime address, private implementation detail, raw trace, payload, or game data is included.
+- xpp-tool remains 2.3.0; decoded semantics, export, and injection remain false.
+
+Question
+Does the tracked 324-byte lineage range supply visible character positions in the captured rooftop sequence?
+
+Run 4
+- Mutation: one component in one temporary final-upload copy.
+- Automatic frame: establishing shot before the visible character.
+- Result: transport observed; visual timing unresolved.
+- Mean / median FPS: 13.997 / 13.965.
+
+Run 5
+- Mutation: one component after a 15-second age gate.
+- Automatic frame: Zeke clearly visible and normal.
+- Result: one-float mutation visually silent.
+- Mean / median FPS: 14.779 / 14.745.
+
+Run 6
+- Mutation: all 27 Z components in the tracked range, one draw.
+- Automatic frame: Zeke clearly visible and normal.
+- Result: range mutation visually silent.
+- Mean / median FPS: 14.407 / 14.375.
+
+Run 7
+- Bounds: 16 events maximum, 50 ms minimum spacing, 2 seconds maximum window.
+- Accepted events: 4 over 1.535 seconds.
+- Mutation: all 27 Z components per accepted temporary upload copy.
+- Automatic frames saved: 3.
+- Visual result: three normal Cole frames; no missing mesh, spike, or deformation.
+- Mean / median FPS: 14.380 / 14.670.
+
+RR — Really Readable rundown
+What happened: Strong one-float and 27-component mutations were tested when the characters were visible. A bounded multi-draw window produced three normal frames.
+What it means: The tracked 324-byte source range is not the visible character-position stream.
+Why: Source lineage or memory reuse can connect bytes to later uploads without proving that the bytes are consumed by the visible draw. The multi-frame result rules out the earlier screenshot-timing explanation.
+What the next test proves: A visible-frame consumer census will link aggregate index/vertex hashes and descriptors to screenshot time before another mutation is attempted.
+
+Decision
+- Stop source-hash-led mutation on this 324-byte range.
+- Do not increase mutation magnitude, duration, memory, or event count on the rejected range.
+- Record aggregate hashes and descriptors only; do not publish buffer bytes or game data.
+- Screenshots prove the visible negative result; metrics are descriptive, not comparative.

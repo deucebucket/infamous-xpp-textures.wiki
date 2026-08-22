@@ -8,7 +8,7 @@ All five RSX vertex arrays bound to the visible Zeke draw now have exact numeric
 
 This closes numeric format coverage through [issue #26](https://github.com/deucebucket/infamous-xpp-textures/issues/26). It does not close parent [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24): the report still refuses to call any field a position, normal, texture coordinate, bone index, or weight, and the three compressed XPP streams still require stage-aware correlation.
 
-A later runtime checkpoint now follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. This explains the prior visually unchanged SPU canary without changing the `xpp-tool` status or any semantic/export/injection gate.
+A later runtime checkpoint follows the exact SPU output ranges into bounded RSX vertex-upload overlaps. The original arrays survive only partially, proving that the SPU result is transformed or overwritten before final upload. A subsequent visible-frame test now rejects the tracked 324-byte lineage range as visible character positions: four bounded 27-component mutations produced three normal Cole frames. The `xpp-tool` status and all semantic/export/injection gates remain unchanged.
 
 ### RR — Really Readable rundown
 
@@ -16,6 +16,73 @@ A later runtime checkpoint now follows the exact SPU output ranges into bounded 
 - **What it means:** every active vertex tab can be turned into numbers and returned to the exact captured bytes. The numbers' model meanings remain unknown.
 - **Why:** the decoder follows the pinned RPCS3 fetch implementation's 11/11/10 bit split, sign extension, normalization, and W behavior; each real array must also pass an exact SHA-256 reconstruction gate.
 - **What the next test proves:** stage-aware correlation can test how the three compressed XPP streams become these complete RSX arrays after the documented geometry-processing stages.
+
+## 2026-08-22 — Parent issue #24: tracked 324-byte visible-position hypothesis rejected
+
+This sanitized runtime checkpoint advances open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) without changing the public repository or `xpp-tool`. Its success condition was an attributable visible deformation after mutating the candidate position range in automatic frames that clearly contained the character.
+
+That condition failed across one-float, 27-component, and bounded multi-draw tests.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+Run 4 proved the temporary-copy mutation fired, but its automatic screenshot preceded visible Zeke. Run 5 added a 15-second gate and changed one candidate Z value with Zeke clearly visible; he remained normal. Run 6 changed all **27 Z components** across the tracked 324-byte range in one draw; visible Zeke again remained normal. Run 7 allowed at most **16 events**, required **50 ms** spacing, and stopped after **2 seconds**. It accepted **four** mutations over **1.535 seconds** and saved three consecutive normal Cole frames.
+
+#### What does it mean?
+
+**Proven:** the tracked 324-byte source range is not the position stream driving the visible character in these frames. **Proven:** the earlier screenshot-timing explanation is ruled out by the multi-draw, multi-frame result.
+
+#### Why did source tracking point to the wrong range?
+
+Byte lineage and memory reuse are not the same as draw identity. A range can descend from a known model-processing output and later overlap vertex uploads without being the index/vertex consumer that produces the visible character. The prior correlation was useful lineage evidence, but it was not a semantic label.
+
+#### What will the next test prove?
+
+A visible-frame consumer census will capture aggregate index-buffer and vertex-buffer hashes, descriptors, and screenshot linkage only. It will rank stable float32×3 consumers from the known visible frame. A new canary is allowed only after one consumer is tied to the character by affected-frame proof.
+
+### Four-run result
+
+| Run | Mutation and bound | Automatic-frame result | Descriptive mean / median FPS |
+|---|---|---|---:|
+| 4 | One component, one draw | Establishing shot before visible Zeke; timing unresolved | **13.997 / 13.965** |
+| 5 | One component after 15-second age gate | Zeke visible and normal | **14.779 / 14.745** |
+| 6 | 27 / 27 Z components, one draw | Zeke visible and normal | **14.407 / 14.375** |
+| 7 | Four 27-component draws over 1.535 seconds | Three consecutive Cole frames, all normal | **14.380 / 14.670** |
+
+The metrics describe different observer workloads and scene timing; they are not a performance comparison.
+
+### Automatic visual evidence
+
+Run 4 established the timing problem:
+
+![Run 4 automatic frame precedes the visible character](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run4-auto.png)
+
+Run 5 and run 6 captured visible Zeke after their mutations:
+
+![Run 5 one-component test contains normal Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run5-auto.png)
+
+![Run 6 27-component test contains normal Zeke](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run6-auto.png)
+
+Run 7 captured three consecutive normal Cole frames:
+
+![Run 7 frame 1](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run7-frame1.png)
+
+![Run 7 frame 2](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run7-frame2.png)
+
+![Run 7 frame 3](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run7-frame3.png)
+
+Screenshot identities: run 4 **931,321 bytes**, SHA-256 `9d54725c3956e45daa205c535f121f07ca4c982d6c8d08aebd59dd1272f17453`; run 5 **1,241,856 bytes**, `05d6276ea61f1f68934a7e7ee1e9404977a059f32ffc8c8d5565acbc264dba15`; run 6 **1,241,386 bytes**, `c9329a09169ba67d728567e3fb7917636424afc4ac4e1b1d4f1a58392a851a9f`; run 7 frames **928,770 / 930,096 / 937,940 bytes**, SHA-256 `75f1636fe29037caf9ee05102f676d1cb771d6039ef9b2752bcf2157d6deb966`, `b3fcb9857dd217327494588472bdddb500bb747b146943e1bf6372010bf64277`, and `526b2a9cbeeeb911b315036ac134713e286e142226dbce85c1bdada25857124b`.
+
+### Sanitized evidence
+
+- [Aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-visible-position-range-summary.txt): **2,434 bytes**, SHA-256 `eae1ed7e01cf61c41d030fe513ce3ff912227354c058a6000c2546b1732524d7`
+- [Run 4 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run4-metrics.csv): **731 bytes**, SHA-256 `080d2f347ab82dfa52fbdeda618c957b0caf75a1c3dd2be94981bdcb09a4683d`
+- [Run 5 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run5-metrics.csv): **726 bytes**, SHA-256 `66434438f029f1f3c7c71634c010210157b57f11603d4d0cfccafffcc4f1ac86`
+- [Run 6 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run6-metrics.csv): **727 bytes**, SHA-256 `d75c103bf028b02011c58aff26748e79db5254fa974a7023ea835849eb4eb3d8`
+- [Run 7 metrics](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run7-metrics.csv): **733 bytes**, SHA-256 `08ca562352198e1987dc6d8d9ed2545383612772d2fb989ddeebc324efa55968`
+
+No focused trace, runtime address, private source link, manifest, candidate blob, captured payload, raw buffer, game data, or proprietary payload is published. The screenshots prove the visible negative result, not HD rendering or model injection. `xpp-tool` remains **2.3.0**, parent issue #24 remains open, and decoded semantics, export, and injection remain false.
 
 ## 2026-08-22 — Parent issue #24: SPU arrays are transformed before final RSX upload
 

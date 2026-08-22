@@ -6,7 +6,22 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current runtime interpretation — SPU bind-pose arrays change before RSX upload
+## Current runtime result — the tracked 324-byte range is not visible character positions
+
+The latest bounded checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) tested the tracked lineage range while characters were actually visible. A four-draw window produced three normal Cole frames after all 27 candidate Z components were changed in each temporary upload copy.
+
+![Third automatic frame shows Cole normally during the bounded range test](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-position-run7-frame3.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** one-float tests first missed the visible character, then fired with visible Zeke but stayed visually silent. A 27-component test also showed normal Zeke. The final bounded test accepted **four** mutations over **1.535 seconds** and saved three normal Cole frames.
+- **What it means:** the tracked 324-byte range is not the visible character-position stream. The earlier one-frame screenshot-timing explanation is ruled out.
+- **Why:** source lineage or allocation reuse can lead to a later vertex upload without proving that the bytes belong to the model visible in the frame.
+- **What the next test proves:** a visible-frame index/vertex consumer census will link aggregate buffer hashes and descriptors to screenshot time before another mutation is attempted.
+
+[Sanitized aggregate summary](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-visible-position-range-summary.txt): **2,434 bytes**, SHA-256 `eae1ed7e01cf61c41d030fe513ce3ff912227354c058a6000c2546b1732524d7`. No runtime address, private implementation detail, raw trace, payload, or game data is published. `xpp-tool` remains **2.3.0**; semantic, export, and injection gates remain false.
+
+## Prior runtime interpretation — SPU bind-pose arrays change before RSX upload
 
 The runtime checkpoint for open [issue #24](https://github.com/deucebucket/infamous-xpp-textures/issues/24) now follows the known SPU output into later vertex-upload overlap. The original arrays do not survive there intact.
 
