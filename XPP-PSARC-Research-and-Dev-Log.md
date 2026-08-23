@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 4:32:26 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:33:43 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -29,6 +29,22 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## Live issue #80 — substantial jacket-and-arms component
+
+Entry time: **2026-08-23, 4:33:43 AM CDT (America/Chicago)** — render creation and immediate publication.
+
+![Unlit preview of Zeke jacket-family record 534628 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-record-534628-unlit-preview-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** page-two event 3 binds source record **534628** to shader UV input 9 / `TEX0` and the exact `Zeke_Jacket_N/A/S/C` family. The full source record is **661 vertices / 1002 triangles**.
+- **What the picture proves:** this record visibly contains a substantial upper-body garment assembly: jacket torso, lapels, star patch, sleeves, and geometry ending at the hands. It is much larger than record 536488's two small jacket-family detail islands.
+- **Why it is still provisional:** the runtime draw proves this material on **492 triangles** and leaves **510 material-unobserved**. Preview mode makes all 1002 triangles readable by extrapolating the observed family; it does not silently convert that into exact full coverage.
+- **What remains open:** exact human-readable sub-piece ownership inside the record, how it joins the head/lower body/accessories, whether other material passes cover the unobserved half, authored 4×/PBR semantics, bones/weights, RPCS3 reverse packing, and native import.
+- **What happens next:** publish additional angle checks, retain the strict material partition, and continue to the independently proved packs component without withholding any valid view.
+
+Exact image receipt: **1,244,005 bytes**, SHA-256 `1db53a3d713c3c1286f6c4fb1dd53000dc1763f0f444c7a8eb9430c2300c8a0d`; 1600×1200; Blender 5.2.0; accepted unlit route. Deterministic preview GLB A/B is SHA-256 `68e5cf9eff063ee597976a714a726564c545d0ec5cce4cab8993922edfd35ee8`; receipt A/B is `7ee821e432196f9dc51b82182dde75aedfa9dbee62000dffa37378229683fdf7`. Strict GLB A/B is `78dd2b52ac0d6e5a40732b990e057d4c89f3b0202388a565d16d8ef15bf0cb3f`; strict receipt A/B is `dd51c1b0bb49c6d303c50c03ae388e40b79c85f54ebb8c19fba69326bee63426`. Raw GLBs and retail images remain private/operator-owned outside Git.
 
 ## Live issue #80 — first exact Zeke head-family render
 
