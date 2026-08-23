@@ -1,12 +1,24 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 5:07:32 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 5:27:16 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## xpp-tool 2.30.0 — Zeke now has a canonical parts ledger
+
+[`xpp-tool` 2.30.0](https://github.com/deucebucket/infamous-xpp-textures/pull/83) completes [issue #82](https://github.com/deucebucket/infamous-xpp-textures/issues/82), under parent [issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37), with the permanent `character-component-ledger` command. It reconciles exact material exports and published-image receipts by title, build, character, runtime page, and source record offset—not by a friendly filename alone.
+
+**RR — Really Readable rundown:** this is Zeke's honest parts checklist. It now knows we already have five different editable material components: hair record **533752**, main jacket record **534628**, packs record **535048**, head record **536280**, and jacket-detail record **536488**. It will not waste time exporting those exact records again. It also refuses to call them a finished character: feet, remaining body/clothing/accessory pieces, exact assembly, original normals/tangents, bones, weights, 4× maps, authored PBR, RPCS3 repack/gameplay, and native import are still separate work.
+
+The approved matte/unlit hair appearance is now a protected visual baseline. Its receipt says future review must preserve **no fake shine, no patchiness, and no split-tone lighting**. That approval changes appearance policy only; it does not hide the hair draw's **275 proved / 19 unresolved** material split.
+
+The exact ledger contains **5 components / 5 material observations / 5 published-image receipts / 1 accepted visual baseline**. Jacket detail is the one fully material-covered record at **24 / 24 triangles**. The next exact material gaps are hair **19**, main jacket **510**, packs **135**, and head **230** unresolved faces. Full character, rig/skin, 4×, authored PBR, RPCS3 round trip, and native import all remain false.
+
+Three final-code runs are byte-identical at **28,843 bytes**, SHA-256 `755fb441c735671697953141074e92bce357049addb1bb831388cfccb76e6046`; an occupied-output retry exited 1 and preserved that hash. All **230 tests** pass. The 2.30.0 wheel is **209,114 bytes**, SHA-256 `685e5f2fe633f0c53419727e8b980d0d154b692b93a03cd72fde34c15b17b215`. Source `58d4fbf8` merged as [`c69d4306`](https://github.com/deucebucket/infamous-xpp-textures/commit/c69d430617eafb8f45752b361cd98ef5fa6f6822) at **2026-08-23, 5:27:16 AM CDT**; PR self-review is recorded [here](https://github.com/deucebucket/infamous-xpp-textures/pull/83#issuecomment-5385522426), and the topic branch is pruned.
 
 ## xpp-tool 2.29.0 — the candidate list is now a permanent census
 

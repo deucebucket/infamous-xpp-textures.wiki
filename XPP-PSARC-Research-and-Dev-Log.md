@@ -1,10 +1,40 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 5:07:32 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 5:27:16 AM CDT (America/Chicago)**
+
+## xpp-tool 2.30.0 — canonical Zeke component ledger
+
+Entry time: **2026-08-23, 5:27:16 AM CDT (America/Chicago)** — [PR #83](https://github.com/deucebucket/infamous-xpp-textures/pull/83) merged and [issue #82](https://github.com/deucebucket/infamous-xpp-textures/issues/82) closed completed.
+
+### RR — Really Readable rundown
+
+- **What happened:** the new permanent `character-component-ledger` consumed five exact checksum-pinned material-export reports and one checksum-pinned visual-receipt manifest. It produced five canonical Zeke records instead of treating shared names such as `Zeke_Jacket` as one mesh.
+- **What it means:** hair **533752**, jacket **534628**, packs **535048**, head **536280**, and jacket detail **536488** are now protected completed work at their exact current proof level. New events can join the same record only when immutable XPP/geometry facts agree; contradictory evidence fails instead of silently overwriting the checklist.
+- **Why this is not full Zeke:** a material component is one GPU/source batch, not a whole human. Four current records still have unproved faces, and the ledger has no claim for every missing body/clothing/accessory record, assembly transforms, original normals/tangents, skeleton, weights, 4× maps, authored PBR, RPCS3 round trip, or native import.
+- **What happens next:** pursue the four exact material-coverage gaps—hair **19**, main jacket **510**, packs **135**, and head **230** unresolved triangles—without redoing jacket detail's complete **24 / 24** material record. Then widen the same ledger to additional source pages/components until all known Zeke pieces reconcile.
+
+### Accepted visual baseline
+
+The **1600×1200** matte/unlit hair image at -58° is the single accepted visual baseline: **1,164,524 bytes**, SHA-256 `4771de26fd4aceb2a4ca56ac648a4d1e31d87e8d38c42a470f45046b237b024d`. The acceptance rule is precise: preserve no fake shine, patchiness, or half-light/split-tone presentation. This is presentation truth, not material-completeness proof; the exact runtime split remains **275 textured / 19 unresolved**.
+
+The other four ledger image receipts are publication evidence only: jacket detail `81bcab81…dbba0`, main jacket strict audit `cfc44e17…c4d3d`, head strict audit `01cfbb89…9d88`, and packs strict audit `bdf4be09…6476`. They do not become accepted final looks or completion gates merely because they exist.
+
+### Exact tool and evidence receipts
+
+- Stable tool ID: `xpp-tool.character-component-ledger.v1`.
+- Feature commit: [`58d4fbf8`](https://github.com/deucebucket/infamous-xpp-textures/commit/58d4fbf8cd84140e48405e4d4324f23677845b46).
+- Merge commit: [`c69d4306`](https://github.com/deucebucket/infamous-xpp-textures/commit/c69d430617eafb8f45752b361cd98ef5fa6f6822).
+- Self-review: [PR #83 record](https://github.com/deucebucket/infamous-xpp-textures/pull/83#issuecomment-5385522426).
+- Ledger A/B/C: **28,843 bytes**, SHA-256 `755fb441c735671697953141074e92bce357049addb1bb831388cfccb76e6046`.
+- Visual receipt manifest: SHA-256 `d4f1f971bf9bf90ea5f7b8dfcd91e65821d0fecc51b7d61f554b344103921777`.
+- Wheel: **209,114 bytes**, SHA-256 `685e5f2fe633f0c53419727e8b980d0d154b692b93a03cd72fde34c15b17b215`.
+- Verification: **4 focused / 230 full tests**, changed-file Ruff/format, Python compilation, deterministic input-order reversal, hash-drift/conflict/family/coverage/unknown-render rejection, and occupied-output preservation.
+
+The tool accepts at most 256 material observations, 128 components, and 256 render receipts; every input is a regular non-symlink file with an exact SHA-256 pin. Material reports are capped at 1 MiB, the visual manifest at 256 KiB, and output at 1 MiB. It serializes only bounded names, counts, flags, and hashes—no model, texture, shader, game payload, or private path bytes.
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.29.0**. Hair record **533752** and jacket-detail record **536488** remain protected completed components. The permanent page census now proves the next three full-range candidates as records **534628** (`Zeke_Jacket`), **536280** (`Zeke_Head`), and **535048** (`Zeke_Packs`) without redoing the completed events. Every clean and strict render below remains component evidence, not a complete character, authored PBR/4× material, RPCS3 round trip, or native import.
+The current merged tooling checkpoint is `xpp-tool` **2.30.0**. The canonical ledger now protects five proved Zeke material records and selects the exact unresolved material coverage in hair, main jacket, packs, and head without redoing the fully covered jacket-detail record. Every clean and strict render below remains component evidence, not a complete character, authored PBR/4× material, RPCS3 round trip, or native import.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 

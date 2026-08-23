@@ -2,6 +2,10 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: canonical Zeke component ledger](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2300--canonical-zeke-component-ledger)
+- [Merged component-ledger PR #83](https://github.com/deucebucket/infamous-xpp-textures/pull/83)
+- [Completed component-ledger issue #82](https://github.com/deucebucket/infamous-xpp-textures/issues/82)
+- [Accepted hair look: matte/unlit baseline](XPP-PSARC-Research-and-Dev-Log#accepted-visual-baseline)
 - [Latest: permanent full-range material candidate census](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2290--permanent-full-range-material-candidate-census)
 - [Merged candidate-census PR #81](https://github.com/deucebucket/infamous-xpp-textures/pull/81)
 - [Completed candidate-census issue #80](https://github.com/deucebucket/infamous-xpp-textures/issues/80)
