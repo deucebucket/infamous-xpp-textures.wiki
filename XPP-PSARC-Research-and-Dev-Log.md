@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 3:58:17 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:07:32 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -29,6 +29,23 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## Live issue #78 — first four-map jacket-family component render
+
+Entry time: **2026-08-23, 4:06:47 AM CDT (America/Chicago)** — render creation and immediate publication.
+
+![Unlit record-536488 jacket-family component at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the in-progress permanent exporter consumed the merged 2.27 lineage and produced two byte-identical **513,796-byte GLBs**. Each contains all **26 vertices / 24 triangles**, the exact UV layer, and all four shader-selected `Zeke_Jacket_N/A/S/C` retail images. `C` and `N` receive only the existing display wiring; `A` and `S` are embedded and explicitly unassigned.
+- **What the picture proves:** the recovered UV coordinates address coherent, non-random retail imagery on both geometry islands. Every triangle in this record belongs to the exact runtime material draw, so there is no orange/unobserved remainder.
+- **Why it looks like two floating scraps:** this is one anonymous packed geometry record rendered alone in its source-space diagnostic coordinates. Texture-family ownership does not make it the whole jacket. The separated islands may be small garment details or one pass; exact part naming and full-character placement remain unproved.
+- **What happens next:** finish tests/docs and issue → PR → self-review → merge for [issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78), inspect additional angles without delaying this one, then join the component into the canonical Zeke assembly only after its placement/identity is proved.
+
+Exact visual receipt: **1600×1200**, **987,141 bytes**, SHA-256 `81bcab81c3e73d1ff0b769a5dbdd237ccf9cf3f31320a517121cb485b04dbba0`. Blender 5.2.0 used the maintained `--unlit-base-color --light-energy-scale 0 --exposure 2` route. One preliminary launcher invocation used a Flatpak-internal relative script path, exited nonzero before importing the GLB, created no output directory, and contributed no asset evidence. The corrected absolute-script invocation produced this image.
+
+This is a progress render, not a beauty render, full jacket, full Zeke, authored PBR, 4× material, rig, RPCS3 mod, or native-decomp import. The raw GLB and retail images remain private/operator-owned outside Git and the wiki.
 
 ## xpp-tool 2.27.0 — packed-source fix proves a second Zeke material chain
 
