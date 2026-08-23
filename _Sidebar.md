@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: Zeke shader UV/material lineage](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2250--permanent-zeke-geometry-to-uv-to-texture-lineage)
+- [Completed shader-lineage issue #72](https://github.com/deucebucket/infamous-xpp-textures/issues/72)
+- [Merged shader-lineage PR #73](https://github.com/deucebucket/infamous-xpp-textures/pull/73)
 - [Latest: canonical completion inventory](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2240--canonical-completion-inventory-and-independent-delivery-lanes)
 - [Completed inventory issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70)
 - [Merged inventory PR #71](https://github.com/deucebucket/infamous-xpp-textures/pull/71)

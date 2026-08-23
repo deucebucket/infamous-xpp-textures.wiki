@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-22, 11:40:02 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:24:31 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.24.0**. It adds a permanent completion inventory before any broad character/item batch. The first run protects **57 retail static GLB exports** and **19 unique 8K asset renders** from duplicate work, separates **1 gameplay screenshot** and **1 duplicate file entry**, preserves **15,437 corrected texture records**, and confirms **0 character renders**. Its 68 canonical/evidence records are **0 complete / 58 partial / 10 unknown** because no asset yet passes the whole editable-model, correctness, retail round-trip, and delivery definition. Zeke is the first unfinished batch selected from the separate checksum-pinned 2.23 BCUS/NPUA census.
+The current merged tooling checkpoint is `xpp-tool` **2.25.0**. It proves the first exact Zeke geometry-to-UV-to-texture chain: hair record **533752**, packed half2 input 9, vertex output 7 / fragment `TEX0`, and the unique named `Zeke_Hair_C.psd` plus `Zeke_Hair_N.psd` runtime prefixes. It creates a permanent dual-output material record for the near-term RPCS3 repack lane and the later native importer without claiming a render, full character, 4×/PBR material, or either delivery gate is complete.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
@@ -29,6 +29,61 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## xpp-tool 2.25.0 — permanent Zeke geometry-to-UV-to-texture lineage
+
+Entry time: **2026-08-23, 12:17:54 AM CDT (America/Chicago)** — public merge completion.
+
+[Issue #72](https://github.com/deucebucket/infamous-xpp-textures/issues/72) is closed **COMPLETED** through self-reviewed, merged [PR #73](https://github.com/deucebucket/infamous-xpp-textures/pull/73), merge [`a3134e7905a8f7cafabffb3616b668049dbcc2bc`](https://github.com/deucebucket/infamous-xpp-textures/commit/a3134e7905a8f7cafabffb3616b668049dbcc2bc). The reusable command and tests are registered in the permanent tool inventory; the topic branch was pruned locally and remotely.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The permanent `character-uv-texture-binding` command joined evidence that previously sat in separate piles:
+
+1. XPP record **533752** supplies one exact **184-row × 8-byte** stream.
+2. That stream has two packed descriptors. Only one ordering completely tiles the stride while keeping its half-float values finite: attribute 3 at byte 0 and attribute 9 half2 at byte 4.
+3. Component-level vertex-shader lineage proves input 9 X/Y reaches vertex output register 7.
+4. RPCS3's actual RSX mapping identifies output 7 as fragment `TEX0`.
+5. Both target fragment `TXB` instructions directly use that `TEX0` coordinate.
+6. Their exact runtime prefixes map uniquely to `Zeke_Hair_N.psd` and `Zeke_Hair_C.psd`.
+
+Observed attribute-9 bounds are U **0.005100250244140625–0.994140625** and V **0.0287017822265625–0.7763671875**. Sampler 0 maps to descriptor 20 `Zeke_Hair_N.psd`, mip level 7, 174,760 prefix bytes, 512×512 format `0x86`. Sampler 2 maps to descriptor 8 `Zeke_Hair_C.psd`, mip level 6, 87,376 prefix bytes, 256×256 format `0x88`.
+
+#### What does it mean?
+
+We no longer merely have a plausible hair mesh and plausible hair textures near one another. We have the exact coordinate wire the game uses between them. That makes a correctly texturable Blender component possible and gives the later reverse packer and native importer one common, machine-checkable material record.
+
+#### What is reconstructed instead of captured?
+
+The older v4 capture stored descriptor type, component count, and stride but did **not** directly serialize byte offsets. The tool reports that limitation. It accepts byte 4 only because both descriptors must completely tile the exact eight-byte row and the reversed order interprets the leading `0xff` bytes as non-finite half floats. If more than one valid layout survives, the command fails instead of guessing.
+
+The `C` and `N` suffixes are preserved as retail names. They are not promoted to a native PS3 PBR contract. A color/normal material interpretation remains a bounded next-gate hypothesis until the exporter and render validate it.
+
+#### Why is the native mod lane easier per asset but longer up front?
+
+For RPCS3, the asset must be converted back into the exact XPP/PSARC shape the retail executable expects, including its fixed allocation and format behavior. For the native decomp, we can eventually define an importer around the canonical mesh/UV/material/skeleton manifest itself. That removes repeated retail-container archaeology from each later mod.
+
+The catch is that the native asset/resource loader, material system, renderer, and enough gameplay integration must exist first. Therefore native mods are likely **easier per finished asset**, not magically closer today. The short delivery goal remains a harmless reversible RPCS3 mod; the same canonical asset is retained for the longer native goal.
+
+#### What happens next?
+
+The next bounded gate writes the proved half-float coordinates as a deterministic GLB `TEXCOORD_0` accessor, binds the exact retail hair color/normal family, and publishes the first honest textured progress render immediately. After that, the same proof must be repeated across Zeke's remaining pieces, materials, orientation, rig/state/LOD, and completeness inventory. One recognizable hair piece never becomes “full Zeke.”
+
+### Exact receipts
+
+| Receipt | Exact result |
+|---|---|
+| Source / merge | `9d4e93b6cdeb9adf71f76db7364381899709b195` / `a3134e7905a8f7cafabffb3616b668049dbcc2bc` |
+| First geometry record | offset `533752`; **184 vertices**; **8-byte stride** |
+| Exact source stream | SHA-256 `e287640998f04e8a7bb2d8d7b26b952e54cde9ccc4a2fee668d5069af91940bc` |
+| Vertex / fragment programs | `200c9d39f2bfe79187915711fbfe632108bb936ac3ad2479173eb725aac4716f` / `b401b2094db8532f9a79cab5e458c5a2e39840fb9e3508e4663f5ea7d85d52ef` |
+| Runtime texture prefixes | sampler 0 `eaa3dad8b30333a2267ebc7dbbf2047f0d2d4821b88a6771c718593611d472a2`; sampler 2 `ae6113a0cefd2a779c246f2a4d23eaed41550f9eb75f771232ab83ec6bea4cf6` |
+| Deterministic report | **9,668 bytes**; SHA-256 `281c6f4947d8793e86817c9725f477ba9f285601baa4fef7f9e27bb2fbfcd962`; two final runs byte-identical |
+| Verification | changed-file Ruff lint; `compileall`; **11 focused / 215 full tests**; diff and attribution/secret-language scans |
+
+The report contains hashes, counts, names, bounded numeric summaries, and lineage tokens only. No XPP, texture, shader, vertex, index, game payload, proprietary path, address, or render entered Git or this wiki. This offline gate did not touch RPCS3 source, runtime, launcher state, guest memory, or archives. It created no render, so there is no new image to publish or withhold.
 
 ## xpp-tool 2.24.0 — canonical completion inventory and independent delivery lanes
 
