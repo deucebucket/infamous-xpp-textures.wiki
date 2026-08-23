@@ -1,6 +1,54 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 5:31:18 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 5:52:49 AM CDT (America/Chicago)**
+
+## xpp-tool 2.31.0 — exact repeated-draw material coverage
+
+Entry time: **2026-08-23, 5:52:08 AM CDT (America/Chicago)** — [PR #85](https://github.com/deucebucket/infamous-xpp-textures/pull/85) merged and [issue #84](https://github.com/deucebucket/infamous-xpp-textures/issues/84) closed completed under parent [issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37).
+
+### RR — Really Readable rundown
+
+- **What happened:** the permanent `character-material-coverage-union` command now places repeated exact runtime face lists over the same retail XPP component and counts each retail triangle occurrence only once. It rechecks the strict material receipt, source record, UV identity, texture family, immutable runtime bundle, page exclusion, texture allowlist, and exact runtime index bytes before accepting an observation.
+- **What it means:** the accepted matte/unlit Zeke view really can look excellent while still showing almost exactly the same geometry as an earlier view. Page two adds only **1** new main-jacket triangle, **11** new head triangles beyond page two's own set, **0** new pack triangles beyond page one, and **0** new detail triangles because that tiny record was already complete.
+- **Why this matters:** another ordinary capture of the same seated pose is unlikely to fill the large orange/unproved regions. We now have a machine-checkable stop sign before spending time on redundant capture, lineage, GLB, and render work.
+- **What happens next:** preserve the approved no-shine/no-patchiness/no-split-light appearance. For main jacket, head, and packs, capture only a deliberately different animation, camera, clothing/state, or occlusion condition and require the union report to prove new triangle occurrences before promoting it. Hair remains a separate page-coverage gate because page one did not contain its full source range.
+
+### Exact Zeke result
+
+| Component | Page-one observation | Page-two observation | Exact union | What page two added |
+|---|---:|---:|---:|---:|
+| Main jacket, record 534628 | 492 / 1,002 | 492 / 1,002 | **493 / 1,002** | **1** |
+| Head, record 536280 | 154 / 404 | 174 / 404 | **185 / 404** | **31 beyond page one; 11 beyond page two** |
+| Packs, record 535048 | 170 / 302 | 167 / 302 | **170 / 302** | **0** |
+| Jacket detail, record 536488 | 24 / 24 | 24 / 24 | **24 / 24** | **0; duplicate complete control** |
+
+The exact payload-free report receipts are:
+
+- main jacket: `be2bd5691a17a62baa7a110cf674eafd9d84410ade7ea8149d90943a8de4dde4`;
+- head: `ae86a31d1adede552478f186ccced04ce994a8c8e86c6707cc2f91fe655c81d0`;
+- packs: `e5f48730d37ea4629fe67b6d7b335316a47c44883db11bbf3f7520375f74ccf6`;
+- jacket detail: `f7d0d39a44f57693fd806c8f4236a6d6e97d2def898463919fda18a575dbd64a`.
+
+Two runs per component are byte-identical. Reversing the two main-jacket observations also reproduces `be2bd569…dde4`, proving input-order independence on the owned data. An occupied-output retry exits **1** and leaves the original report unchanged.
+
+### Tool, review, and build receipts
+
+- Stable tool ID: `xpp-tool.character-material-coverage-union.v1`.
+- Feature commit: [`03884f03`](https://github.com/deucebucket/infamous-xpp-textures/commit/03884f0317e9554ad46238f1e02001773a224dec).
+- Reproducible-build correction: [`cd7ada4d`](https://github.com/deucebucket/infamous-xpp-textures/commit/cd7ada4dbde33f7240d4f41dd587b9e701d04bf2).
+- Merge commit: [`ee944e5f`](https://github.com/deucebucket/infamous-xpp-textures/commit/ee944e5f8b6d135e7bbaf12289dcdfce968cca6c).
+- Self-review: [implementation review](https://github.com/deucebucket/infamous-xpp-textures/pull/85#issuecomment-5385612696) and [reproducible-wheel correction](https://github.com/deucebucket/infamous-xpp-textures/pull/85#issuecomment-5385615940).
+- Source module: `be1d615ea08bcbc0c93953fc863f38bd6e353eb4af9db45a3b42663fb7c358e6`.
+- CLI wiring: `005a29653df7e9ae970b3aa39398f1ae0b39833ecefa0c6b3c3d1d1a59819f52`.
+- Focused tests: `9731ddb3cfb3a9e7178f941232d4447402f0bcea73e5e7cd911dd7b51298a4c2`.
+- Verification: **4 focused / 234 full tests**, Ruff formatting/check, Python compilation, deterministic A/B and reverse-order proof, duplicate/conflict/out-of-retail rejection, and occupied-output preservation.
+- Wheel: two builds with `SOURCE_DATE_EPOCH=1787482208` produced identical **214,881-byte** files, SHA-256 `4ce849b9f0528ba7404d056de93a20ee11f24fa23d5f77f87e5ddf28e09d94a0`.
+
+### Rejected setup receipt and scope boundary
+
+The first wheel receipt was rejected during self-review because an unpinned ZIP timestamp changed its hash across otherwise identical builds. That is packaging nondeterminism, not model evidence. The tracked release record and PR were corrected before merge to use the twice-reproduced fixed-epoch receipt above.
+
+This gate generated no model, texture, shader, index, game payload, GLB, or new render, so no image was withheld. It does not change the accepted current appearance and does not claim full character assembly, original normals/tangents, bones/weights, 4× textures, authored PBR, RPCS3 repack/gameplay, or native-decomp import.
 
 ## xpp-tool 2.30.0 — canonical Zeke component ledger
 
@@ -38,7 +86,7 @@ The first owned invocation intentionally carried the wrong visual-receipt SHA-25
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.30.0**. The canonical ledger now protects five proved Zeke material records and selects the exact unresolved material coverage in hair, main jacket, packs, and head without redoing the fully covered jacket-detail record. Every clean and strict render below remains component evidence, not a complete character, authored PBR/4× material, RPCS3 round trip, or native import.
+The current merged tooling checkpoint is `xpp-tool` **2.31.0**. The canonical ledger protects five proved Zeke material records, and the new union report proves that the second ordinary page adds almost no material coverage. The accepted matte/unlit appearance remains locked; next captures must deliberately expose different pose/state/occlusion surfaces. Every clean and strict render below remains component evidence, not a complete character, authored PBR/4× material, RPCS3 round trip, or native import.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 

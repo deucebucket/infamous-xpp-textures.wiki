@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: exact repeated-draw material coverage](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2310--exact-repeated-draw-material-coverage)
+- [Merged material-coverage PR #85](https://github.com/deucebucket/infamous-xpp-textures/pull/85)
+- [Completed material-coverage issue #84](https://github.com/deucebucket/infamous-xpp-textures/issues/84)
 - [Latest: canonical Zeke component ledger](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2300--canonical-zeke-component-ledger)
 - [Merged component-ledger PR #83](https://github.com/deucebucket/infamous-xpp-textures/pull/83)
 - [Completed component-ledger issue #82](https://github.com/deucebucket/infamous-xpp-textures/issues/82)

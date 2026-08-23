@@ -1,12 +1,22 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 5:31:18 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 5:52:49 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## xpp-tool 2.31.0 — repeated views no longer fool the material checklist
+
+[`xpp-tool` 2.31.0](https://github.com/deucebucket/infamous-xpp-textures/pull/85) completes [issue #84](https://github.com/deucebucket/infamous-xpp-textures/issues/84), under parent [issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37), with the permanent `character-material-coverage-union` command. It verifies repeated strict material observations against the same retail XPP record and computes their exact triangle-multiset union without counting duplicate faces twice.
+
+**RR — Really Readable rundown:** the current Zeke render looks right, and that exact matte/unlit appearance stays locked as the visual baseline. The missing-work problem is underneath the picture: page two mostly asks the GPU to draw faces page one already showed. Main jacket moves from **492** to **493 / 1,002**, head reaches **185 / 404**, and packs stay **170 / 302**. The small jacket-detail record remains the complete **24 / 24** control. More ordinary screenshots of the same pose would waste time; the next useful capture must expose a genuinely different pose, state, angle, or occluded surface.
+
+Two runs per component are byte-identical: jacket `be2bd569…dde4`, head `ae86a31d…1d0`, packs `e5f48730…ccf6`, and detail `f7d0d39a…bd64a`. Reversing the jacket observations produces the same bytes. All **234 tests** pass. Two builds with pinned `SOURCE_DATE_EPOCH=1787482208` reproduce the same **214,881-byte** wheel, SHA-256 `4ce849b9f0528ba7404d056de93a20ee11f24fa23d5f77f87e5ddf28e09d94a0`.
+
+Source `03884f03` plus reproducible-build correction `cd7ada4d` merged as [`ee944e5f`](https://github.com/deucebucket/infamous-xpp-textures/commit/ee944e5f8b6d135e7bbaf12289dcdfce968cca6c). [Self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/85#issuecomment-5385612696) caught and rejected an unpinned wheel timestamp before merge; the [corrected receipt](https://github.com/deucebucket/infamous-xpp-textures/pull/85#issuecomment-5385615940) is the only accepted build identity. The topic branch is pruned. No new render was generated or withheld by this metadata gate.
 
 ## xpp-tool 2.30.0 — Zeke now has a canonical parts ledger
 
