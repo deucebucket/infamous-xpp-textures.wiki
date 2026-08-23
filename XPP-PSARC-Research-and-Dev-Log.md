@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.18.0**. It classifies persistent draw-family evidence across the exact v3/v4 page chain without treating a changed capture key as a new component. In page two, **9 / 16** draws have strong prior-family candidates, **6 / 16** have weak target-texture/vertex-program-only matches, and **1 / 16** has a novel observed target-texture/vertex-program signature. The result supports moving to a lower-body-visible scene instead of paging the same seated view again. Ownership, new geometry, completeness, world-space placement, UVs, materials, and rigging remain unproved.
+The current merged tooling checkpoint is `xpp-tool` **2.19.0**. It binds **30 / 32** captured runtime draws to unique exact byte slices from **14 / 16** retail character-XPP records, with zero ambiguous matches. This is the first broad, exact bridge from paged GPU evidence back to editable source records. It still does not decode original-space position, UVs, materials, bones, weights, skeleton, complete-character ownership, PBR, or reverse import.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +27,80 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.19.0 binds paged draws to exact XPP source records
+
+[Issue #60](https://github.com/deucebucket/infamous-xpp-textures/issues/60) is closed **COMPLETED** through merged [PR #61](https://github.com/deucebucket/infamous-xpp-textures/pull/61), merge [`8330ea85dd14f8f177f3667f78264cedc41ceda3`](https://github.com/deucebucket/infamous-xpp-textures/commit/8330ea85dd14f8f177f3667f78264cedc41ceda3). The feature commit is [`86bb1bde35985c52529d3b66c97aaa0c1d333b46`](https://github.com/deucebucket/infamous-xpp-textures/commit/86bb1bde35985c52529d3b66c97aaa0c1d333b46), with completed [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/61#issuecomment-5383704077).
+
+![Front view of the 14 exact source-record diagnostic assembly](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-xpp-source-bound-14-records-front.png)
+
+![Isometric view of the 14 exact source-record diagnostic assembly](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-xpp-source-bound-14-records-isometric.png)
+
+![Side view showing the screenshot-space assembly collapsing edge-on](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-xpp-source-bound-14-records-side-edge-on.png)
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+`runtime-xpp-source-census` revalidates the exact retail XPP, all **16 / 16** character topology contracts, the complete two-page capture chain, the cumulative exclusion manifest, the texture allowlist, and every captured payload identity before comparing bytes.
+
+For each runtime block it uses the captured range start, range count, and stride to test a bounded stream-zero slice from every XPP character record. A mapping is accepted only when exactly one source record matches. Zero matches remain unmatched; multiple matches remain ambiguous.
+
+The accepted real result is:
+
+| Census field | Exact result |
+|---|---:|
+| Runtime pages / draws | **2 / 32** |
+| Unique exact draw bindings | **30 / 32** |
+| Ambiguous draw bindings | **0** |
+| Distinct mapped XPP records | **14 / 16** |
+| Per-page result | **15 unique + 1 unmatched** on each page |
+| Observed source layouts | **13 records × 10 bytes; 1 record × 8 bytes** |
+| Exact full index identities | **1 record** |
+| Unseen source contracts | **772 vertices / 2,808 indices** and **573 vertices / 2,124 indices** |
+
+The initial issue probe reported 13 mapped records because it assumed a 10-byte record everywhere. The merged implementation preserves the captured stride and therefore correctly recovers the independently proved hair record's **8-byte** source layout as record fourteen. The [final issue correction](https://github.com/deucebucket/infamous-xpp-textures/issues/60#issuecomment-5383707366) preserves that history.
+
+#### What does it mean?
+
+**Proven:** 30 captured draws contain exact byte windows from 14 specific records in the editable XPP. The two pages often redraw those same records with different ranges or render state. This turns the prior visual/family relationship into a source-proven relationship.
+
+The source-bound page-two assembly selects events **2–15** only. Its GLB contains 14 mesh objects; Blender references **3,673 vertices** and **3,937 triangles**. The front and isometric renders show a coherent seated character-shaped cluster. The front decoded pixels are identical to the earlier page-two render, so this checkpoint improves provenance rather than appearance.
+
+**Independent identity remains narrow:** record 533752 was already proved to be Zeke's hair by a separate source-to-runtime chain. This new census does not assign human names such as jacket, hand, pants, book, glasses, or shoe to the other 13 records.
+
+#### Why does the side view collapse?
+
+The replay uses post-transform normalized-device coordinates from the GPU. Those coordinates are excellent for placing triangles back onto the screenshot, but their depth range is only about **0.00781** in the Blender import while the two visible dimensions span about **0.240** and **0.390**. Turning the camera sideways therefore produces an almost edge-on line.
+
+That ugly view is useful proof: we have source identity plus screenshot placement, but not the original 3D positions needed for a freely rotatable, texturable model. Pulling triangles from the GPU alone cannot restore UV meaning, material ownership, bone indices, weights, bind transforms, hidden geometry, or the source package hierarchy after those inputs have been split across buffers and draw calls.
+
+#### What will the next test prove?
+
+Decode the original-space position and attribute layout for the 14 mapped records, then reconcile each with its captured draw without using screenshot-space depth as object depth. In parallel, classify alternate runtime layouts for the two unseen source records and capture a pose where lower legs and feet are actually visible. Only then can a Blender assembly advance toward UV/material, skeleton/weights, full-body, 4× texture, PBR, and reverse-import gates.
+
+### Determinism, release, and artifact boundary
+
+| Evidence | Exact receipt |
+|---|---|
+| Retail source XPP | 4,548,160 bytes; SHA-256 `c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c` |
+| Source-census report | 32,411 bytes; SHA-256 `bb7f8735af1b3ad7a71b6feddd8cb2365b9789aeb9bd62b26f9742a01b580587`; three source runs plus installed-wheel run byte-identical |
+| Local diagnostic GLB | 108,928 bytes; SHA-256 `e665760d65c4da4150e1781594a4f8053fd118601db55b8175a7e8ba97cde6c0` |
+| Local assembly report | 11,261 bytes; SHA-256 `e9c170a40b75a422eb8db4df91b5a6dff673a9ec62dd3464b0370c84fad77972` |
+| Verification | **190 tests**; focused Ruff and format; `compileall`; diff check |
+| Wheel | 140,011 bytes; SHA-256 `a599046fa7e6fe90e36236f8b5cf4791be0caaa23d505be2adc4de1f9f3ccb73`; installed version 2.19.0 reproduced the report |
+
+The repository-wide Ruff run still reports four pre-existing unused-variable/import findings in untouched legacy files; the changed files pass focused Ruff. The unsupported `xpp-tool --version` smoke returned parser status 2, after which direct package-version import proved 2.19.0 and the installed command completed the real census successfully. This is a CLI-surface setup note, not negative source-correlation evidence.
+
+The three source PNGs contained the local Blender working path in metadata. Metadata was stripped while decoded RGBA pixels remained byte-identical:
+
+| View | Local source receipt | Published receipt |
+|---|---|---|
+| Front | 1,009,106 bytes; SHA-256 `713b894e9ea3b91499ef85e18cde8600b801844a783a85aef07d7c09b16f8fea` | 819,645 bytes; SHA-256 `f28c99f15e8ce24f227d856989725f62f0495dca32b07b2c84108f237aef3c3e` |
+| Isometric | 973,047 bytes; SHA-256 `f7d0756b5b6e96e703f68080809a380f4cf851312be1d5c31b6e6c96a23bb2c8` | 774,743 bytes; SHA-256 `4789184b5ff70e766ef2dd47342309b331a0744298d5ea2f66e56543701a4268` |
+| Side / edge-on | 850,038 bytes; SHA-256 `d86474ff2e99d4693612511ad652e38ac8bf04d8bbf3355a5f4f664d50944fa9` | 636,954 bytes; SHA-256 `d5f1b4bf229b29519c69f16aa26f417f1d01213cadd1dc84ec0e50dc2805070b` |
+
+Only the three sanitized renders are published. The XPP, runtime payloads, reports, GLB, Blend files, textures, game data, and private paths remain local. No emulator run, RPCS3 source change, guest-memory mutation, FPS result, PBR render, 4× texture result, or full-character claim occurred in this offline gate.
 
 ## 2026-08-22 — xpp-tool 2.18.0 proves page two is mostly repeated draw families
 

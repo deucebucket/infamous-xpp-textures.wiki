@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: exact runtime-to-XPP source bridge](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2190-binds-paged-draws-to-exact-xpp-source-records)
+- [Completed source-census issue #60](https://github.com/deucebucket/infamous-xpp-textures/issues/60)
+- [Merged source-census PR #61](https://github.com/deucebucket/infamous-xpp-textures/pull/61)
 - [Latest: paged draw-family census](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2180-proves-page-two-is-mostly-repeated-draw-families)
 - [Completed family-census issue #58](https://github.com/deucebucket/infamous-xpp-textures/issues/58)
 - [Merged family-census PR #59](https://github.com/deucebucket/infamous-xpp-textures/pull/59)

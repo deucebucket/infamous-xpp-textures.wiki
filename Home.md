@@ -6,6 +6,25 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current source bridge — 30 runtime draws bind to 14 editable XPP records
+
+[`xpp-tool` 2.19.0](https://github.com/deucebucket/infamous-xpp-textures/pull/61), completed through [issue #60](https://github.com/deucebucket/infamous-xpp-textures/issues/60), compares the exact captured vertex windows with the bounded stream-zero data in the retail character XPP. It uniquely binds **30 / 32 runtime draws** to **14 / 16 XPP records**, with **zero ambiguous matches**.
+
+![Front view of the 14 exact source-record diagnostic assembly](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-xpp-source-bound-14-records-front.png)
+
+![Isometric view of the 14 exact source-record diagnostic assembly](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-xpp-source-bound-14-records-isometric.png)
+
+![Side view showing the screenshot-space assembly collapsing edge-on](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-xpp-source-bound-14-records-side-edge-on.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the tool found one unique exact XPP source slice for 15 of 16 draws on each page. Those 30 draw events reduce to 14 distinct source records. One record preserves its observed **8-byte** layout; the other 13 use **10-byte** layouts. One record also has exact full index-list identity.
+- **What it means:** this is the first broad bridge from the GPU capture back to records in the editable package. We are no longer saying only “these triangles look related”; we can say which XPP record supplied their exact captured bytes.
+- **Why it is still not a full model:** the front and isometric views look like a mostly assembled seated figure, but the side view is almost a line. The current coordinates are GPU screenshot/NDC output, not Zeke's original 3D object space. Human part names, UVs, retail materials, bones, weights, skeleton, complete feet, PBR, and reverse import remain open.
+- **What happens next:** recover original-space position and attribute semantics for these 14 proved records, classify the two unseen records, and capture a lower-body-visible pose instead of another seated page.
+
+The front image is pixel-identical to the earlier page-two diagnostic; the improvement is **source provenance**, not a new visual shape. All three new views are published immediately so the attractive angles and the edge-on limitation remain equally visible.
+
 ## Current family census — 15 of page two's 16 draws are repeats or weak relatives
 
 [`xpp-tool` 2.18.0](https://github.com/deucebucket/infamous-xpp-textures/pull/59), completed through [issue #58](https://github.com/deucebucket/infamous-xpp-textures/issues/58), compares the exact 32-draw chain without assuming that a changed capture key is a new body part. Page two contains **9 strong persistent-family candidates**, **6 weak target-texture/vertex-program-only states**, and only **1 novel observed target-texture/vertex-program signature**.
