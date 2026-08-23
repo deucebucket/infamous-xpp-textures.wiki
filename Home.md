@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 4:36:42 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:38:24 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -12,7 +12,11 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 ![Unlit preview of Zeke packs-family record 535048 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-packs-record-535048-unlit-preview-neg58.png)
 
-**RR — Really Readable rundown:** record **535048** is now an exact editable **286-vertex / 302-triangle** component using `Zeke_Packs_N/A/S/C`. The image reads as a linked utility-pouch or pack assembly rather than random scraps. Runtime evidence proves the material on **167 triangles**; preview mode extrapolates it onto the other **135**, so placement and complete material coverage are still open. The image was published immediately at **2026-08-23, 4:35:09 AM CDT**. It is one accessory component, not a complete belt/loadout, 4×/PBR asset, rigged object, or game-ready mod.
+![Unlit preview of Zeke packs-family record 535048 at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-packs-record-535048-unlit-preview-035.png)
+
+![Unlit preview of Zeke packs-family record 535048 at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-packs-record-535048-unlit-preview-145.png)
+
+**RR — Really Readable rundown:** record **535048** is now an exact editable **286-vertex / 302-triangle** component using `Zeke_Packs_N/A/S/C`. All three views read as a linked utility-pouch or pack assembly rather than random scraps. Runtime evidence proves the material on **167 triangles**; preview mode extrapolates it onto the other **135**, so placement and complete material coverage are still open. The first image published immediately at **2026-08-23, 4:35:09 AM CDT**; 35° and 145° followed at **4:38:18 AM** and **4:38:24 AM**. It is one accessory component, not a complete belt/loadout, 4×/PBR asset, rigged object, or game-ready mod.
 
 ## Live issue #80 — a substantial jacket-and-arms component appears
 

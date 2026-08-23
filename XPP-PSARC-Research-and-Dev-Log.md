@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 4:36:42 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:38:24 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -36,6 +36,10 @@ Entry time: **2026-08-23, 4:35:09 AM CDT (America/Chicago)** — render creation
 
 ![Unlit preview of Zeke packs-family record 535048 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-packs-record-535048-unlit-preview-neg58.png)
 
+![Unlit preview of Zeke packs-family record 535048 at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-packs-record-535048-unlit-preview-035.png)
+
+![Unlit preview of Zeke packs-family record 535048 at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-packs-record-535048-unlit-preview-145.png)
+
 ### RR — Really Readable rundown
 
 - **What happened:** page-two event 13 binds source record **535048** to half3 UV input 9 / `TEX0` and exact `Zeke_Packs_N/A/S/C` retail images. The complete source topology is **286 vertices / 302 triangles**.
@@ -44,7 +48,7 @@ Entry time: **2026-08-23, 4:35:09 AM CDT (America/Chicago)** — render creation
 - **What remains open:** exact attachment point, whether it is one belt/loadout state or only one subset, missing companion straps/clasps, native meaning of `A/S`, authored 4×/PBR, rigging, reverse packing, and full-character assembly.
 - **What happens next:** add angle checks, reconcile these three newly proved records in the canonical completion inventory, and turn the repeated three-candidate procedure into a maintained batch census rather than a disposable script.
 
-Exact image receipt: **1,284,751 bytes**, SHA-256 `05d6f89dfd2aa0ae6a0b3785e1d97f009bbb1867103c675b96babe8da07d56fb`; 1600×1200; Blender 5.2.0; accepted unlit route. Deterministic preview GLB A/B is SHA-256 `543efe1880a6084acfa12f2327500df970cb3c75cace0dd05f89b602af1b02cf`; receipt A/B is `cbd5872eea65c4e1775b1b295830622658af409210c3f56c757e335b67ed19b7`. Strict GLB A/B is `eaabc1f999b3d0e15bb8f4c770b112d437432b2c32774bcd5cd81c8eaeaee2e1`; strict receipt A/B is `19387f598f24898b85abb3856c78d776922a430dc986982e7831753a1f2e1bd7`. Raw GLBs and retail images remain private/operator-owned outside Git.
+Exact image receipts: -58° **1,284,751 bytes**, SHA-256 `05d6f89dfd2aa0ae6a0b3785e1d97f009bbb1867103c675b96babe8da07d56fb`; 35° **1,246,596 bytes**, `6bd0815d2eede63839c05d1be7393f8bc6cf0546b31cb7436eda05e4f9945bd9`; 145° **1,182,536 bytes**, `e564405be7d135abaa821d286b414aeccfea4838dc8034fd49bf32c5d6552257`. All are 1600×1200, Blender 5.2.0, accepted unlit route. Deterministic preview GLB A/B is SHA-256 `543efe1880a6084acfa12f2327500df970cb3c75cace0dd05f89b602af1b02cf`; receipt A/B is `cbd5872eea65c4e1775b1b295830622658af409210c3f56c757e335b67ed19b7`. Strict GLB A/B is `eaabc1f999b3d0e15bb8f4c770b112d437432b2c32774bcd5cd81c8eaeaee2e1`; strict receipt A/B is `19387f598f24898b85abb3856c78d776922a430dc986982e7831753a1f2e1bd7`. Raw GLBs and retail images remain private/operator-owned outside Git.
 
 ## Live issue #80 — substantial jacket-and-arms component
 
