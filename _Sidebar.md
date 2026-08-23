@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest: partial-range hair topology reaches 288/294](XPP-PSARC-Research-and-Dev-Log#partial-range-hair-draw-proves-a-288294-topology-union)
+- [Merged partial-range validator PR #93](https://github.com/deucebucket/infamous-xpp-textures/pull/93)
+- [Completed partial-range validator issue #92](https://github.com/deucebucket/infamous-xpp-textures/issues/92)
 - [Newest: exact hair pass census and ledger preservation](XPP-PSARC-Research-and-Dev-Log#exact-hair-pass-census-and-canonical-ledger-preservation)
 - [Merged pass-census PR #89](https://github.com/deucebucket/infamous-xpp-textures/pull/89)
 - [Merged ledger-receipt PR #91](https://github.com/deucebucket/infamous-xpp-textures/pull/91)

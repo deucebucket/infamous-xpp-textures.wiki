@@ -1,6 +1,33 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 8:01:28 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 8:25:25 AM CDT (America/Chicago)**
+
+## Partial-range hair draw proves a 288/294 topology union
+
+Entry time: **2026-08-23, 8:24:32 AM CDT (America/Chicago)** — [issue #92](https://github.com/deucebucket/infamous-xpp-textures/issues/92) closed through self-reviewed, merged [PR #93](https://github.com/deucebucket/infamous-xpp-textures/pull/93). Source `7f5767c2` merged as [`fee450a7`](https://github.com/deucebucket/infamous-xpp-textures/commit/fee450a70576eb27db807d368addd729cf96db3f); the topic branch is pruned locally and remotely.
+
+### RR — Really Readable rundown
+
+- **What happened:** the older page-one hair draw contains a third face list that was not present in the strict material union. It has **276** triangle occurrences. The material exporter had correctly refused it because the captured source slice contains 183 of the retail record's 184 vertices.
+- **What the permanent validator proved:** every page-one triangle is an exact occurrence from retail hair record **533752**. Its indices span **0–182**, entirely inside that exact 183-vertex slice, so the uncaptured final vertex is never referenced. The draw is safe topology evidence rather than a malformed partial mesh.
+- **What changed:** page one contributes 276 faces; page two overlaps on 264 and adds 11; page three overlaps on 274 and adds one. The three distinct runtime index payloads therefore cover **288 / 294** retail topology occurrences and leave **6** unobserved.
+- **What did not change:** topology ownership is not material assignment. The canonical editable hair GLB remains **282 material-proved / 12 material-unresolved** until page one's UV, shader, and named `Zeke_Hair` texture lineage is admitted through a strict material-union bridge. The approved matte/even-brown appearance remains locked.
+- **What happens next:** reuse this exact receipt to bridge page one into the material chain without relaxing any UV or texture check. If that closes as expected, only a genuinely different state/draw should be captured for the six topology faces still unseen.
+
+### Exact evidence — xpp-tool 2.35.0
+
+- Maintained command: `xpp-tool runtime-xpp-source-census`; stable inventory ID `xpp-tool.runtime-xpp-source-census.v1`.
+- Three immutable pages: **48 captured draws / 45 unique exact source bindings / 0 ambiguous / 3 unmatched**.
+- Runtime-index admission: **45 retail subsets / 0 rejected**. Each admitted event is a bounded triangle list, stays inside its exact mapped vertex window, and is a multiset subset of its pinned retail record.
+- Hair observations / distinct index payloads: **6 / 3** — page 1 events 15/16, page 2 events 15/16, page 3 events 14/15.
+- Hair union: **288 covered / 6 unobserved / 294 retail**. Covered multiset SHA-256 `154a0bfe0b7e17e51c18219f2fd0e450bbfb70ffa0567d5bf4805c865f9ac53d`; unobserved SHA-256 `2995b2531ee79b314a395356f6badc86a136b44aa23f31274b63880edd273165`.
+- Final A/B reports: **103,798 bytes**, SHA-256 `990a50de1cee155e5efc887e43c291c00047dedf74109bb8d658b5b4d474f865`; an occupied-output retry exited 1 and preserved the same hash.
+- Verification: **247 tests**, Ruff format/check, Python compilation, diff and attribution scans, deterministic owned runs, out-of-retail and mapped-range rejection, payload privacy, bounds, and no-overwrite behavior.
+- Reproducible wheel: two pinned-epoch **232,337-byte** builds, SHA-256 `8e264dd9ec4e672d6c0996e9371b5549ef8ef2f6390c918056f72ef726d46ee3`. A fresh isolated install reported 2.35.0, exposed the command, and reproduced the exact owned-data report.
+
+### Visual and delivery boundary
+
+This was a read-only offline reduction of existing captures. It created no GLB or PNG, so no image was withheld. It does not alter the accepted matte/no-shine/no-patchiness/no-split-light render. It does not yet prove page-one UV/material assignment, the last six topology faces, complete hair or Zeke assembly, original normals/tangents, bones/weights, 4× textures, authored PBR, RPCS3 repacking/gameplay, or native import.
 
 ## Exact hair pass census and canonical-ledger preservation
 

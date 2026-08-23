@@ -1,12 +1,20 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 8:01:28 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 8:25:25 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## An older safe draw cuts the hair topology gap in half
+
+**RR — Really Readable rundown:** the approved matte, evenly brown Zeke hair still looks right and stays locked. The new gain is underneath that picture. Public [`xpp-tool` 2.35.0](https://github.com/deucebucket/infamous-xpp-textures/pull/93) rechecked the older page-one draw that the strict material exporter had correctly skipped because it captured 183 of 184 source vertices. Every one of its **276** triangles is an exact member of the retail hair record, and its highest index is **182**, so it never asks for the uncaptured last vertex. Across all three pages, three distinct index payloads now prove **288 / 294** retail hair topology occurrences and leave **6** unobserved.
+
+That does **not** silently repaint the Blender asset. The canonical textured GLB remains **282 / 294** with **12** material-unresolved faces until page one's UV, shader, and named hair-texture lineage receives its own strict bridge. No render was created or withheld by this offline gate, and the accepted no-shine/no-patchiness/no-split-light baseline is unchanged.
+
+[Read the exact partial-range validation and six-face topology receipt.](XPP-PSARC-Research-and-Dev-Log#partial-range-hair-draw-proves-a-288294-topology-union)
 
 ## Zeke hair passes are now classified and preserved
 
