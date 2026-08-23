@@ -5,7 +5,6 @@
 - [Newest release/render: 288/294 strict hair material](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2360--partial-range-hair-material-bridge-reaches-288294)
 - [Merged public partial-material PR #95](https://github.com/deucebucket/infamous-xpp-textures/pull/95)
 - [Completed public partial-material issue #94](https://github.com/deucebucket/infamous-xpp-textures/issues/94)
-- [Open partial-material bridge issue #94](https://github.com/deucebucket/infamous-xpp-textures/issues/94)
 - [Newest: partial-range hair topology reaches 288/294](XPP-PSARC-Research-and-Dev-Log#partial-range-hair-draw-proves-a-288294-topology-union)
 - [Merged partial-range validator PR #93](https://github.com/deucebucket/infamous-xpp-textures/pull/93)
 - [Completed partial-range validator issue #92](https://github.com/deucebucket/infamous-xpp-textures/issues/92)
