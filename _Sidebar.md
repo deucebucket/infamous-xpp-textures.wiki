@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: packed-source/runtime correlation](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2210--packed-stream-1-survives-a-two-record-runtime-test)
+- [Completed correlation issue #64](https://github.com/deucebucket/infamous-xpp-textures/issues/64)
+- [Merged correlation PR #65](https://github.com/deucebucket/infamous-xpp-textures/pull/65)
 - [Latest: permanent packed-source diagnostic](XPP-PSARC-Research-and-Dev-Log#xpp-tool-220--permanent-packed-source-diagnostic-export)
 - [Completed permanent-tool issue #62](https://github.com/deucebucket/infamous-xpp-textures/issues/62)
 - [Merged permanent-tool PR #63](https://github.com/deucebucket/infamous-xpp-textures/pull/63)

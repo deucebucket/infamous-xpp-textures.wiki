@@ -1,12 +1,25 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-22, 9:43:51 PM CDT (America/Chicago)**
+Last updated: **2026-08-22, 10:20:36 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Current decoder result — packed stream 1 survives a two-record test
+
+[`xpp-tool` 2.21.0](https://github.com/deucebucket/infamous-xpp-textures/pull/65), completed through [issue #64](https://github.com/deucebucket/infamous-xpp-textures/issues/64), adds the permanent `character-source-runtime-correlate` command. It binds an exact retail topology to a hash-pinned runtime `float32x3` array and ranks every eligible packed stream without publishing vertex values or inventing semantics.
+
+### RR — Really Readable rundown
+
+- **What happened:** two independent owned records uniquely rank packed stream 1 first. The proved 184-vertex hair record is an effectively exact affine match (**R² 0.9999999972**); the 26-vertex visible fragment is a strong match (**R² 0.9943533660**). Both source streams vary on all three axes.
+- **What it means:** the XPP contains genuine three-axis source geometry. The almost-flat side image came from a thin, already camera-projected GPU draw—not from a one-dimensional Zeke model. This is a reusable bridge toward editable object-space positions.
+- **Why it is not a full model yet:** an unconstrained affine fit cannot select among numeric families that differ only by scale and offset. It also does not prove component ownership, UVs, materials, normals/tangents, bones, weights, a skeleton, full-body assembly, PBR, or reverse import.
+- **What happens next:** constrain the canonical scale/offset and coordinate space for stream 1, then use separate evidence to identify the UV and rig streams across the proved records.
+
+No render was created by this payload-free arithmetic gate, so no image was withheld. The existing normal-resolution progress renders remain immediately available below; the promised full-character 4K, 4×-texture, closeup, turntable, and PBR stages still wait only for an actual complete assembled model.
 
 ## Current source-space diagnostic — a permanent tool renders one exact packed record
 

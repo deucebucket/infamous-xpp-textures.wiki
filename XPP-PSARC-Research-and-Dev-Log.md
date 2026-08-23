@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-22, 9:43:51 PM CDT (America/Chicago)**
+Last updated: **2026-08-22, 10:20:36 PM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.20.0**. It promotes packed-source visual inspection into a permanent, inventory-registered command and proves deterministic export for one exact 26-vertex / 24-triangle source record. The broader 2.19 source bridge still binds **30 / 32** captured runtime draws to unique exact byte slices from **14 / 16** retail records. Neither result yet proves the original-space numeric decoder, UVs, materials, bones, weights, skeleton, complete-character ownership, PBR, or reverse import.
+The current merged tooling checkpoint is `xpp-tool` **2.21.0**. It promotes packed-source/runtime affine correlation into a permanent, inventory-registered command and independently ranks packed stream 1 first for both the proved 184-vertex hair record and the exact 26-vertex visible fragment. The broader 2.19 source bridge still binds **30 / 32** captured runtime draws to unique exact byte slices from **14 / 16** retail records. The new result proves full-three-axis source variation and a stable source/runtime relationship; it does not yet select the canonical numeric formula or prove UVs, materials, bones, weights, skeleton, complete-character ownership, PBR, or reverse import.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
@@ -29,6 +29,71 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## xpp-tool 2.21.0 — packed stream 1 survives a two-record runtime test
+
+Entry time: **2026-08-22, 10:17:14 PM CDT (America/Chicago)** — merge completion.
+
+[Issue #64](https://github.com/deucebucket/infamous-xpp-textures/issues/64) is closed **COMPLETED** through self-reviewed, merged [PR #65](https://github.com/deucebucket/infamous-xpp-textures/pull/65), merge [`9dbaedccff5f26604aca3fc05000fba0f0db9ee0`](https://github.com/deucebucket/infamous-xpp-textures/commit/9dbaedccff5f26604aca3fc05000fba0f0db9ee0). The feature commit is [`efd16a3d8ad397fbdcf7920cdf091869927d68fc`](https://github.com/deucebucket/infamous-xpp-textures/commit/efd16a3d8ad397fbdcf7920cdf091869927d68fc), the [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/65#issuecomment-5383962709) found no remaining blocker, and the feature branch was pruned locally and remotely.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The missing capability was a repeatable way to ask which packed XPP stream actually tracks the exact runtime vertices for the same triangle topology. The new maintained command:
+
+1. selects one proved character record;
+2. requires the supplied runtime index bytes to match that record's retail triangle list exactly;
+3. hashes the complete runtime `float32x3` buffer and records an explicit contiguous row window;
+4. unpacks every eligible three-component source stream under every existing numeric-family hypothesis;
+5. measures full three-axis source rank, R-squared, RMSE, normalized RMSE, and maximum point residual;
+6. emits only hashes, counts, metrics, rankings, and false semantic gates into a deterministic new-only JSON report.
+
+The first owned run exposed a useful fail-closed correction: record 536488 uses 26 vertices, but its exact capture buffer contains 27 rows. The final command does not silently trim it. It hashes all 27 rows and records that rows **0–25** are the explicit topology-paired window.
+
+The no-tool lane closes as **`returned-with-evidence`** and the capability remains in the durable inventory as `xpp-tool.character-source-runtime-correlate.v1`.
+
+#### What does it mean?
+
+| Record | Independent identity | Vertices / triangles | Top stream | R² | Normalized RMSE | Source rank |
+|---|---|---:|---:|---:|---:|---:|
+| `533752` | proved Zeke hair | 184 / 294 | 1 | `0.9999999971724675` | `0.000008989444045002873` | 3 |
+| `536488` | exact visible fragment; human part name unproved | 26 / 24 | 1 | `0.9943533659580065` | `0.017894691152948963` | 3 |
+
+**Proven:** stream 1 is uniquely top-ranked in both independently topology-paired records, and both stream-1 source clouds have full three-axis rank. The hair fit is effectively exact. This is the strongest evidence yet that stream 1 is the packed source position carrier.
+
+**Inference:** record 536488's larger residual may reflect skinning, another transform, or a slightly different capture boundary. The metric alone does not choose among those explanations.
+
+#### Why did the older side image look flat?
+
+That image rotates post-projection GPU coordinates whose spans are only about **0.240 × 0.390 × 0.00781**. Its third visible dimension is tiny because the camera projection has already collapsed most useful object-space depth. It is like rotating a traced image card, not rotating the original character asset.
+
+The packed source is different: both validated stream-1 datasets vary independently on all three axes. Therefore the flat view does **not** mean only one aspect or one dimension exists in the XPP. It means that particular runtime replay used a thin screen-space fragment/view.
+
+#### Why is this still not a texturable full Zeke?
+
+The candidate numeric families are affine-related. A free affine fit absorbs their different scales and offsets, so all retain the same quality metrics. This command correctly reports them as indistinguishable and leaves `numeric_family_selected=false` and `position_semantic=false`.
+
+UV identity, texture/material assignment, normals/tangents, joint indices, weights, skeleton, hidden/culled geometry, component names, complete-body assembly, 4× texture mode, authored PBR, and a safe reverse-import path all remain separate gates. Hair is the only independently named complete component in this comparison; the 26-vertex record is not promoted to glasses, book, clothing, or body.
+
+#### What happens next?
+
+Constrain the canonical stream-1 scale/offset and coordinate space with source parameters, the known SPU chain, and additional independently paired records. Then rank/decode the remaining packed streams against exact runtime UV/rig evidence. Every usable decoder stays in `xpp-tool`; no one-off script becomes the final path.
+
+### Exact receipts and publication boundary
+
+| Evidence | Exact receipt |
+|---|---|
+| Retail XPP | 4,548,160 bytes; SHA-256 `c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c` |
+| Hair correlation report | two byte-identical runs; 5,266 bytes; SHA-256 `7311178dac90ad5ccb327f02ad473f7ca1f6b14e60edb5e6bca306cc7f924454` |
+| Visible-fragment report | two byte-identical runs; 5,992 bytes; SHA-256 `433da1488d9bf5a4e53111932e446769442ca6c4e1256bde6be876ae68200af4` |
+| Hair topology / runtime array | SHA-256 `231100e4d154ed8a819829aa92586bc506c3a666a154d76298af8b5044a4a6ab` / `2f251f252cea37855ef79765e64a8a1827df786cf0040f1e08e3c5d14f9d8bb8` |
+| Visible topology / full runtime array | SHA-256 `d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f` / `30b2bec0d2991e04a7e9b62bd178fda808e301d615bc8ea56d55bbd7e5289baf` |
+| Permanent implementation / CLI | SHA-256 `6f7714e6f3af5fbd603c4964d48ad859c2cdd360be83b8f724eac13166727f01` / `9489fe6f53ee728778a07d21dae34e293446c6e616051d2f713dd0696b607429` |
+| Verification | 201 tests; focused Ruff and format; `compileall`; diff check; deterministic owned A/B; real overwrite exit 1 with original hash preserved |
+| Bounds | XPP 64 MiB; runtime index and positions 16 MiB each; report 256 KiB; immutable regular non-symlink inputs; one process; network none; 60-second operator bound; new output only |
+
+No new visual was produced by this arithmetic-only gate, so no render was held back. Existing progress renders remain published immediately. No XPP, runtime array, index payload, vertex values, GLB, private path, or game data is attached.
 
 ## xpp-tool 2.20.0 — permanent packed-source diagnostic export
 
