@@ -1,0 +1,43 @@
+xpp-tool 2.20.0 packed-source diagnostic evidence receipt
+Entry time: 2026-08-22, 9:37:52 PM CDT (America/Chicago)
+Tool-gap return: returned-with-capability
+
+Repository flow
+- Issue: deucebucket/infamous-xpp-textures#62, closed
+- PR: deucebucket/infamous-xpp-textures#63, merged
+- Merge commit: b97186c098fbe5d5d307b72c2711a55998572c9c
+- Feature branch: pruned locally and remotely
+- Full tests: 196 passed
+- Focused Ruff/format and compileall: passed
+
+Permanent tool
+- Stable ID: xpp-tool.character-source-diagnostic-export.v1
+- Implementation SHA-256: 90378a871f18387c50aefa4ac484424334c91025e5411750404550cce39de7cc
+- CLI SHA-256: dbeebb1b7c777083d77e57bb4336294f682f640b89b198395f7de0a6ce190e9b
+- Tests SHA-256: 1141938731997e1497c414812df0c201628e178e2bfa87962ac0c333d032369b
+- Bounds: 64 MiB XPP, 64 MiB GLB, concurrency one, network none, new outputs only
+
+Owned-input proof
+- Retail XPP SHA-256: c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c
+- Record offset: 536488 / 0x82fa8
+- Topology: 26 vertices, 24 triangles, all 24 diagnostic triangles nondegenerate
+- Packed stream: index 1, 127 bytes, widths 13/13/13/0
+- Packed stream SHA-256: 795dd95cc2d90fe8fb824fea1de4fa944baf22a43cd128a2e07866cfc28a61a7
+- Parameter SHA-256: d2c04799b82b451432f5979fce54c069026e2a429e394f3db7d8c8e692907133
+- Index SHA-256: d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f
+- Explicit numeric family: endpoint-unsigned hypothesis; semantic proof remains false
+- Three final GLB runs: 2,144 bytes, SHA-256 c16e5f38564e78909db8e387e869f90ac679bb68ddc78ef52b2534e5c9a069e3, byte-identical
+- Three final JSON runs: 1,792 bytes, SHA-256 c0be37006aff1d2d73bb46d81f5a7c0a39ebe964f0072a71c07555d960c6d063, byte-identical
+- Existing-output attempt: exit 1, original GLB hash unchanged, no stray JSON
+
+Published normal-resolution renders
+- Angle 000: 843,081 bytes, SHA-256 7eacfc0abc468c9872aabd684ac55094023df9f662b3109ed534c5d166fc9a31
+- Angle 090: 832,498 bytes, SHA-256 0efe3455b7f803b5b8399536d7b53f1271669ef7d5076ae8e7f1fd1e45adb004
+- Angle 210: 816,178 bytes, SHA-256 6597599bb2fa8571a1d4b24bbccd6324e6a6e3c44599944eda2faeb70788ae48
+- Blender: 5.2.0 LTS; 26 used vertices; 24 polygons
+
+Claim boundary
+Proven: exact source record, stream, parameters, topology, bounded deterministic export, Blender import/render.
+Inference: the endpoint-family silhouette resembles the separately decoded runtime record.
+Unknown: the true packed numeric formula, position semantic, part name, UVs, textures, materials, normals, tangents, skin weights, joints, skeleton, completeness, PBR, and reverse injection.
+No XPP, GLB, JSON with aggregate coordinates, packed stream, decoded vertex payload, game data, or private path is published.

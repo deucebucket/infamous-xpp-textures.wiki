@@ -1,10 +1,33 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-22**
+Last updated: **2026-08-22, 9:43:51 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
+
+Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Current source-space diagnostic — a permanent tool renders one exact packed record
+
+[`xpp-tool` 2.20.0](https://github.com/deucebucket/infamous-xpp-textures/pull/63), completed through [issue #62](https://github.com/deucebucket/infamous-xpp-textures/issues/62), adds the maintained `character-source-diagnostic-export` command. It selects one exact proved XPP character record and packed stream, applies one explicitly named numeric hypothesis, preserves the retail triangle list, and writes a deterministic Blender GLB without pretending the hypothesis is proved.
+
+![Record 536488 packed-source diagnostic, angle 000](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-xpp-tool-220-record-536488-source-angle-000.png)
+
+![Record 536488 packed-source diagnostic, angle 090](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-xpp-tool-220-record-536488-source-angle-090.png)
+
+![Record 536488 packed-source diagnostic, angle 210](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-xpp-tool-220-record-536488-source-angle-210.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** retail record **536488 / `0x82fa8`** exported as **26 vertices / 24 triangles** from exact packed stream 1. Three final runs produced byte-identical GLB and JSON files; Blender 5.2.0 rendered the same geometry from three angles. The command, its operator card, and its hashes now live in the permanent repository tool inventory.
+- **What it means:** the two disconnected islands are now reproducible from the editable XPP source instead of only from a post-transform GPU capture. This is a real source-side bridge for one record.
+- **Why the older side view is flat:** the 14-record assembly uses screenshot/NDC coordinates with spans of roughly **0.240 × 0.390 × 0.00781**. It is essentially the captured camera projection, so a side rotation becomes a thin card. The new one-record source diagnostic has substantial variation on all three axes and does not collapse the same way.
+- **What remains unknown:** the endpoint formula is still a hypothesis. All three candidate numeric families are affine-related, so a recognizable silhouette alone cannot select the real decoder. Position meaning, component name, UVs, textures, normals, tangents, bones, weights, skeleton, complete body, PBR, and reverse injection remain open.
+
+The three normal-resolution renders publish immediately as progress. This is not full Zeke and therefore does not trigger the promised full-character 4K, 4×-texture, closeup, PBR, or turntable stages.
+
+[Exact payload-free evidence receipt](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-xpp-tool-220-source-diagnostic-summary.txt). A prior date-only entry transcribed this record as `0x830e8`; the proved decimal offset **536488** is `0x82fa8`, and that typo is corrected in this wiki update.
 
 ## Current source bridge — 30 runtime draws bind to 14 editable XPP records
 
@@ -493,7 +516,7 @@ No new screenshot accompanies this result. A screenshot cannot prove numeric dec
 
 Exact checkpoint: two local version-6 reports are each **24,794 bytes**, SHA-256 `f785908e727146e2430b79f3a20c432ced4fd60cbd434a5336183f983f9c7696`, and byte-identical. Numeric round trips: **5**; unsupported arrays: **0**; numeric coverage complete: `true`. Stream zero remains exact at SHA-256 `944f0eac05297fc4a7b1aa98d1a7fe82f6f70959d001e2c0c4890f5596badc97`. Reports and game data remain outside Git.
 
-Exact visible-draw checkpoint: record `0x830e8`, **24 triangles**, **26 vertices**, 144-byte index SHA-256 `d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f`, location 0 address `0x00850400`, replay command **47,555**, method word `0x00041808` (`NV4097_SET_BEGIN_END`, offset `0x1808`), value `0`.
+Exact visible-draw checkpoint: record `0x82fa8`, **24 triangles**, **26 vertices**, 144-byte index SHA-256 `d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f`, location 0 address `0x00850400`, replay command **47,555**, method word `0x00041808` (`NV4097_SET_BEGIN_END`, offset `0x1808`), value `0`.
 
 ## Follow the work
 

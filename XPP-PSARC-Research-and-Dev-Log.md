@@ -1,10 +1,12 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-22**
+Last updated: **2026-08-22, 9:43:51 PM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.19.0**. It binds **30 / 32** captured runtime draws to unique exact byte slices from **14 / 16** retail character-XPP records, with zero ambiguous matches. This is the first broad, exact bridge from paged GPU evidence back to editable source records. It still does not decode original-space position, UVs, materials, bones, weights, skeleton, complete-character ownership, PBR, or reverse import.
+The current merged tooling checkpoint is `xpp-tool` **2.20.0**. It promotes packed-source visual inspection into a permanent, inventory-registered command and proves deterministic export for one exact 26-vertex / 24-triangle source record. The broader 2.19 source bridge still binds **30 / 32** captured runtime draws to unique exact byte slices from **14 / 16** retail records. Neither result yet proves the original-space numeric decoder, UVs, materials, bones, weights, skeleton, complete-character ownership, PBR, or reverse import.
+
+Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +29,86 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## xpp-tool 2.20.0 — permanent packed-source diagnostic export
+
+Entry time: **2026-08-22, 9:37:52 PM CDT (America/Chicago)** — merge completion.
+
+[Issue #62](https://github.com/deucebucket/infamous-xpp-textures/issues/62) is closed **COMPLETED** through self-reviewed, merged [PR #63](https://github.com/deucebucket/infamous-xpp-textures/pull/63), merge [`b97186c098fbe5d5d307b72c2711a55998572c9c`](https://github.com/deucebucket/infamous-xpp-textures/commit/b97186c098fbe5d5d307b72c2711a55998572c9c). The feature branch was pruned locally and remotely.
+
+![Packed-source diagnostic angle 000](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-xpp-tool-220-record-536488-source-angle-000.png)
+
+![Packed-source diagnostic angle 090](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-xpp-tool-220-record-536488-source-angle-090.png)
+
+![Packed-source diagnostic angle 210](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-xpp-tool-220-record-536488-source-angle-210.png)
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The missing capability was a reusable source-space inspection command. The older numeric probe could classify three candidate formula families but could not emit inspectable geometry. A local discovery probe answered the minimum question, then the result was promoted into maintained `xpp-tool` rather than left as a one-off script.
+
+The permanent command now:
+
+1. selects exactly one proved character record and one descriptor-backed packed stream;
+2. rechecks exact packed-stream, parameter-block, and triangle-index identities;
+3. unpacks the MSB-first integer rows with the existing audited reader;
+4. applies only the caller-selected numeric family;
+5. requires finite float32 coordinates and at least one nondegenerate triangle;
+6. publishes a deterministic GLB to a new path without overwriting even during a competing publication race.
+
+The no-tool lane therefore closes as **`returned-with-capability`**. Stable tool ID: `xpp-tool.character-source-diagnostic-export.v1`.
+
+#### What does it mean?
+
+**Proven:** retail record **536488 / `0x82fa8`**, its exact **127-byte** stream 1, and its exact **26-vertex / 24-triangle** topology can travel reproducibly from the editable XPP into Blender. Three final endpoint-family runs produced byte-identical GLBs and reports. The output renders as two separated islands from multiple camera angles.
+
+The separately captured runtime-decoded version of this record has the same broad two-island silhouette. That is useful source/runtime agreement, but it is not sufficient to name the islands or prove the decoder.
+
+#### Why does this have depth while the 14-record side view looks flat?
+
+The 14-record view is made from normalized-device coordinates after the game camera has projected the scene. Its imported spans are roughly **0.240 × 0.390 × 0.00781**, so its depth is only a tiny fraction of its width and height. A side view naturally becomes a near-line.
+
+This new command starts from packed source values before that screenshot placement. The endpoint hypothesis yields substantial variation on all three axes, so a rotated view does not collapse into one card. That is progress toward object space, not proof that the chosen source formula is correct.
+
+#### Why can the image not prove the formula?
+
+The three known candidate families—endpoint interpolation, offset-plus-scale, and scale-plus-offset—are all axis-wise affine transformations of the same unpacked integers. Their scale and translation can change drastically while their broad topology remains recognizable. Appearance and an unconstrained affine fit therefore cannot distinguish them.
+
+The next proof must recover the actual decode operation or constrain the relationship with independent runtime values strongly enough to reject the wrong families. Until then, `position_semantic_proved=false` remains mandatory.
+
+#### What happens next?
+
+Use the permanent command across the exact mapped record set while separately tracing the packed-to-decoded arithmetic for record 536488. The decisive gate is a fixed numeric rule that predicts the complete runtime-decoded array within an explicit error bound and survives a second record. Only then can packed stream 1 be promoted to editable position data. UV, normal/tangent, joint, weight, skeleton, material, 4× texture, PBR, complete-body, and reverse-injection gates follow independently.
+
+### Exact evidence and tool inventory receipt
+
+| Evidence | Exact result |
+|---|---|
+| Retail source | 4,548,160 bytes; SHA-256 `c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c` |
+| Record / topology | `536488` / `0x82fa8`; 26 vertices; 24 triangles; all 24 diagnostic triangles nondegenerate |
+| Packed stream 1 | 127 bytes; widths `13/13/13/0`; SHA-256 `795dd95cc2d90fe8fb824fea1de4fa944baf22a43cd128a2e07866cfc28a61a7` |
+| Parameter block | SHA-256 `d2c04799b82b451432f5979fce54c069026e2a429e394f3db7d8c8e692907133` |
+| Triangle indices | SHA-256 `d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f` |
+| Deterministic GLB | three final runs; 2,144 bytes; SHA-256 `c16e5f38564e78909db8e387e869f90ac679bb68ddc78ef52b2534e5c9a069e3` |
+| Deterministic JSON | three final runs; 1,792 bytes; SHA-256 `c0be37006aff1d2d73bb46d81f5a7c0a39ebe964f0072a71c07555d960c6d063` |
+| Verification | 196 tests; focused Ruff and format; `compileall`; diff check |
+| Permanent implementation | SHA-256 `90378a871f18387c50aefa4ac484424334c91025e5411750404550cce39de7cc` |
+| Bounds | XPP 64 MiB; GLB 64 MiB; concurrency one; network none; new outputs only; operator wall clock 60 seconds |
+
+The self-review caught and fixed a real publication race: a precheck followed by replace-on-rename could overwrite a competing output. The merged writer now uses a same-directory hard-link publication that fails if the destination appeared, and the test suite simulates that race. A real existing-output attempt exited 1, preserved the original GLB hash, and emitted no stray report.
+
+Published normal-resolution renders:
+
+| View | Size | SHA-256 |
+|---|---:|---|
+| Angle 000 | 843,081 bytes | `7eacfc0abc468c9872aabd684ac55094023df9f662b3109ed534c5d166fc9a31` |
+| Angle 090 | 832,498 bytes | `0efe3455b7f803b5b8399536d7b53f1271669ef7d5076ae8e7f1fd1e45adb004` |
+| Angle 210 | 816,178 bytes | `6597599bb2fa8571a1d4b24bbccd6324e6a6e3c44599944eda2faeb70788ae48` |
+
+[Payload-free tool receipt](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260822-xpp-tool-220-source-diagnostic-summary.txt). The XPP, GLBs, JSON coordinate reports, packed/decoded arrays, game data, and private paths remain unpublished. These are ordinary progress renders, not the promised full-body 4K, 4×-texture, PBR, closeup, or turntable outputs.
+
+Correction: an older entry listed this record as `0x830e8`. The proved decimal offset **536488** is `0x82fa8`; this update corrects the transcription without rewriting the historical result.
 
 ## 2026-08-22 — xpp-tool 2.19.0 binds paged draws to exact XPP source records
 
@@ -2125,7 +2207,7 @@ Screenshot: **1,695,520 bytes**, SHA-256 `96c02d98a71dbf7d2c3d57e7386c5fa439e061
 
 [PR #19](https://github.com/deucebucket/infamous-xpp-textures/pull/19) merged at [`6d7c1464dd0648714d35941f59afe9cff68838ea`](https://github.com/deucebucket/infamous-xpp-textures/commit/6d7c1464dd0648714d35941f59afe9cff68838ea), closing [issue #18](https://github.com/deucebucket/infamous-xpp-textures/issues/18).
 
-- XPP topology record offset: `0x830e8`
+- XPP topology record offset: `0x82fa8`
 - Topology: **24 triangles**, **26 descriptor-local vertices**
 - Exact index block: location **0**, live offset `0x00850400`, **144 bytes**
 - Index SHA-256: `d175b90f5f9eaf53fb68f52ba7159f3dbe1f671cfaa3cb11ecacb29b91f20e4f`

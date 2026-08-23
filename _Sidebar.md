@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: permanent packed-source diagnostic](XPP-PSARC-Research-and-Dev-Log#xpp-tool-220--permanent-packed-source-diagnostic-export)
+- [Completed permanent-tool issue #62](https://github.com/deucebucket/infamous-xpp-textures/issues/62)
+- [Merged permanent-tool PR #63](https://github.com/deucebucket/infamous-xpp-textures/pull/63)
 - [Latest: exact runtime-to-XPP source bridge](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2190-binds-paged-draws-to-exact-xpp-source-records)
 - [Completed source-census issue #60](https://github.com/deucebucket/infamous-xpp-textures/issues/60)
 - [Merged source-census PR #61](https://github.com/deucebucket/infamous-xpp-textures/pull/61)
