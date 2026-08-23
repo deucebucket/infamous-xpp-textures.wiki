@@ -10,16 +10,16 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 [Issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54) remains **OPEN** on the premerge `xpp-tool` 2.16 branch. Its bounded replay aligns all **16 exact v3 draws** in screenshot space—screen-normalized GPU coordinates corresponding to the captured image, not the game's 3D world space.
 
-![Final screenshot-space replay of all 16 v3 draws](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-v3-final-screen-space-seated-cluster.png)
+![Release-colored screenshot-space replay of all 16 v3 draws](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-v3-release-screen-space-seated-cluster.png)
 
 ### RR — Really Readable rundown
 
-- **What happened:** the report contains **6,312 captured positions / 4,261 triangles**; Blender references **3,926 vertices**. Every draw statically references a target sampler. The corrected final replay is deterministic and aligns the captured pieces to their screenshot positions.
+- **What happened:** the report contains **6,312 captured positions / 4,261 triangles**; Blender references **3,926 vertices**. Every draw statically references a target sampler. The deterministic release replay assigns a unique diagnostic color to each of events 1–16 and aligns the captured pieces to their screenshot positions.
 - **What it means:** the neutral-color render forms a coherent seated character-shaped cluster with head/face placeholder geometry, layered jacket and shirt, arms and hands, pants and legs, and the held book or newspaper. This is the strongest assembled visual checkpoint so far.
 - **Why the claim is bounded:** that description is visual inference, not ownership proof. The capture may omit occluded, culled, or other-pass pieces. It is not a complete body, complete character, world-space model, textured model, PBR result, UV/material binding, rig, skinning result, or mod-ready asset.
 - **What the next test proves:** complete and review the 2.16 implementation, then connect the screenshot-space evidence to owned geometry, missing passes, attributes, materials, and transforms without treating the diagnostic placement as an editable world-space character.
 
-The first-pass view is preserved in the full devlog. The earlier edge-on view was an axis-view setup mistake and is not presented as negative model evidence.
+The neutral corrected pass and first-pass view are preserved in the full devlog. The earlier edge-on view was an axis-view setup mistake and is not presented as negative model evidence.
 
 ## Current tooling result — fragment sampler proof is wired; premerge runtime analysis is active
 

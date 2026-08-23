@@ -32,7 +32,7 @@ The existing 4K hair partial predates this corrected policy and remains as histo
 
 [Issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54) remains **OPEN**. This is immediate premerge diagnostic evidence from its working branch, not a merged-release claim.
 
-![Final screenshot-space replay of all 16 v3 draws](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-v3-final-screen-space-seated-cluster.png)
+![Release-colored screenshot-space replay of all 16 v3 draws](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-v3-release-screen-space-seated-cluster.png)
 
 ### RR — Really Readable rundown
 
@@ -42,11 +42,11 @@ The premerge 2.16 replay consumed **16 exact v3 draws**. Its report contains **6
 
 The replay places vertices in **screen/NDC space**. NDC means normalized device coordinates: the GPU's standardized coordinates immediately before pixels are mapped onto the screenshot. The exact replay aligns with the captured screenshot; it does not reconstruct the game's 3D world coordinates.
 
-The final deterministic geometry outputs were **115,636 bytes**, SHA-256 `6bcd5392e7721dce69a2d4c0109e9934f0cacf569ce9422b28e36ec1be186110`. The two analysis reports were byte-identical, SHA-256 `a563a8f10d2ff2f0cd9bc51a75fd0b3d2288f53e5ba8fbebc95a3554a2062796`. Neither artifact is published.
+The release geometry outputs were byte-identical at **115,628 bytes**, SHA-256 `a55e78cca0d52238b5e1aadc19c56ca2be3fc844763adb70981c1ee57a9179be`. The two release reports were also byte-identical at **12,412 bytes**, SHA-256 `cd28c3b971cbb8d0bce7395ae40182c1044b8bcf9efbb42db1a4c1a4e26fd8c2`. Neither artifact is published.
 
 #### What does it mean?
 
-**Proven:** all 16 captured draws can be replayed into the exact screenshot-aligned arrangement. The final neutral diagnostic render forms a coherent seated character-shaped cluster: head and face placeholder geometry, layered jacket and shirt pieces, arms and hands, pants and legs, and a held book or newspaper.
+**Proven:** all 16 captured draws can be replayed into the exact screenshot-aligned arrangement. The release diagnostic assigns one color to each event, making the layered result easier to follow. It forms a coherent seated character-shaped cluster: head and face placeholder geometry, layered jacket and shirt pieces, arms and hands, pants and legs, and a held book or newspaper.
 
 That is the strongest assembled visual checkpoint in this lane. It goes beyond the earlier isolated glasses and book because many more captured parts now occupy a coherent on-screen arrangement.
 
@@ -56,7 +56,9 @@ The character-shaped reading is a strong **visual inference**, not an ownership 
 
 This is therefore **not** a complete body, complete character, world-space model, textured model, PBR render, rigged or skinned model, or mod-ready asset.
 
-The first-pass view below is retained as the earlier orientation checkpoint:
+The corrected neutral pass and first-pass view below are retained as earlier progress checkpoints:
+
+![Neutral corrected screenshot-space replay of all 16 v3 draws](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-v3-final-screen-space-seated-cluster.png)
 
 ![First-pass screenshot-space replay of all 16 v3 draws](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-v3-first-pass-screen-space-cluster.png)
 
@@ -72,7 +74,8 @@ The source PNGs contained a local working-file path in ancillary metadata. Metad
 
 | Image | Source receipt | Published receipt |
 |---|---|---|
-| Final screen-facing replay | **997,408 bytes**, SHA-256 `7aab98d9ca50c912edea8c29ed44771885477a261d6d6dacafcdf70f3b1e23d7` | **802,301 bytes**, SHA-256 `886e78366e95c625788859ba40fba0ba2b97d925f5fe0adef5858bc95c3ddd0d` |
+| Release-colored screen-facing replay | **990,263 bytes**, SHA-256 `dd11ce88470bad4cf20cfe99b872b9c0bb6bce3178c60e89c710f8c3110d154d` | **794,783 bytes**, SHA-256 `8497ef6467212bfaf21e59ac7c3060bc89d996c880ef65791cca73663bd3836b` |
+| Neutral corrected screen-facing replay | **997,408 bytes**, SHA-256 `7aab98d9ca50c912edea8c29ed44771885477a261d6d6dacafcdf70f3b1e23d7` | **802,301 bytes**, SHA-256 `886e78366e95c625788859ba40fba0ba2b97d925f5fe0adef5858bc95c3ddd0d` |
 | First-pass screen-facing replay | **978,603 bytes**, SHA-256 `95bc91d63f8cf82b3e1f17747efd9b279179df5d108da2dfdc7a00f5b7f1ff69` | **779,798 bytes**, SHA-256 `84b10b2823accbe66f8ba16127422d93af9d8e42800edcf46b280f01d77afb42` |
 
 No GLB, JSON report, captured payload, fragment program, texture, private path, or game data is published.
