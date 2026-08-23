@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 11:42:28 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 11:52:08 AM CDT (America/Chicago)**
 
 ## Released xpp-tool 2.39.0 — opening animation advances Zeke hair to 290/294
 
@@ -18,6 +18,20 @@ Entry time: **2026-08-23, 11:42:28 AM CDT (America/Chicago)** — public [issue 
 - **What changed in Blender:** the exact retail hair mesh was already complete at 184 vertices / 294 triangles. The missing work was face-to-material proof, not another side or dimension. The strict editable GLB advances from **288 proved / 6 orange** to **290 proved / 4 orange**. The approved matte, evenly brown hair remains unchanged.
 - **Why the tool needed a real extension:** page five binds four named textures, `Zeke_Hair_A/C/N/S`, while the canonical display anchor binds `C/N`. The decoded `C/N` pixels, descriptor identities, dimensions, and runtime prefixes are exact matches. Version 2.39 accepts that safe display subset and records `A/S` only as unassigned evidence. It does not invent PBR.
 - **What happens next:** preserve this 290-face component and the locked appearance. Use the deterministic 80-key exclusion only for another genuinely different animation, state, pass, or LOD that can supply one or more of the final four assignments. Continue head/body/feet/rig and repack work independently; none of those gates waits for the last four hair faces.
+
+### Follow-up proof — the final four are 3 + 1 embedded patches
+
+Follow-up time: **2026-08-23, 11:52:08 AM CDT (America/Chicago)**. The released `xpp-tool character-material-gap-locator` revalidated the canonical installed-wheel 290/294 GLB and report in two independent runs. No source change, issue/PR, runtime launch, or new render was required.
+
+- The two reports are byte-identical at **5,018 bytes**, SHA-256 `63fd443ddbae59e422cdcb9a9c0442fb87a481493e57cf3a5696aa7c20cf6757`.
+- The four unresolved faces form **2 edge-connected and 2 vertex-connected components**, with triangle counts **3 + 1**.
+- They use **8 unique vertices**. All 8 also belong to surrounding proved hair; there are **0 gap-only vertices**.
+- Every unresolved face shares both an edge and a vertex with proved hair. The boundary contains **7 shared edges**.
+- Together the patches occupy **0.005835053** of diagnostic surface area (**0.5835053%**) and **0.002500851** of UV triangle area (**0.2500851%**).
+- The aggregate orientation split is **3 negative-Y / 1 positive-X / 0 degenerate**. Mesh axes are not proved camera directions, so this does not authorize a camera-facing label.
+- The report intentionally withholds raw positions, indices, UV rows, payload lists, and paths. It proves topology location and adjacency, not which unobserved runtime state owns either patch.
+
+**RR — Really Readable rundown:** the orange marks are now smaller and more precisely understood. Zeke's complete hair mesh is already present. We are waiting for the game to bind the correct material to one tiny three-triangle patch and one tiny single-triangle patch. Rotating the existing Blender model may show those spots, but only a genuinely different game pass/state/LOD can supply the missing assignment proof. The approved matte render remains the visual baseline and was not delayed for this follow-up.
 
 ### Foreground capture proof
 

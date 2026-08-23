@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 11:42:28 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 11:52:08 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -15,6 +15,8 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 ![Foreground page-five opening-animation capture with Zeke visible](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page5-foreground.png)
 
 **RR — Really Readable rundown:** the opening reading/book animation finally issued a useful different Zeke hair pass. It is still the same complete **184-vertex / 294-triangle** retail hair mesh and the same exact `Zeke_Hair_C/N` display pixels, but this draw covers **two** faces none of the first four pages proved. Strict editable material coverage therefore advances from **288 / 294** to **290 / 294**. The four peach/orange faces are the only remaining unproved assignments; the approved matte, evenly brown, no-shine/no-patchiness/no-split-light look remains locked.
+
+The permanent gap locator has now rechecked that exact 290-face release twice. The last four faces are **two embedded patches containing 3 faces and 1 face**, not missing geometry, a flat side, or a detached hair piece. All **8** vertices are shared with surrounding proved hair; the four faces total only **0.584%** of diagnostic surface area and **0.250%** of UV triangle area. No new render was created by this measurement, so the approved image above remains the immediate truthful release.
 
 Public [issue #100](https://github.com/deucebucket/infamous-xpp-textures/issues/100) is complete through reviewed, merged [PR #101](https://github.com/deucebucket/infamous-xpp-textures/pull/101). `xpp-tool` 2.39.0 now safely accepts this four-map full-range pass because its exact display-assigned `C/N` identities match the anchor. `A/S` stay explicitly unassigned instead of being guessed as PBR roles. All **279 tests** pass; installed-wheel A/B exports and reverse observation order reproduce the exact 290/294 result; the topic branch is pruned.
 
