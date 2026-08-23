@@ -2,6 +2,8 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest render: exact Zeke head-family preview](XPP-PSARC-Research-and-Dev-Log#live-issue-80--first-exact-zeke-head-family-render)
+- [Active next-component issue #80](https://github.com/deucebucket/infamous-xpp-textures/issues/80)
 - [Latest: complete four-map jacket-family export](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2280--complete-four-map-jacket-family-export-and-first-renders)
 - [Completed four-map exporter issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78)
 - [Merged four-map exporter PR #79](https://github.com/deucebucket/infamous-xpp-textures/pull/79)

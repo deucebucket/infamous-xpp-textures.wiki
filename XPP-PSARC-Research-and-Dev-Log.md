@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 4:22:04 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:30:27 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -29,6 +29,22 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## Live issue #80 — first exact Zeke head-family render
+
+Entry time: **2026-08-23, 4:30:27 AM CDT (America/Chicago)** — render creation and immediate publication.
+
+![Unlit preview of Zeke head-family record 536280 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-record-536280-unlit-preview-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the existing permanent lineage and material exporters accepted page-two event 11 / source record **536280**. The exact record has **277 vertices / 404 triangles**, shader-proved half3 UV input 9 at byte 4, fragment `TEX0`, and four uniquely named `Zeke_Head_N/A/S/C` retail images.
+- **What the picture proves:** the geometry visibly contains a face profile, hairline, neck, and adjoining skin surface, while the UVs address coherent retail head imagery. This is much stronger than the earlier anonymous screenshot-space silhouette.
+- **Why this is still a preview:** the exact runtime index subset proves the head family on **174 triangles** and leaves **230 material-unobserved** in this record. Preview mode extrapolates the observed family over those 230 faces for readability; the GLB and receipt retain that limitation.
+- **What remains open:** a `Zeke_Head` texture family does not prove this record alone is the complete head. Other face/eye/mouth/hair/accessory passes, exact assembly placement, seams, normals, authored 4×/PBR, bones, rigging, RPCS3 reverse packing, and native import remain separate gates.
+- **What happens next:** publish the other useful angles, retain a strict observed/unobserved audit view, then render the separately proved jacket and packs records without delaying any valid frame.
+
+Exact image receipt: **1,156,041 bytes**, SHA-256 `7b1f9809852cd57f7637338b5a3b6c14c6982e776a35c39cb927866210f44a14`; 1600×1200; Blender 5.2.0; accepted `--unlit-base-color --light-energy-scale 0 --exposure 2` route. The deterministic preview GLB A/B pair is SHA-256 `75cc5672d5338a47b9d70aadcd4071742d07e567d9da4fcd763a4c9b754d4040`; its payload-free receipt A/B pair is `e5d13dab42bdf9020138b249b0f6835c7b1928fdf209c0137114827af4fba5ab`. The raw GLB and retail images remain private/operator-owned outside Git.
 
 ## xpp-tool 2.28.0 — complete four-map jacket-family export and first renders
 
