@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.15.0**. It independently decodes captured fragment programs and reconciles their statically referenced sampler mask with the target-bound texture slots. [Issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54) now carries a **premerge 2.16** screenshot-space replay of the resulting 16-draw v3 capture. The replay reveals a coherent seated character-shaped cluster, while ownership, completeness, world-space placement, UVs, materials, and rigging remain unproved.
+The current merged tooling checkpoint is `xpp-tool` **2.16.0**. It replays the 16-draw v3 capture in screenshot space after 2.15 independently decoded the fragment programs and reconciled their statically referenced sampler masks. The replay reveals a coherent seated character-shaped cluster, while ownership, completeness, world-space placement, UVs, materials, and rigging remain unproved.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -28,9 +28,9 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
 
-## 2026-08-22 — Premerge 2.16 screenshot-space replay aligns all 16 v3 draws
+## 2026-08-22 — xpp-tool 2.16.0 screenshot-space replay aligns all 16 v3 draws
 
-[Issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54) remains **OPEN**. This is immediate premerge diagnostic evidence from its working branch, not a merged-release claim.
+[Issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54) is closed **COMPLETED** through merged [PR #55](https://github.com/deucebucket/infamous-xpp-textures/pull/55), merge [`ec0cc42f85435ac85955c66ae455dd034061898f`](https://github.com/deucebucket/infamous-xpp-textures/commit/ec0cc42f85435ac85955c66ae455dd034061898f). The feature source is [`8d781576a9ae1c79e876390f6713e86caeba9217`](https://github.com/deucebucket/infamous-xpp-textures/commit/8d781576a9ae1c79e876390f6713e86caeba9217).
 
 ![Release-colored screenshot-space replay of all 16 v3 draws](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-v3-release-screen-space-seated-cluster.png)
 
@@ -38,7 +38,7 @@ The existing 4K hair partial predates this corrected policy and remains as histo
 
 #### What happened?
 
-The premerge 2.16 replay consumed **16 exact v3 draws**. Its report contains **6,312 captured positions / 4,261 triangles**; Blender references **3,926 vertices**. All 16 draws statically reference a target sampler.
+The merged 2.16 replay consumed **16 exact v3 draws**. Its report contains **6,312 captured positions / 4,261 triangles**; Blender references **3,926 vertices**. All 16 draws statically reference a target sampler.
 
 The replay places vertices in **screen/NDC space**. NDC means normalized device coordinates: the GPU's standardized coordinates immediately before pixels are mapped onto the screenshot. The exact replay aligns with the captured screenshot; it does not reconstruct the game's 3D world coordinates.
 
@@ -66,7 +66,7 @@ The omitted edge-on view was an axis-view setup mistake. It is not negative evid
 
 #### What will the next test prove?
 
-Complete and review the 2.16 implementation, then correlate this screen-aligned cluster with independently owned geometry and the pieces or attributes missing from the captured pass. That gate must separate “looks like the visible seated character” from “proved editable Zeke model.”
+Correlate this screen-aligned cluster with independently owned geometry and the pieces or attributes missing from the captured pass. That gate must separate “looks like the visible seated character” from “proved editable Zeke model.”
 
 ### Published image receipts
 
@@ -106,7 +106,7 @@ In plain language, an object no longer enters the next assembly step merely beca
 
 The tight affine replay recovered glasses, while the broad event 2 geometry is the book being read. Both are props, not Zeke body geometry. The v3 gate still filters the **enabled-but-unused** texture-binding class before assembly, but it is not an object classifier: a book draw that genuinely references its sampler may correctly survive.
 
-**Unknown at this merged-tool checkpoint:** which prop draws used their statically referenced sampler on the executed runtime path. The later premerge 2.16 analysis above now covers a v3 capture, but static reference still does not prove that a branch executed, that sampled texels contributed to visible pixels, or that the capture identifies source ownership, UVs, or materials.
+**Unknown at this merged-tool checkpoint:** which prop draws used their statically referenced sampler on the executed runtime path. The later merged 2.16 analysis above covers a v3 capture, but static reference still does not prove that a branch executed, that sampled texels contributed to visible pixels, or that the capture identifies source ownership, UVs, or materials.
 
 #### What will the next test prove?
 
@@ -118,7 +118,7 @@ Capture the same scene under v3 and run the sampler census. The result must show
 - Wheel: **118,830 bytes**, SHA-256 `b6e38174f612a464d424c308f7ce11249e80ef69b07b679c9ffe651669a84881`
 - Compatibility: exact v1/v2 behavior retained; v3 transform census and position replay supported
 
-No fragment payload, capture bundle, program, texture, GLB, JSON report, model data, game data, or private path is published. At merge time this was a tooling-only gate; the later premerge 2.16 runtime analysis is recorded separately above. Neither checkpoint is a material, ownership, full-character, injection, or performance claim.
+No fragment payload, capture bundle, program, texture, GLB, JSON report, model data, game data, or private path is published. At the 2.15 merge this was a tooling-only gate; the later merged 2.16 runtime analysis is recorded separately above. Neither checkpoint is a material, ownership, full-character, injection, or performance claim.
 
 ## 2026-08-22 — xpp-tool 2.14.0 replays affine positions into the first coherent assembly
 
