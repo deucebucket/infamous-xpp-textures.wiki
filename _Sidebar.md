@@ -2,6 +2,8 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest render: first proved-UV Zeke hair material](XPP-PSARC-Research-and-Dev-Log#live-issue-74-visual-checkpoint--first-proved-uv-retail-material-hair-render)
+- [Active material-export issue #74](https://github.com/deucebucket/infamous-xpp-textures/issues/74)
 - [Latest: Zeke shader UV/material lineage](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2250--permanent-zeke-geometry-to-uv-to-texture-lineage)
 - [Completed shader-lineage issue #72](https://github.com/deucebucket/infamous-xpp-textures/issues/72)
 - [Merged shader-lineage PR #73](https://github.com/deucebucket/infamous-xpp-textures/pull/73)

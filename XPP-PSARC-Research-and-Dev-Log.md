@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 12:24:31 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:35:18 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -29,6 +29,21 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## Live issue #74 visual checkpoint — first proved-UV retail-material hair render
+
+Entry time: **2026-08-23, 12:35:18 AM CDT (America/Chicago)** — render creation and immediate publication.
+
+![First Zeke hair render with the proved retail UV and color material](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-first.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the in-progress permanent `character-material-export` command consumed the merged 2.25 lineage, exact retail XPP, and immutable runtime bundle. Two builds produced byte-identical **176,524-byte GLBs** with **184 vertices, 294 triangles, one `TEXCOORD_0` layer, generated inspection normals, and two embedded retail images**. Blender 5.2.0 imported and rendered the first GLB through the existing maintained decomp review renderer.
+- **What the picture proves:** the exact retail hair color image is addressing the recovered hair topology through the shader-proved UV rows. It is no longer a clay-only component or a manually guessed texture assignment.
+- **What the picture does not prove:** vertex attribute 0 remains the explicitly labeled position hypothesis. The review normals are generated from triangles, not recovered retail normals. The material roles follow exact retail `C`/`N` names, but native PBR semantics, UV orientation across every view, full Zeke, 4× textures, rigging, RPCS3 repack, and native import remain open.
+- **What happens next:** finish permanent tests/docs and issue → PR → review → merge for [issue #74](https://github.com/deucebucket/infamous-xpp-textures/issues/74), inspect more angles for orientation/seams, and publish each valid view immediately. The image never gates the code receipt and the code receipt never delays the image.
+
+Render: **1,869,877 bytes**, SHA-256 `86afba8f4e98378e1dd67d3e1ae137f4027b2c6335abfab1b30732fa60c124d6`. Current deterministic GLB SHA-256 `dfb578f4cf865d65030cd52148861d9cf69b5b416b2f10fa3db71f8bbd430d12`; current payload-free receipt SHA-256 `c31969a654c1dd99ce2522f3d138231fdcf4061bf20851b5066f7f811d7da837`. These hashes are a pre-merge checkpoint and may be superseded by the reviewed release build. No GLB, texture sheet, XPP, shader, or game payload is published in the wiki.
 
 ## xpp-tool 2.25.0 — permanent Zeke geometry-to-UV-to-texture lineage
 

@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 12:24:31 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:35:18 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -12,6 +12,10 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 [`xpp-tool` 2.25.0](https://github.com/deucebucket/infamous-xpp-textures/pull/73), completed through [issue #72](https://github.com/deucebucket/infamous-xpp-textures/issues/72), adds the permanent `character-uv-texture-binding` command. It follows one exact source-bound draw from packed vertex rows, through both RSX shaders, to unique named XPP texture descriptors.
 
+![First Zeke hair render with the proved retail UV and color material](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-first.png)
+
+**Live issue #74 visual checkpoint:** the first deterministic material GLB imports as **184 vertices / 294 triangles / one UV layer / two embedded retail images**. This 1600×1200 Blender 5.2.0 render publishes before the exporter PR because visual evidence never waits. It is the hair component only, with a still-unproved position semantic and generated inspection normals—not full Zeke, authored PBR, 4× texture work, or a delivery proof.
+
 ### RR — Really Readable rundown
 
 - **What happened:** Zeke hair record **533752** contains **184 vertices** in an exact 8-byte stream. The only finite complete layout places half-float UV input 9 at byte 4. Its X/Y components feed vertex output 7, RPCS3 maps that output to fragment `TEX0`, and both target `TXB` instructions sample that same coordinate.
@@ -20,7 +24,7 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 - **Why native mods should become easier later:** RPCS3 still needs the original XPP/PSARC contract. A native decomp can read the same canonical mesh/UV/material record through an importer we control. That importer and renderer are a larger up-front engine gate; after they exist, individual native assets should require less format archaeology.
 - **What happens next:** export these proved half-float rows as `TEXCOORD_0`, attach the exact retail color/normal family, and publish the first correctly textured hair progress render immediately. Then widen the same permanent proof across every Zeke piece before calling anything a complete character.
 
-No image was produced by 2.25.0, so none was withheld. The first real material render, every later angle, and any turntable publish as soon as each exists; they never delay unrelated evidence.
+No image was produced by 2.25.0 itself. The first downstream material render above was published immediately at **2026-08-23, 12:35:18 AM CDT**; every later angle and turntable will follow the same no-wait rule.
 
 ## Current inventory result — finished work is protected without pretending it is a finished mod
 
