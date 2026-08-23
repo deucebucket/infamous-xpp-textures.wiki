@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 01:34:13 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 01:42:51 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -36,9 +36,10 @@ Entry time: **2026-08-23, 01:34:13 AM CDT (America/Chicago)** — final-code
 three-angle render and immediate publication.
 
 Private decomp [issue #622](https://github.com/deucebucket/infamous-decomp/issues/622)
-tracks the permanent renderer mode and [PR #623](https://github.com/deucebucket/infamous-decomp/pull/623)
-is the review/CI path. The image result is published now rather than waiting for that
-source PR to merge.
+closed through merged [PR #623](https://github.com/deucebucket/infamous-decomp/pull/623),
+source `4340daa0`, merge `8ff9f061`. Exact-head CI run `32623320990` and an
+approving review pass. The image result published at creation time rather than
+waiting for source review; this update records its final accepted identity.
 
 ![Unlit Zeke hair base-color diagnostic at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-unlit-basecolor-angle-neg58.png)
 

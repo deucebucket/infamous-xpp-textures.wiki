@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 01:34:13 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 01:42:51 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -34,6 +34,11 @@ lit views remain as historical receipts but are no longer showcased.
 **12:55:02 AM CDT audit correction:** the earlier three views used the maintained rigid-model review renderer's historical metallic override. That made hair look shiny and discarded imported normal-map wiring. The strict audit export keeps all **294** retail triangles but assigns the proved `Zeke_Hair_C/N` material only to the exact **275-triangle** runtime subset. Its remaining **19 triangles** are orange diagnostic clay because this draw does not prove their material. The current preview above preserves the same imported graph but intentionally extrapolates it for readability.
 
 **Merged 2.26 result:** source `2dc3306` merged through PR #75 as `0d878c0f`; **219 tests pass**. The corrected deterministic material GLB imports as **184 vertices / 294 triangles / one UV layer / two embedded retail images**, partitioned into **275 material-observed + 19 material-unobserved triangles**. This is the hair component only—not full Zeke, authored PBR, 4× texture work, or a delivery proof.
+
+**Accepted review-tool result:** private decomp issue #622 closed through merged
+PR #623, source `4340daa0`, merge `8ff9f061`; exact-head CI run `32623320990`
+and approving review pass. The public PNGs were published at creation time and now
+have the accepted source identity recorded without delaying either deliverable.
 
 ### RR — Really Readable rundown
 
