@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: paged draw-family census](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2180-proves-page-two-is-mostly-repeated-draw-families)
+- [Completed family-census issue #58](https://github.com/deucebucket/infamous-xpp-textures/issues/58)
+- [Merged family-census PR #59](https://github.com/deucebucket/infamous-xpp-textures/pull/59)
 - [Latest: paged Zeke diagnostic](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2170-validates-page-two-and-a-32-draw-overlay)
 - [Paged validation issue #56](https://github.com/deucebucket/infamous-xpp-textures/issues/56)
 - [Merged paged tooling PR #57](https://github.com/deucebucket/infamous-xpp-textures/pull/57)

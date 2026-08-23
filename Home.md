@@ -6,9 +6,9 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
-## Current paged diagnostic — a second seated-Zeke pose validates, but it is not missing feet
+## Current family census — 15 of page two's 16 draws are repeats or weak relatives
 
-[`xpp-tool` 2.17.0](https://github.com/deucebucket/infamous-xpp-textures/pull/57) and completed [issue #56](https://github.com/deucebucket/infamous-xpp-textures/issues/56) page beyond the first 16 screenshot-linked draws. The real foreground run excluded the exact page-one keys, captured the next 16 keys, and validated the v4 bundle and two-page chain twice byte-for-byte.
+[`xpp-tool` 2.18.0](https://github.com/deucebucket/infamous-xpp-textures/pull/59), completed through [issue #58](https://github.com/deucebucket/infamous-xpp-textures/issues/58), compares the exact 32-draw chain without assuming that a changed capture key is a new body part. Page two contains **9 strong persistent-family candidates**, **6 weak target-texture/vertex-program-only states**, and only **1 novel observed target-texture/vertex-program signature**.
 
 ![Foreground rooftop proof with seated Zeke visible](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-page2-foreground-zeke.png)
 
@@ -18,12 +18,12 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 ### RR — Really Readable rundown
 
-- **What happened:** page two captured **16 new keys**, **6,288 selected vertices**, and **4,273 triangles** after excluding the exact 16 page-one keys. The checked two-page export contains **32 unique keys**, **12,600 selected vertices**, and **8,534 triangles**.
-- **What it means:** page two visibly reconstructs seated Zeke again at a slightly different animation/material state. Overlaying both pages fills more of the head and body silhouette, but it also overlays two moments in time. This is better evidence about the draw set, not one clean editable character.
-- **Why pulling a character is hard:** the GPU does not receive one convenient “Zeke model.” It receives separate per-frame draws for clothing, skin, hands, props, and other passes after animation and transforms. A changed shader, texture set, pose, visibility decision, or pass creates a different capture key even when the same body area is drawn again.
-- **What the next test proves:** classify stable source components across frames and deliberately cover an angle or scene that renders the missing lower body. A third copy of the same seated pose would add data but would not prove feet, UVs, materials, bones, weights, or reverse import.
+- **What happened:** all **256 cross-page pairs** were checked. Nine one-to-one pairs have strong structural evidence: **1 exact geometry repeat**, **3 exact ordered vertex-stream repeats**, and **5 stable-layout partial-stream candidates**. Six more page-two draws share only weaker target-texture/vertex-program evidence with prior draws.
+- **What it means:** the v4 pager worked, but a new capture key mostly meant a different animation, triangle selection, or render state—not a new missing chunk of Zeke. The fuller overlay is still two seated moments layered together.
+- **What is inference:** the aggregate strongly supports “same scene, mostly repeated families.” It does **not** prove that any family is Zeke, that the lone novel signature is new geometry, or that two related draws share one source XPP component.
+- **What the next test proves:** do not spend page three on the same seated view. Deliberately capture a camera, animation, or LOD where Zeke's lower legs and feet are visible, while separately correlating strong runtime families back to editable XPP topology.
 
-This result is diagnostic only. It is not world-space reconstruction, retail texturing, PBR, rigging, skinning, a complete body, or a mod-ready Zeke.
+No new render was created by the offline census; the foreground, page-two, and overlay images above remain the immediate visual evidence. This result is diagnostic only. It is not world-space reconstruction, retail texturing, PBR, rigging, skinning, a complete body, or a mod-ready Zeke.
 
 ## Current merged diagnostic — screenshot-space replay reveals a seated character-shaped cluster
 

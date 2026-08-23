@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.17.0**. It adds a strict exclusion manifest, validates paged v4 runtime bundles, and merges exact page selections without capture-key overlap. The accepted page-two run reconstructs a second seated-Zeke pose; the two-page overlay is fuller, but it combines two animation moments and is not one mod-ready character. Ownership, completeness, world-space placement, UVs, materials, and rigging remain unproved.
+The current merged tooling checkpoint is `xpp-tool` **2.18.0**. It classifies persistent draw-family evidence across the exact v3/v4 page chain without treating a changed capture key as a new component. In page two, **9 / 16** draws have strong prior-family candidates, **6 / 16** have weak target-texture/vertex-program-only matches, and **1 / 16** has a novel observed target-texture/vertex-program signature. The result supports moving to a lower-body-visible scene instead of paging the same seated view again. Ownership, new geometry, completeness, world-space placement, UVs, materials, and rigging remain unproved.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +27,60 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.18.0 proves page two is mostly repeated draw families
+
+[Issue #58](https://github.com/deucebucket/infamous-xpp-textures/issues/58) is closed **COMPLETED** through merged [PR #59](https://github.com/deucebucket/infamous-xpp-textures/pull/59), merge [`9dae1d76aa3319530ce6e8025d069abb061afaa1`](https://github.com/deucebucket/infamous-xpp-textures/commit/9dae1d76aa3319530ce6e8025d069abb061afaa1). The feature commit is [`97c815047a414bf4704bad0060ef676397a49511`](https://github.com/deucebucket/infamous-xpp-textures/commit/97c815047a414bf4704bad0060ef676397a49511); review hardening [`044be4a9e1a453f685383be5e463efaf56ef6c42`](https://github.com/deucebucket/infamous-xpp-textures/commit/044be4a9e1a453f685383be5e463efaf56ef6c42) makes the weak tier explicitly mean target texture plus **vertex program**, not fragment-program or material-semantic proof.
+
+![Page-two screenshot-space replay](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-page2-screen-space-seated-cluster.png)
+
+![Checked page-one plus page-two overlay](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-pages1-2-screen-space-overlay.png)
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+`runtime-page-family-census` revalidated both complete bundles, the exact cumulative exclusion, the texture allowlist, completion-marker identities, and zero capture-key overlap. It compared all **256 page-one/page-two draw pairs** without publishing raw payloads.
+
+The result contains **9 strong one-to-one family candidates**:
+
+- **1 exact-geometry pair:** index bytes and all ordered vertex-stream bytes repeat.
+- **3 exact-vertex-stream pairs:** all ordered vertex streams repeat while the index selection changes.
+- **5 stable-layout partial-stream pairs:** ordered layout and target-texture/vertex-program identity repeat, with at least one exact stream and at least one changed stream.
+
+Page two therefore classifies as **9 strong persistent-family candidates**, **6 weak target-texture/vertex-program-only states**, and **1 novel observed target-texture/vertex-program signature**. Across the full pair matrix there are **22 weak relations** and **225 unrelated pairs**.
+
+#### What does it mean?
+
+**Proven:** a changed capture key is not automatically new geometry. At least nine page-two draws have conservative, one-to-one structural relationships to page one. Six more retain only weak target-texture/vertex-program compatibility.
+
+**Inference:** **15 / 16** page-two draws being strong or weak prior relatives explains why the second render looks like another seated-Zeke state and why the overlay adds ghosted coverage instead of clean feet.
+
+**Still unknown:** a strong family is not a proved source component or Zeke owner. The lone novel signature is not proved new body geometry. UVs, retail materials, world space, bones, weights, inverse binds, full-body completeness, PBR, 4× textures, and reverse import remain open.
+
+#### Why is the GPU route so repetitive?
+
+The capture key distinguishes exact index bytes, target texture bindings, and fragment-program state. Animation, clipping, a different triangle subset, or another render pass can therefore produce a new key for surfaces already represented in the first page. The GPU is faithfully showing per-frame work; it is not preserving the source asset as one convenient Zeke object.
+
+#### What will the next test prove?
+
+Do not capture page three from the same seated view. Use a camera, animation, or LOD where the lower legs and feet are actually rendered. In parallel, correlate the nine strong runtime families back to XPP topology so a runtime family can become an editable component only after source ownership is independently proved.
+
+### Exact receipts
+
+| Evidence | Exact result |
+|---|---|
+| Real chain | 2 pages; 32 draws; 256 comparisons |
+| Strong families | 9; every family has one event per page; zero within-page ambiguity |
+| Strong tiers | 1 exact geometry; 3 exact vertex stream; 5 stable-layout partial stream |
+| Page-two classification | 9 strong; 6 weak-only; 1 novel observed signature |
+| Deterministic report | 19,075 bytes; SHA-256 `dd3b462b0e7ebec7e08a87bcfe40e6b29ddf5d6f51accfc05656929168bd14f7`; two source runs plus installed-wheel run byte-identical |
+| Verification | 183 tests; 6 focused; focused Ruff and format checks; `compileall`; diff check |
+| Wheel | 135,695 bytes; SHA-256 `919383f297c42f0049d8fdc74f4983441aa1208988e0f0bfe3160ed8633ea4e8`; version 2.18.0 |
+
+The repository-wide Ruff pass still reports four pre-existing unused-variable/import findings in untouched legacy files; the changed Python files pass focused Ruff. A direct `python -m build` route was shadowed by an ignored local `build/` directory, so the accepted wheel used pip's isolated PEP 517 builder. These are setup/baseline records, not negative model evidence.
+
+No emulator run, RPCS3 source change, new render, game payload, capture bundle, generated report, or private path is published for this offline gate.
 
 ## 2026-08-22 — xpp-tool 2.17.0 validates page two and a 32-draw overlay
 
