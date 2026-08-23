@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest release: cross-build six-face hair-gap proof](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2370--the-six-face-zeke-hair-gap-is-identical-across-builds)
+- [Merged material-gap oracle PR #97](https://github.com/deucebucket/infamous-xpp-textures/pull/97)
+- [Completed material-gap oracle issue #96](https://github.com/deucebucket/infamous-xpp-textures/issues/96)
 - [Newest release/render: 288/294 strict hair material](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2360--partial-range-hair-material-bridge-reaches-288294)
 - [Merged public partial-material PR #95](https://github.com/deucebucket/infamous-xpp-textures/pull/95)
 - [Completed public partial-material issue #94](https://github.com/deucebucket/infamous-xpp-textures/issues/94)

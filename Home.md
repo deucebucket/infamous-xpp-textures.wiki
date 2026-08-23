@@ -1,12 +1,20 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 9:24:35 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 9:47:18 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Released xpp-tool 2.37.0 — NPUA has the same six unresolved Zeke hair faces
+
+![Accepted matte Zeke hair baseline: 288 proved triangles and 6 orange unresolved triangles](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-partial-material-288-strict-unlit-neg58.png)
+
+**RR — Really Readable rundown:** [issue #96](https://github.com/deucebucket/infamous-xpp-textures/issues/96) is complete through self-reviewed, merged [PR #97](https://github.com/deucebucket/infamous-xpp-textures/pull/97). The new permanent material-gap oracle proves that BCUS and NPUA use the identical **294-triangle / 882-index** Zeke hair topology stream. The same exact **six** faces left unresolved by the BCUS 288/294 material union exist in NPUA too. In plain terms: the digital build did not hide six extra hair faces or a more complete hair mesh. It may still become a useful deployment profile later, but it supplies no new material-binding evidence by itself. The approved matte/even-brown render remains locked and unchanged.
+
+[Read the exact cross-build proof, limits, and next gate.](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2370--the-six-face-zeke-hair-gap-is-identical-across-builds)
 
 ## Released xpp-tool 2.36.0 — 288/294 hair triangles now carry strict material proof
 

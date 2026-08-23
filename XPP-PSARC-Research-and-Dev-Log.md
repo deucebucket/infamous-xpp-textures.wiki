@@ -1,6 +1,37 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 9:24:35 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 9:47:18 AM CDT (America/Chicago)**
+
+## Released xpp-tool 2.37.0 — the six-face Zeke hair gap is identical across builds
+
+Entry time: **2026-08-23, 9:47:18 AM CDT (America/Chicago)** — [issue #96](https://github.com/deucebucket/infamous-xpp-textures/issues/96) is closed through self-reviewed, merged [PR #97](https://github.com/deucebucket/infamous-xpp-textures/pull/97). Source `46d94e4` plus self-review hardening `963de9e` merged as [`7228835c`](https://github.com/deucebucket/infamous-xpp-textures/commit/7228835c43d4219b29f3cc6e57417ddc91578d9e); the topic branch is pruned locally and remotely.
+
+![Accepted matte Zeke hair baseline after the 288/294 material bridge](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-partial-material-288-strict-unlit-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the permanent `character-material-gap-oracle` took the existing BCUS 288/294 hair coverage receipt and compared its exact selected geometry against the independently extracted NPUA Zeke package. It matched by content rather than trusting record or texture-slot numbers.
+- **What it means:** both builds contain the same **294 hair triangles**, in the same exact **882-index / 1,764-byte** topology stream. The six unobserved face identities are therefore the same on both sides. NPUA does not contain a more complete copy of this hair mesh.
+- **Why this matters:** the second build remains valuable as a cross-build and possible future deployment oracle, but searching it for “missing” versions of these six faces would repeat finished work. Texture descriptor positions are shuffled across builds, so future tools must keep matching by content.
+- **What happens next:** preserve the accepted matte, evenly brown, no-shine/no-patchiness/no-split-light render. Resolve the same six-face multiset from another compatible BCUS draw. Test NPUA in RPCS3 only under a separately authorized deployment gate; do not install or launch it merely to hunt different asset bytes.
+
+### Exact proof
+
+- Maintained command: `xpp-tool character-material-gap-oracle`; stable inventory ID `xpp-tool.character-material-gap-oracle.v1`.
+- BCUS source: **4,548,160 bytes**, SHA-256 `c8820fc932d637fb651f8f06c54bc5fa3ae77bfe06346f17fd2b97b1b54d190c`.
+- NPUA source: **4,548,040 bytes**, SHA-256 `f321915c2ad29dbac2b2f9ec5236daab38b07eeb188d977df224d132fd6e92e6`.
+- Selected geometry on both sides: record **533752**, **184 vertices**, **294 triangles**, **882 indices / 1,764 bytes**, index SHA-256 `231100e4d154ed8a819829aa92586bc506c3a666a154d76298af8b5044a4a6ab`.
+- Source coverage authority: **5,283 bytes**, SHA-256 `3f90252ab92980500ceea34dca3f5a9a486adb874109079aea233509a5dae825`; **288 covered / 6 unobserved**. Unobserved triangle-multiset SHA-256 `2995b2531ee79b314a395356f6badc86a136b44aa23f31274b63880edd273165`.
+- Cross-build result: geometry mapping **3 → 3**, identical index stream, portable topology-gap identity, reusable texture allowlist by content, and non-portable descriptor indices.
+- Source A/B and installed-wheel report: byte-identical at **2,922 bytes**, SHA-256 `ddf5d6071688174a8e77724cecb6f71fc06aeb8d4e2ba3e67c09ea0750137d1e`.
+- Verification: **266 tests**, Ruff format/check, Python compilation, diff validation, malformed/ambiguous/oversized/symlink/alias/overwrite rejection, unsafe-path rejection, and atomic publication.
+- Reproducible release: two pinned-epoch wheels are byte-identical at **244,057 bytes**, SHA-256 `61e776ab5a629b08ff77fc400ee351d9dc090eef426a48bd2917cb95b59e68b1`. The first unpinned build pair had equal size/content but different archive timestamps and was rejected before release.
+
+### Scope and visual boundary
+
+No emulator ran and the NPUA build was neither installed nor linked into RPCS3. This result proves a shared topology gap, **not** a target-build runtime material observation or binding. It does not close complete hair ownership, full Zeke assembly, original normals/tangents, skeleton, weights, 4× maps, authored PBR, reverse packing, RPCS3 replacement gameplay, or native import.
+
+The image above is the already accepted strict matte baseline; no new render was generated or withheld by this offline oracle. Its six orange triangles remain an honest material-evidence marker, not missing geometry or a lighting defect.
 
 ## Released xpp-tool 2.36.0 — partial-range hair material bridge reaches 288/294
 
