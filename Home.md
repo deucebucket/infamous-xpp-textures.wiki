@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 01:01:12 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 01:19:15 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -10,15 +10,19 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 ## Current material result — the first Zeke hair UV-to-texture chain is proved
 
-[`xpp-tool` 2.25.0](https://github.com/deucebucket/infamous-xpp-textures/pull/73), completed through [issue #72](https://github.com/deucebucket/infamous-xpp-textures/issues/72), adds the permanent `character-uv-texture-binding` command. It follows one exact source-bound draw from packed vertex rows, through both RSX shaders, to unique named XPP texture descriptors.
+[`xpp-tool` 2.26.0](https://github.com/deucebucket/infamous-xpp-textures/pull/75), completed through [issue #74](https://github.com/deucebucket/infamous-xpp-textures/issues/74), adds the permanent `character-material-export` command on top of the 2.25 lineage. It writes deterministic strict and clean-preview GLBs while preserving the exact material-coverage boundary.
 
 ![Current matte full-record Zeke hair preview](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-preview.png)
 
-**Current visual:** this keeps the imported rough, nonmetallic color/normal material on the full 294-triangle record. It is the useful clean preview, but it is explicitly **provisional on 19 faces**: the exact runtime event proves the material on 275 triangles and the exporter extrapolates it across the remaining 19 for presentation. The separate orange audit view remains in the devlog.
+![Matte full-record angle 035 showing unresolved patch boundaries](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-angle-035.png)
+
+![Matte full-record angle 145 showing unresolved patch boundaries](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-angle-145.png)
+
+**Current visual:** these keep the imported rough, nonmetallic color/normal material on the full 294-triangle record. They are useful clean previews, but explicitly **provisional on 19 faces**: the exact runtime event proves the material on 275 triangles and the exporter extrapolates it across the remaining 19 for presentation. The new side angles expose black/gray patch boundaries, so they are negative material-completeness evidence rather than beauty shots. The separate orange audit view remains in the devlog.
 
 **12:55:02 AM CDT audit correction:** the earlier three views used the maintained rigid-model review renderer's historical metallic override. That made hair look shiny and discarded imported normal-map wiring. The strict audit export keeps all **294** retail triangles but assigns the proved `Zeke_Hair_C/N` material only to the exact **275-triangle** runtime subset. Its remaining **19 triangles** are orange diagnostic clay because this draw does not prove their material. The current preview above preserves the same imported graph but intentionally extrapolates it for readability.
 
-**Live issue #74 visual checkpoint:** the corrected deterministic material GLB imports as **184 vertices / 294 triangles / one UV layer / two embedded retail images**, partitioned into **275 material-observed + 19 material-unobserved triangles**. The corrected view publishes before the exporter PR because visual evidence never waits. This is the hair component only—not full Zeke, authored PBR, 4× texture work, or a delivery proof.
+**Merged 2.26 result:** source `2dc3306` merged through PR #75 as `0d878c0f`; **219 tests pass**. The corrected deterministic material GLB imports as **184 vertices / 294 triangles / one UV layer / two embedded retail images**, partitioned into **275 material-observed + 19 material-unobserved triangles**. This is the hair component only—not full Zeke, authored PBR, 4× texture work, or a delivery proof.
 
 ### RR — Really Readable rundown
 

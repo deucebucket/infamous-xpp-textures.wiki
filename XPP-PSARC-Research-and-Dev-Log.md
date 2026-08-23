@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 01:01:12 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 01:19:15 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.25.0**. It proves the first exact Zeke geometry-to-UV-to-texture chain: hair record **533752**, packed half2 input 9, vertex output 7 / fragment `TEX0`, and the unique named `Zeke_Hair_C.psd` plus `Zeke_Hair_N.psd` runtime prefixes. It creates a permanent dual-output material record for the near-term RPCS3 repack lane and the later native importer without claiming a render, full character, 4×/PBR material, or either delivery gate is complete.
+The current merged tooling checkpoint is `xpp-tool` **2.26.0**. It turns the first exact Zeke geometry-to-UV-to-texture chain into deterministic strict and clean-preview GLBs. Hair record **533752** retains all 184 vertices / 294 triangles, the proved half2 UV layer, and the unique named `Zeke_Hair_C.psd` plus `Zeke_Hair_N.psd` images. Exact runtime indices prove this material on 275 triangles; 19 remain explicitly unproved. This is a permanent dual-output material record for the near-term RPCS3 repack lane and later native importer, not a full character, 4×/PBR material, or delivery proof.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
@@ -29,6 +29,28 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## xpp-tool 2.26.0 merged — matte multi-angle audit exposes the real remaining defect
+
+Entry time: **2026-08-23, 01:19:15 AM CDT (America/Chicago)** — merge completion and immediate multi-angle publication.
+
+[Issue #74](https://github.com/deucebucket/infamous-xpp-textures/issues/74) is closed **COMPLETED** through self-reviewed, merged [PR #75](https://github.com/deucebucket/infamous-xpp-textures/pull/75), source [`2dc3306401683909b96edf929591977662a5ef87`](https://github.com/deucebucket/infamous-xpp-textures/commit/2dc3306401683909b96edf929591977662a5ef87), merge [`0d878c0f1afd64b1464c17a9b3b9b56a8cc605fc`](https://github.com/deucebucket/infamous-xpp-textures/commit/0d878c0f1afd64b1464c17a9b3b9b56a8cc605fc). The branch is pruned locally and remotely.
+
+![Matte full-record Zeke hair angle 035](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-angle-035.png)
+
+![Matte full-record Zeke hair angle 145](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-angle-145.png)
+
+### RR — Really Readable rundown
+
+- **What was fixed:** xpp-tool now owns the strict 275-face material proof, the 19-face unresolved remainder, and an explicitly extrapolated clean-preview mode. The decomp review renderer separately merged its opt-in imported-material preservation switch through private issue #620 / PR #621, so it no longer adds fake metallic shine.
+- **Why the new angles still look patchy:** removing fake shine exposed the asset truth instead of solving it. The broad light/dark rectangles and abrupt seams rotate with the mesh, so they are not a camera-only illusion. The current one-draw binding does not prove a final material assignment for every face, and diagnostic position/normals/alpha/state remain open.
+- **What the images prove:** the exact retail topology, shader-proved UV rows, embedded named images, imported normal link, and matte material survive Blender from multiple directions. They also prove this component is not ready to call visually correct.
+- **What this is not:** neither angle is full Zeke, a full hair solution, authored PBR, 4× textures, a rig, an RPCS3 mod, or a native-decomp import. The ugly parts are published because progress renders do not wait for beauty.
+- **What happens next:** find the other draw/material/pass that explains the 19 faces and audit UV/alpha/state across the patch boundaries. Only then promote full-record material coverage and repeat the same permanent chain over the other 15 Zeke geometry contracts.
+
+Exact angle receipts: angle 035 **1,930,091 bytes**, SHA-256 `a4c68a4450626273dc66974be90ea083168b228613b7846090ff2ecfe4b12bf8`; angle 145 **1,930,747 bytes**, SHA-256 `33b4433605f146690ec7adaf0ae880b424f245339309adfb3f2ff408edda08d7`. Both use Blender 5.2.0, the merged imported-material code path, 1600×1200 output, camera-relative lights, exposure 0.5, and light scale 0.0005. Two earlier preflight renders used the historical light scale and overexposed the object; they are retained locally as setup failures but are not evidence of asset behavior.
+
+Verification: changed-file Ruff passes, `compileall` passes, **219 tests pass**, strict A/B GLB/report and preview A/B GLB/report are byte-identical, diff and attribution scans are clean. No game payload, GLB, texture sheet, XPP, shader, private path, or generated model entered Git. The wiki publishes only the review PNGs and payload-free facts.
 
 ## Live issue #74 current visual — matte full-record preview without hidden proof promotion
 
@@ -68,11 +90,7 @@ Entry time: **2026-08-23, 12:35:18 AM CDT (America/Chicago)** — render creatio
 
 **Rejected presentation retained for history:** all three images below used the rigid-vehicle metallic override. They are not the current material view and are intentionally absent from the wiki Home page. Their files remain only so this failure cannot be forgotten or repeated.
 
-![First Zeke hair render with the proved retail UV and color material](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-first.png)
-
-![Zeke hair retail-material progress angle 035](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-angle-035.png)
-
-![Zeke hair retail-material progress angle 145](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-angle-145.png)
+The rejected shiny PNG files remain in repository history and the exact receipts below, but they are no longer embedded anywhere in the current wiki pages.
 
 ### RR — Really Readable rundown
 
