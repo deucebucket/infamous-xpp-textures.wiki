@@ -2,6 +2,8 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest runtime: page four binds hair but adds zero faces](XPP-PSARC-Research-and-Dev-Log#foreground-page-four--correct-hair-source-zero-new-hair-faces)
+- [Completed private page-four issue #49](https://github.com/deucebucket/rpcs3-infamous-dev/issues/49)
 - [Newest release: cross-build six-face hair-gap proof](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2370--the-six-face-zeke-hair-gap-is-identical-across-builds)
 - [Merged material-gap oracle PR #97](https://github.com/deucebucket/infamous-xpp-textures/pull/97)
 - [Completed material-gap oracle issue #96](https://github.com/deucebucket/infamous-xpp-textures/issues/96)

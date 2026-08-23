@@ -1,12 +1,24 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 9:47:18 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 10:28:07 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Foreground page four — correct hair record, zero new hair faces
+
+![Zeke visible in the foreground rooftop scene before page-four capture](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page4-foreground-rooftop.jpg)
+
+![RPCS3 foreground frame after the bounded page-four capture completed](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page4-rpcs3-capture-complete.png)
+
+**RR — Really Readable rundown:** private runtime [issue #49](https://github.com/deucebucket/rpcs3-infamous-dev/issues/49) completed a fourth foreground capture after excluding the first **48** exact GPU draw identities. The new page bound two draws to Zeke's correct retail hair record—**184 vertices / 294 triangles**, index SHA-256 `231100e4…a6ab`—but both selected only faces already present in the accepted union. Hair therefore remains **288 proved / 6 unresolved**, and the approved matte, evenly brown, no-shine/no-patchiness/no-split-light render remains the truthful baseline.
+
+This is useful negative evidence, not a failed tool. Across all four pages the permanent validators reconcile **64 draws / 60 unique exact XPP bindings / 0 ambiguous / 0 rejected index subsets**. Page four adds coverage to seven other Zeke records, including **+30** triangle occurrences on record 536072 and **+8** on head record 536280. A deterministic **64-key** exclusion is ready for a genuinely different view, pose, or LOD; repeating the seated rooftop state is not justified.
+
+[Read the complete page-four proof, metrics, and next-state boundary.](XPP-PSARC-Research-and-Dev-Log#foreground-page-four--correct-hair-source-zero-new-hair-faces)
 
 ## Released xpp-tool 2.37.0 — NPUA has the same six unresolved Zeke hair faces
 

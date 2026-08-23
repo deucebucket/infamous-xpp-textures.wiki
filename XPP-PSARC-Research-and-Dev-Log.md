@@ -1,6 +1,61 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 9:47:18 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 10:28:07 AM CDT (America/Chicago)**
+
+## Foreground page four — correct hair source, zero new hair faces
+
+Entry time: **2026-08-23, 10:28:07 AM CDT (America/Chicago)** — private runtime [issue #49](https://github.com/deucebucket/rpcs3-infamous-dev/issues/49) closed completed after the sealed foreground result. The accepted public matte hair render was not replaced because this gate created no new truthful hair-material output.
+
+![Zeke visible in the foreground rooftop scene before page-four capture](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page4-foreground-rooftop.jpg)
+
+![RPCS3 foreground frame after the bounded page-four capture completed](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page4-rpcs3-capture-complete.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the maintained private one-shot session tool launched the correct Game Mode shortcut, reached the rooftop scene with Cole beside seated Zeke, and captured a fourth page of 16 texture-bound draws after excluding the first 48 exact draw identities. The bundle completed before RPCS3 was stopped.
+- **Did it find the right hair:** yes. Page-four events 14 and 15 both bind uniquely to retail `male_base_Zeke.xpp` record **533752**, whose complete source topology is **184 vertices / 294 triangles / 882 indices**. This is the same exact hair component used by the accepted Blender asset.
+- **Did it close the six-face gap:** no. Both events selected the same 274-triangle runtime subset, and every selected occurrence was already inside the current 288-face union. Page four added **zero** new hair faces. The remaining six-instance multiset is unchanged.
+- **What did improve:** seven other records gained exact triangle coverage. This is retained for the broader all-character component ledger rather than being discarded or mislabeled as hair.
+- **What happens next:** use the deterministic 64-key exclusion only with a genuinely different Zeke view, pose, animation, or LOD. Do not repeat the same seated rooftop state. The accepted matte/even-brown render stays locked until new material evidence changes it.
+
+### Exact runtime and validator proof
+
+- Session ID: `zeke-hair-full-draw-20260823-page4`.
+- Session receipt: **1,136 bytes**, SHA-256 `e6c17d0aaff593c88576e964d459830a0713e01ce5f2aa5bcad1d8b034c91526`.
+- Observer: **5 frames / 2,560 entries / 85 target draws / 16 captured draws / 111 payload files / 494,966 payload bytes / 0 write failures**; capture limit reached; 28 target uploads; shader-reference proof present; guest memory untouched.
+- Four-page source census A/B: **133,348 bytes**, SHA-256 `abd2a1a49c27e1147cecae0ae2bb3d072fc70ba94a859fae0ce367caea16a061`.
+- Four-page totals: **64 captures / 60 unique exact source bindings / 4 unmatched / 0 ambiguous / 0 runtime-index rejections / 14 of 16 source records represented**.
+- Fragment-sampler census A/B: **17,804 bytes**, SHA-256 `b3c1e26c2e06b6c9791bc85b0b2d177454d43051b0e638c0d6a7872d204bbe6e`; all 16 page-four events reference at least one allowlisted texture slot.
+- Hair source: record **533752**, **184 vertices / 294 triangles**, source index SHA-256 `231100e4d154ed8a819829aa92586bc506c3a666a154d76298af8b5044a4a6ab`.
+- Page-four hair draw: **274** triangle occurrences, runtime index SHA-256 `4778cd85e70fd2b58811820d5e4a701057098569eb177fecf9ae82ccd1249b3f`; observed twice, **0** new union occurrences.
+- Hair union remains **288 / 294**; covered multiset SHA-256 `154a0bfe0b7e17e51c18219f2fd0e450bbfb70ffa0567d5bf4805c865f9ac53d`; six-gap multiset SHA-256 `2995b2531ee79b314a395356f6badc86a136b44aa23f31274b63880edd273165`.
+- Next-page exclusion A/B: **64 keys / 4,172 bytes**, SHA-256 `28aa7b2fca6c6a1126d16d4145b84993632b265a37b4850afc5908a5146012fb`.
+
+### Other record gains retained
+
+| Retail record | Page-four gain | Four-page union |
+|---:|---:|---:|
+| 533336 | +8 | 133 / 232 |
+| 533544 | +3 | 153 / 264 |
+| 533968 | +2 | 577 / 1,242 |
+| 534184 | +4 | 567 / 1,218 |
+| 535048, packs family | +1 | 171 / 302 |
+| 536072 | +30 | 780 / 1,260 |
+| 536280, head family | +8 | 208 / 404 |
+
+These rows are exact source-record topology coverage. Friendly body-part identity is stated only where an earlier strict ledger already proves it. They do not by themselves add UVs, materials, normals, rigging, or complete-model assembly.
+
+### Foreground performance, audio, and image receipts
+
+- Metrics: **71 samples**; **27.784 mean / 28.710 median FPS**, 5.770 minimum, 30.610 maximum; **419.690%** mean process CPU; **1,764,712 KiB** peak RSS; **86.662%** mean coarse GPU-busy sample. Startup and instrumentation are included, so this is reachability evidence rather than a retail baseline.
+- Audio: Deck speaker sink and RPCS3 stereo stream active at **48 kHz**; the separate pad channel was also active.
+- Foreground JPG: **138,906 bytes**, SHA-256 `895c137b3a3677005f0e2c302227bf4c657c5ffffae3391324760ca777cb5f79`.
+- Exact RPCS3 PNG: **1,695,264 bytes**, SHA-256 `0a8c0da0f1b4407a169c3e49c5819c76a02d7a966c026b8a627a1ae4cc4e22ba`.
+- The approved screenshots are stored on this public wiki and embedded with explicit public raw URLs, so the private RPCS3 wiki can show them without broken private-attachment routes.
+
+### Boundaries
+
+This run did not modify an XPP, PSARC, archive, protected retail/HD profile, or guest memory. NPUA remained immutable and offline. The emulator was stopped only after the capture sealed, and no one-shot marker remains armed. No new hair GLB or render was generated because the material union did not change; nothing visual was withheld. Complete Zeke assembly, the last six hair assignments, original normals/tangents, skeleton and skin weights, 4× maps, authored PBR, reverse packing, foreground replacement proof, and native import remain open.
 
 ## Released xpp-tool 2.37.0 — the six-face Zeke hair gap is identical across builds
 
