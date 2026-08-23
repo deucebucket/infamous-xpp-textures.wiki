@@ -1,12 +1,18 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 6:26:55 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 6:53:58 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## First exact combined-coverage Zeke hair GLB
+
+![Strict unlit Zeke hair union at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-union-strict-unlit-neg58.png)
+
+**RR — Really Readable rundown:** the approved matte hair look stays locked. The new in-progress [issue #86](https://github.com/deucebucket/infamous-xpp-textures/issues/86) bridge changes the evidence underneath it: two checksum-pinned runtime observations now produce one deterministic editable GLB with **282 / 294** triangles carrying the exact retail hair material. The **12 orange faces** are the remaining unproved material assignments, not missing geometry and not a lighting defect. Two exports are byte-identical at **179,204 bytes**, SHA-256 `e4199e6e…34879`; this 1600×1200 unlit audit is **1,206,359 bytes**, SHA-256 `fb297acd…01fe4`. Source review/merge is still pending, so this is immediate progress evidence—not a released-tool or full-hair/full-Zeke claim.
 
 ## Runtime page three — Zeke hair and head coverage move forward
 
