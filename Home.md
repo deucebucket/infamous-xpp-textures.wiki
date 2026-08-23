@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 12:41:37 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:55:02 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -18,7 +18,11 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 ![Zeke hair retail-material progress angle 145](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-angle-145.png)
 
-**Live issue #74 visual checkpoint:** the first deterministic material GLB imports as **184 vertices / 294 triangles / one UV layer / two embedded retail images**. All three 1600×1200 Blender 5.2.0 views publish before the exporter PR because visual evidence never waits. The extra angles reveal a sharp material transition hidden by the first view; coordinate convention, diagnostic position meaning, alpha/material behavior, and a real atlas seam remain candidates until isolated. This is the hair component only—not full Zeke, authored PBR, 4× texture work, or a delivery proof.
+![Corrected matte hair with the exact observed material subset and orange unobserved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-preserved-material-observed-subset.png)
+
+**12:55:02 AM CDT correction:** the earlier three views used the maintained rigid-model review renderer's historical metallic override. That made hair look shiny and discarded imported normal-map wiring. The corrected in-progress export keeps all **294** retail triangles but assigns the proved `Zeke_Hair_C/N` material only to the exact **275-triangle** runtime subset. The remaining **19 triangles** are orange diagnostic clay because this draw does not prove their material. The new matte view preserves the GLB's imported metallic `0`, roughness `1`, color, normal, and alpha graph. This is a correction of presentation and claim scope—not full Zeke or proof that the orange faces belong to another material.
+
+**Live issue #74 visual checkpoint:** the corrected deterministic material GLB imports as **184 vertices / 294 triangles / one UV layer / two embedded retail images**, partitioned into **275 material-observed + 19 material-unobserved triangles**. The corrected view publishes before the exporter PR because visual evidence never waits. This is the hair component only—not full Zeke, authored PBR, 4× texture work, or a delivery proof.
 
 ### RR — Really Readable rundown
 

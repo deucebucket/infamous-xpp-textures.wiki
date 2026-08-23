@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 12:41:37 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:55:02 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -29,6 +29,22 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## Live issue #74 correction — imported material preserved and exact triangle scope exposed
+
+Entry time: **2026-08-23, 12:55:02 AM CDT (America/Chicago)** — corrected render creation and immediate publication.
+
+![Corrected matte hair with the exact observed material subset and orange unobserved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-preserved-material-observed-subset.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the first three progress images were rendered through the decomp review tool's historical rigid-vehicle presentation, which rebuilt every imported material with metallic `0.18` and roughness `0.48`. That was the shine. The in-progress permanent renderer switch now preserves the imported GLB graph: metallic `0`, roughness `1`, exact color texture, imported normal-map link, and alpha handling.
+- **What the topology correction found:** the full retail record has **294 triangles**, but the exact shader/material event draws **275** of them. Exact triangle-multiset subtraction proves every observed triangle belongs to the full record and leaves **19** full-record triangles not observed by this material event. The exporter now writes two primitives: retail hair C/N on the 275 proved faces and orange unlit diagnostic clay on the 19 unproved faces.
+- **What the new picture means:** the hair itself is no longer falsely chrome-like, and the bright orange patches are not damage or a guessed repair. They deliberately show where this exact draw cannot authorize the hair material.
+- **What remains unknown:** the 19 faces may use another material, another pass, another state, or simply be absent from this draw. Vertex-position meaning, recovered retail normals, full character, rig, 4× textures, authored PBR, RPCS3 reverse pack, and native import remain open.
+- **What happens next:** finish both permanent issue/PR tracks, publish every corrected angle immediately, and find the material event(s) that cover the orange faces before promoting full-record material coverage.
+
+Corrected deterministic A/B GLB: **178,024 bytes**, SHA-256 `1a2a3eaa8229a2c870b99793996dd948db108397c42f83db5360f0ca018f0b68`. Corrected A/B report: SHA-256 `81e24c77402524c7d7739dfdec4d627158df99eb9b7afaaf46b515f004f3944f`. Render: **1,926,801 bytes**, SHA-256 `0ab98e0860b6540c77d367770e40abec91a63e504c2aedb3e6017835885fbe23`. The renderer fix is tracked separately in private decomp [issue #620](https://github.com/deucebucket/infamous-decomp/issues/620); the exporter remains in public [issue #74](https://github.com/deucebucket/infamous-xpp-textures/issues/74). No GLB, texture sheet, XPP, shader, index payload, or other game data is published here.
 
 ## Live issue #74 visual checkpoint — first proved-UV retail-material hair render
 
