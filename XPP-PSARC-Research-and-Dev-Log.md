@@ -50,6 +50,8 @@ Corrected deterministic A/B GLB: **178,024 bytes**, SHA-256 `1a2a3eaa8229a2c870b
 
 Entry time: **2026-08-23, 12:35:18 AM CDT (America/Chicago)** — render creation and immediate publication.
 
+**Rejected presentation retained for history:** all three images below used the rigid-vehicle metallic override. They are not the current material view and are intentionally absent from the wiki Home page. Their files remain only so this failure cannot be forgotten or repeated.
+
 ![First Zeke hair render with the proved retail UV and color material](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-first.png)
 
 ![Zeke hair retail-material progress angle 035](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-angle-035.png)

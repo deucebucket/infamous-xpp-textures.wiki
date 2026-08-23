@@ -12,12 +12,6 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 [`xpp-tool` 2.25.0](https://github.com/deucebucket/infamous-xpp-textures/pull/73), completed through [issue #72](https://github.com/deucebucket/infamous-xpp-textures/issues/72), adds the permanent `character-uv-texture-binding` command. It follows one exact source-bound draw from packed vertex rows, through both RSX shaders, to unique named XPP texture descriptors.
 
-![First Zeke hair render with the proved retail UV and color material](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-first.png)
-
-![Zeke hair retail-material progress angle 035](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-angle-035.png)
-
-![Zeke hair retail-material progress angle 145](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-angle-145.png)
-
 ![Corrected matte hair with the exact observed material subset and orange unobserved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-preserved-material-observed-subset.png)
 
 **12:55:02 AM CDT correction:** the earlier three views used the maintained rigid-model review renderer's historical metallic override. That made hair look shiny and discarded imported normal-map wiring. The corrected in-progress export keeps all **294** retail triangles but assigns the proved `Zeke_Hair_C/N` material only to the exact **275-triangle** runtime subset. The remaining **19 triangles** are orange diagnostic clay because this draw does not prove their material. The new matte view preserves the GLB's imported metallic `0`, roughness `1`, color, normal, and alpha graph. This is a correction of presentation and claim scope—not full Zeke or proof that the orange faces belong to another material.
