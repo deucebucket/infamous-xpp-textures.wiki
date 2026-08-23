@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-22, 10:20:36 PM CDT (America/Chicago)**
+Last updated: **2026-08-22, 11:05:54 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -8,7 +8,26 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
 
-## Current decoder result — packed stream 1 survives a two-record test
+## Current asset result — Zeke is multipart, but his substantial textures are self-contained
+
+[`xpp-tool` 2.23.0](https://github.com/deucebucket/infamous-xpp-textures/pull/69), completed through [issue #68](https://github.com/deucebucket/infamous-xpp-textures/issues/68), adds the permanent `character-asset-census` command. The first owned run checksum-verified every XPP in the BCUS and NPUA profiles: **5,038 packages / 3,769,944,736 bytes / 31,557 texture descriptors**.
+
+### RR — Really Readable rundown
+
+- **What happened:** both `male_base_Zeke.xpp` builds contain **31 named texture descriptors** and **16 packed geometry contracts**. The package directly references multipart names including head, jacket, hair, shoes, glasses, straps, clasps, firearm, and comic book. All **31 / 31** texture identities match uniquely across builds even though all 31 descriptor positions changed.
+- **What it means:** Zeke is not one mesh or one texture. He is a collection of object pieces and surface families. However, the full scan found no substantial Zeke texel payload hiding in another package; the only exact external reuse is an **8-byte 1×1 utility texture**. Other XPPs may still control visibility, clothing state, LOD, animation, or flavor selection.
+- **Why a full Blender character is still hard:** names, 16 anonymous packed geometry records, and 31 named texture descriptors are three separate lists. We still must prove which name owns each mesh and which material/UV binding selects each texture family. Guessing would create missing, duplicated, or mistextured pieces.
+- **What happens next:** [issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70) first ingests the existing completed-asset inventory so work is not duplicated, then carries one canonical asset manifest to two independent outputs: retail-compatible RPCS3 packs first and native-decomp imports later.
+
+The native path should ultimately be cleaner because our decomp can define a stable asset loader instead of reproducing every retail XPP/PSARC quirk. It is still the longer dependency chain because enough of the renderer and asset runtime must exist first. Native import therefore never gates the near-term RPCS3 mod path.
+
+No render was created by this payload-free census, so no image was withheld. Partial renders still publish immediately; they remain explicitly partial until every piece, orientation, UV, material, skeleton, and completeness gate passes.
+
+## Decoder result — proper similarity favors stream 1 without selecting semantics
+
+[`xpp-tool` 2.22.0](https://github.com/deucebucket/infamous-xpp-textures/pull/67), completed through [issue #66](https://github.com/deucebucket/infamous-xpp-textures/issues/66), adds a proper-rotation plus translation plus one-uniform-scale discriminator. Hair remains an effectively exact stream-1 match (**R² 0.9999999971**); the visible fragment remains strong (**R² 0.9912978824**). The command still refuses to call stream 1 a final position decoder because scale/offset family identity, UVs, materials, and rig semantics remain unproved.
+
+## Earlier decoder result — packed stream 1 survives a two-record test
 
 [`xpp-tool` 2.21.0](https://github.com/deucebucket/infamous-xpp-textures/pull/65), completed through [issue #64](https://github.com/deucebucket/infamous-xpp-textures/issues/64), adds the permanent `character-source-runtime-correlate` command. It binds an exact retail topology to a hash-pinned runtime `float32x3` array and ranks every eligible packed stream without publishing vertex values or inventing semantics.
 

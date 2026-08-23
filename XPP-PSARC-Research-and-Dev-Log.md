@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-22, 10:20:36 PM CDT (America/Chicago)**
+Last updated: **2026-08-22, 11:05:54 PM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.21.0**. It promotes packed-source/runtime affine correlation into a permanent, inventory-registered command and independently ranks packed stream 1 first for both the proved 184-vertex hair record and the exact 26-vertex visible fragment. The broader 2.19 source bridge still binds **30 / 32** captured runtime draws to unique exact byte slices from **14 / 16** retail records. The new result proves full-three-axis source variation and a stable source/runtime relationship; it does not yet select the canonical numeric formula or prove UVs, materials, bones, weights, skeleton, complete-character ownership, PBR, or reverse import.
+The current merged tooling checkpoint is `xpp-tool` **2.23.0**. It adds a permanent two-build, full-profile character/item census and proves that Zeke is multipart: both target packages contain **31 named texture descriptors** and **16 packed geometry contracts**, with package references to head, jacket, hair, shoes, glasses, straps, clasps, firearm, and comic book. A checksum-verified scan of **5,038 packages / 3,769,944,736 bytes / 31,557 descriptors** found no substantial Zeke texture payload outside the target package. Names, geometry records, and material/UV bindings remain separate evidence, so complete assembly, correct texturing, Blender completion, RPCS3 round trip, and native-decomp import all remain open.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
@@ -29,6 +29,108 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## xpp-tool 2.23.0 — permanent multipart character/item census
+
+Entry time: **2026-08-22, 11:05:54 PM CDT (America/Chicago)** — merge completion.
+
+[Issue #68](https://github.com/deucebucket/infamous-xpp-textures/issues/68) is closed **COMPLETED** through self-reviewed, merged [PR #69](https://github.com/deucebucket/infamous-xpp-textures/pull/69), merge [`e3bed3f950c3707fcbd661952866776c446b555c`](https://github.com/deucebucket/infamous-xpp-textures/commit/e3bed3f950c3707fcbd661952866776c446b555c). The feature commit is [`edb0cc4360a98313ab9a4b5762d7b046c42dd5c6`](https://github.com/deucebucket/infamous-xpp-textures/commit/edb0cc4360a98313ab9a4b5762d7b046c42dd5c6), the [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/69#issuecomment-5384128988) found no blocker, and the feature branch was pruned locally and remotely.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The new permanent `character-asset-census` command does not assume that one filename, mesh, texture sheet, or draw is a whole character. For one target in each of two builds it:
+
+1. pins both extracted-profile manifests and both ordinal OID manifests by SHA-256;
+2. rereads and verifies every declared XPP by byte count and SHA-256;
+3. binds every target texture descriptor to its manifest name;
+4. counts proved packed geometry contracts without inventing human part names;
+5. records aligned named-object references by XPP chunk type;
+6. compares exact descriptors plus substantial mip/prefix identities across both complete package corpora;
+7. maps cross-build texture identity by content and layout instead of trusting a build-local descriptor index;
+8. emits explicit false completion and delivery gates into a deterministic, payload-free report.
+
+The first owned Zeke run produced two byte-identical reports:
+
+| Evidence | Exact result |
+|---|---:|
+| BCUS profile | **2,296 packages / 1,830,450,040 bytes / 15,437 descriptors** |
+| NPUA profile | **2,742 packages / 1,939,494,696 bytes / 16,120 descriptors** |
+| Combined census | **5,038 packages / 3,769,944,736 bytes / 31,557 descriptors** |
+| Target package per build | **31 textures / 16 geometry contracts** |
+| Cross-build texture mapping | **31 / 31 unique identities; 31 / 31 reordered indices** |
+| Substantial exact sharing outside target | **0** |
+| Substantial partial mip/prefix sharing | **0** |
+| Only exact outside-target reuse | one **8-byte 1×1** gray utility descriptor in five other packages per build |
+| Final JSON | **366,682 bytes**; SHA-256 `3147038834efd92e38bdfccf3e8cf41be6172c080cbff0866ffd99cc236e3e5f` |
+
+#### What does it mean?
+
+**Proven:** Zeke is multipart. The target package contains named texture families for packs, pants, head, hair, jacket, and a combined hands/feet/collar/glasses surface, plus eye, glasses lookup-strip, offset-map, comic-book, and utility textures. Its aligned object references include names for head, jacket, hair, shoes, glasses, straps, clasps, firearm, and book. All meaningful target texel payloads are self-contained in `male_base_Zeke.xpp` in both builds.
+
+Other packages may still select clothing visibility, animation, state, flavor, or LOD. The negative corpus result says they do not carry another exact substantial copy of these Zeke texture bytes; it does not say those control relationships do not exist.
+
+**Cross-build consequence:** descriptor number is not asset identity. Every one of the 31 matching textures moved to a different descriptor index in NPUA. Content/layout identity and manifest names are the safe oracle; BCUS offsets or indices cannot be copied into the other build.
+
+#### Why is a full textured character still difficult?
+
+The package currently gives us three strong but separate ledgers:
+
+- named objects and props;
+- 16 packed geometry records;
+- 31 named texture descriptors.
+
+It does not yet give us the missing arrows between those ledgers. We still must prove which object name owns each mesh record, which material references which descriptor family, which UV region belongs to each surface, which pieces are alternate LOD/state/flavor variants, and how the skeleton/weights attach. A filename match cannot safely answer those questions. Guessing would create exactly the failures this project is avoiding: missing feet, duplicate clothing, swapped textures, wrong orientation, and a partial model mislabeled as complete.
+
+#### Why will native mods eventually be easier?
+
+RPCS3 mods must satisfy the retail game: original XPP layout, descriptor order rules, PSARC membership, loader expectations, and runtime memory behavior. A native decomp can define a stable loader for our canonical mesh/material/skeleton manifest and does not need to imitate every historical packing quirk.
+
+That makes each **native mod** cleaner once the native renderer and asset systems exist. It does not make the native decomp itself short: those engine dependencies are the longer road. The project therefore keeps two independent delivery verdicts. Retail-compatible RPCS3 round trip is the near-term goal; native-decomp import reuses the same canonical asset record later and never blocks the emulator result.
+
+#### What happens next?
+
+[Issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70) will ingest the existing authoritative completion inventory before any broad batch. The main decomp currently records **57 retail GLBs with zero export failures**, **20 finished 8K gallery renders**, and **15,437 corrected texture records**; character renders remain zero. Only an asset that passes the same identity/completeness/provenance gates may be skipped. This prevents “all assets” from becoming “redo everything we already have.”
+
+Then the first unfinished character/item batch is selected from evidence. Its canonical record will independently track complete body/pieces, orientation/alignment, UVs, materials, retail and 4× textures, skeleton/weights, state/LOD variants, Blender output, immediate progress renders, RPCS3 reverse pack, and native-decomp import.
+
+### Verification and publication boundary
+
+Verification passed **206 tests**, focused Ruff lint/format, `compileall`, CLI-help smoke, diff check, two byte-identical complete-corpus reports, real profile/package hash validation, and attribution scan. Bounds are 4,096 packages / 8 GiB per profile, 256 MiB per package, 16 MiB workspace/OID inputs, 512-row anchor windows, 20,000 detailed matches, and 2 MiB deterministic new-only output.
+
+No model, GLB, texture payload, private path, or render enters Git or this wiki. This census created no visual, so no image was withheld. Existing partial images remain published; the full-body 4K, closeups, multi-angle views, turntable, retail-versus-4× materials, and authored PBR study publish incrementally only when their real inputs exist.
+
+## xpp-tool 2.22.0 — proper similarity breaks the affine-family tie
+
+Entry time: **2026-08-22, 10:38:43 PM CDT (America/Chicago)** — merge completion.
+
+[Issue #66](https://github.com/deucebucket/infamous-xpp-textures/issues/66) is closed **COMPLETED** through self-reviewed, merged [PR #67](https://github.com/deucebucket/infamous-xpp-textures/pull/67), merge [`21104ea440542b08c1986737ac15e4fef8992954`](https://github.com/deucebucket/infamous-xpp-textures/commit/21104ea440542b08c1986737ac15e4fef8992954). The feature commit is [`5eef48b980c4059263c5851ee03e9240a0af425d`](https://github.com/deucebucket/infamous-xpp-textures/commit/5eef48b980c4059263c5851ee03e9240a0af425d), the [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/67#issuecomment-5384037212) found no blocker, and the feature branch was pruned.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The 2.21 unrestricted affine fit could stretch X, Y, and Z independently. That made several different decode formulas mathematically indistinguishable. Version 2.22 adds a narrower **proper similarity** test: one real rotation, one translation, and one positive uniform scale. It also reports a separate mirrored alternative instead of silently allowing reflection.
+
+`scale-offset-unsigned` now ranks first on both independent stream-1 pairs:
+
+| Record | Proper-similarity R² | Normalized RMSE | R² margin over next candidate |
+|---|---:|---:|---:|
+| proved 184-vertex Zeke hair | `0.9999999971` | `0.0000091454` | `0.6379963210` |
+| exact 26-vertex visible fragment | `0.9912978824` | `0.0222147720` | `0.0192858807` |
+
+#### What does it mean?
+
+One numeric family survives a physically narrower shape-preserving relationship on both records and is effectively exact on proved hair. That makes it the strongest source-position decoder candidate so far.
+
+It remains a candidate. The metric does not execute the retail decoder or prove its coordinate space, so `numeric_family_selected=false` and `position_semantic=false` stay mandatory. UVs, materials, names, skeleton/weights, complete assembly, PBR, RPCS3 injection, and native import also remain separate gates.
+
+#### What happens next?
+
+Prove the candidate against the executed decode arithmetic or an equally direct independent authority, then use separate evidence for the UV and rig streams. The permanent command retains the result; no one-off analysis becomes the final tool.
+
+Verification passed **202 tests**, exact proper/reflected synthetic cases, focused Ruff/format, `compileall`, diff check, and two byte-identical owned reports. The tool serializes metrics and rankings, not transform coefficients or source/runtime vertex rows. This arithmetic-only gate created no render and withheld no image.
 
 ## xpp-tool 2.21.0 — packed stream 1 survives a two-record runtime test
 
