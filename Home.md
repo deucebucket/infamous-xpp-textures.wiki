@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 8:53:31 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 9:24:35 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -8,13 +8,13 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
 
-## New progress render — 288/294 hair triangles now carry strict material proof
+## Released xpp-tool 2.36.0 — 288/294 hair triangles now carry strict material proof
 
 ![Strict unlit Zeke hair audit after the page-one partial-range material bridge](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-partial-material-288-strict-unlit-neg58.png)
 
-**RR — Really Readable rundown:** [issue #94](https://github.com/deucebucket/infamous-xpp-textures/issues/94) is still in progress, but its first exact render is published immediately. Page one's safe partial draw now passes strict source-range, runtime-index, UV, shader, and all-four-`Zeke_Hair_A/C/N/S` identity checks. The three-page union textures **288 / 294** retail triangles instead of 282. The approved matte/even-brown look is unchanged; only the orange unresolved audit area shrank from 12 triangles to **6**. The tool release, source review, and canonical-ledger promotion remain pending, and the six orange faces will not be guessed.
+**RR — Really Readable rundown:** [issue #94](https://github.com/deucebucket/infamous-xpp-textures/issues/94) is complete through self-reviewed, merged [PR #95](https://github.com/deucebucket/infamous-xpp-textures/pull/95). Page one's safe partial draw now passes strict source-range, runtime-index, UV, shader, and all-four-`Zeke_Hair_A/C/N/S` identity checks. The three-page union textures **288 / 294** retail triangles instead of 282. The approved matte/even-brown look is unchanged; only the orange unresolved audit area shrank from 12 triangles to **6**. Two installed-wheel exports and two pinned-epoch wheels reproduce byte-identically; all **252 tests** pass. The canonical five-component ledger now records the 288/6 receipt and this approved strict image. The last six faces remain unassigned instead of being guessed.
 
-[Read the immediate render receipt and exact boundary.](XPP-PSARC-Research-and-Dev-Log#progress-render--partial-range-hair-material-bridge-reaches-288294)
+[Read the release, render, ledger, and exact boundary.](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2360--partial-range-hair-material-bridge-reaches-288294)
 
 ## An older safe draw cuts the hair topology gap in half
 

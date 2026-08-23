@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 8:53:31 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 9:24:35 AM CDT (America/Chicago)**
 
-## Progress render — partial-range hair material bridge reaches 288/294
+## Released xpp-tool 2.36.0 — partial-range hair material bridge reaches 288/294
 
-First-output time: **2026-08-23, 8:52:25 AM CDT (America/Chicago)** — published immediately while [issue #94](https://github.com/deucebucket/infamous-xpp-textures/issues/94) remains open. Source review, release, and canonical-ledger promotion are still pending.
+First-output time: **2026-08-23, 8:52:25 AM CDT (America/Chicago)** — published immediately while [issue #94](https://github.com/deucebucket/infamous-xpp-textures/issues/94) remained open. Release-completion time: **2026-08-23, 9:24:35 AM CDT (America/Chicago)** — issue #94 is closed through self-reviewed, merged [PR #95](https://github.com/deucebucket/infamous-xpp-textures/pull/95). Source `6cc56147` merged as [`99d28b63`](https://github.com/deucebucket/infamous-xpp-textures/commit/99d28b63fda9d66551cfde97ddc1ae2b3db5ee6d); the topic branch is pruned locally and remotely.
 
 ![Strict unlit Zeke hair audit after the page-one partial-range material bridge: 288 proved triangles and 6 orange unresolved triangles](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-partial-material-288-strict-unlit-neg58.png)
 
@@ -13,16 +13,26 @@ First-output time: **2026-08-23, 8:52:25 AM CDT (America/Chicago)** — publishe
 - **What happened:** the exact page-one draw now passes the same UV, shader, runtime-index, retail-record, and named-texture checks as the earlier full-range material observations. Combining it with pages two and three textures **288 / 294** retail hair triangles. The prior strict union textured 282 and left 12 orange; this progress render leaves **6 orange triangles** in two small regions.
 - **What it means:** the approved matte, evenly brown, no-shine/no-patchiness/no-split-light appearance is preserved while material proof expands underneath it. This is a real six-face improvement, not a lighting change and not guessed texture extrapolation.
 - **Why this was safe:** the page-one capture contains 183 of 184 source vertices, but its exact runtime index list uses only vertices **0–182**. The bridge re-reads those bytes, proves every referenced vertex is inside the captured slice, and rechecks the exact `Zeke_Hair_A/C/N/S` sampler identities before admitting any face.
-- **What happens next:** finish tests and review for the permanent partial-observation path, reproduce the GLB/report, merge through the issue/PR flow, and promote the final receipt. The remaining six triangles still require a genuinely different exact draw; they stay orange until proved.
+- **What happens next:** preserve this accepted matte/even-brown baseline and capture a genuinely different compatible draw only for the remaining six triangles. Full hair ownership, component assembly, original normals/tangents, rigging, 4×/PBR, reverse packing, replacement gameplay, and native import remain separate gates.
 
-### Immediate visual receipt
+### Exact release and visual receipts
 
 - Blender **5.2.0 LTS**, 1600×1200, -58°, unlit base color, light-energy scale 0, exposure 2.0.
 - PNG: **1,187,390 bytes**, SHA-256 `6b80f816abb734ad3e2dde45225252dd28521c34b099c0142e4a024d42095cc1`.
-- Development GLB: **179,204 bytes**, SHA-256 `f11dc2be73ccba0aaad2576b76ae8e904c7302e8e44f3a6aa18c1cbc81705e3b`.
-- Development export report: SHA-256 `c6521464611f2f460eb6a01b711367b0ac5da347654ea6b5fee13269ea82dae2`.
+- Installed-wheel GLB A/B: **179,204 bytes**, SHA-256 `f11dc2be73ccba0aaad2576b76ae8e904c7302e8e44f3a6aa18c1cbc81705e3b`.
+- Installed-wheel export report A/B: **5,430 bytes**, SHA-256 `87a41528677928bb555217b6c21916dfef65ea85f81eabbbae91433a357034eb`.
+- Installed-wheel union report A/B: **5,283 bytes**, SHA-256 `3f90252ab92980500ceea34dca3f5a9a486adb874109079aea233509a5dae825`.
 - Strict union: page one **276**, page two adds **11**, page three adds **1**; final **288 proved / 6 unresolved / 294 retail**.
-- Boundary: this is an in-progress visual receipt, not yet the released tool identity or canonical ledger. It does not prove complete hair/Zeke, retail normals/tangents, rigging, 4× textures, authored PBR, RPCS3 mod round trip, or native import.
+- Verification: **252 tests**, changed-file Ruff format/check, Python compilation, diff validation, deterministic real-data A/B, dishonest/mapped-range/authority rejection, bounds, and atomic no-overwrite behavior.
+- Reproducible wheel: two pinned-epoch builds are byte-identical at **238,586 bytes**, SHA-256 `10096f105406b83260591b12d1b60ecda63ce1196f7f06d78671c92a761463d7`; a fresh isolated environment installed 2.36.0 and exposed the eight-value partial-observation contract.
+
+### Canonical-ledger promotion and history boundary
+
+The current five-component Zeke ledger reproduces twice at **30,923 bytes**, SHA-256 `e61a78fbdc80cecaa97984cbc0cca3bd9a53df075134b0afbd7b5bba79a9553c`. It records **5 components / 5 current material observations / 6 published render receipts / 1 accepted-baseline component**, with hair at **288 proved / 6 unresolved**. This strict image is now an accepted visual baseline alongside the earlier clean matte preview.
+
+The older 2.34 ledger remains the immutable authority for the three exact hair pass signatures and its then-current 282/12 union. It was not relabeled as 288/6 because that pass census predates the partial-range draw. History is preserved without attaching an old union hash to a newer result.
+
+Boundary: this is a released strict hair-component receipt, not complete hair or Zeke. It does not prove the final six material assignments, retail normals/tangents, rigging, 4× textures, authored PBR, RPCS3 mod round trip, or native import.
 
 ## Partial-range hair draw proves a 288/294 topology union
 
