@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest render: exact Zeke packs-family preview](XPP-PSARC-Research-and-Dev-Log#live-issue-80--exact-zeke-packs-family-component)
 - [Newest render: substantial Zeke jacket-and-arms preview](XPP-PSARC-Research-and-Dev-Log#live-issue-80--substantial-jacket-and-arms-component)
 - [Newest render: exact Zeke head-family preview](XPP-PSARC-Research-and-Dev-Log#live-issue-80--first-exact-zeke-head-family-render)
 - [Active next-component issue #80](https://github.com/deucebucket/infamous-xpp-textures/issues/80)

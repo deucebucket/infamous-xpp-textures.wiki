@@ -1,12 +1,18 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 4:33:43 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:35:09 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Live issue #80 — Zeke's packs resolve into a textured pouch assembly
+
+![Unlit preview of Zeke packs-family record 535048 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-packs-record-535048-unlit-preview-neg58.png)
+
+**RR — Really Readable rundown:** record **535048** is now an exact editable **286-vertex / 302-triangle** component using `Zeke_Packs_N/A/S/C`. The image reads as a linked utility-pouch or pack assembly rather than random scraps. Runtime evidence proves the material on **167 triangles**; preview mode extrapolates it onto the other **135**, so placement and complete material coverage are still open. The image was published immediately at **2026-08-23, 4:35:09 AM CDT**. It is one accessory component, not a complete belt/loadout, 4×/PBR asset, rigged object, or game-ready mod.
 
 ## Live issue #80 — a substantial jacket-and-arms component appears
 
