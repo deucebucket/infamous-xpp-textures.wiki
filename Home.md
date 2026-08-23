@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 5:27:16 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 5:31:18 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 

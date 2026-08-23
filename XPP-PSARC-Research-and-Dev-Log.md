@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 5:27:16 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 5:31:18 AM CDT (America/Chicago)**
 
 ## xpp-tool 2.30.0 — canonical Zeke component ledger
 
@@ -31,6 +31,10 @@ The other four ledger image receipts are publication evidence only: jacket detai
 - Verification: **4 focused / 230 full tests**, changed-file Ruff/format, Python compilation, deterministic input-order reversal, hash-drift/conflict/family/coverage/unknown-render rejection, and occupied-output preservation.
 
 The tool accepts at most 256 material observations, 128 components, and 256 render receipts; every input is a regular non-symlink file with an exact SHA-256 pin. Material reports are capped at 1 MiB, the visual manifest at 256 KiB, and output at 1 MiB. It serializes only bounded names, counts, flags, and hashes—no model, texture, shader, game payload, or private path bytes.
+
+### Setup-only negative evidence
+
+The first owned invocation intentionally carried the wrong visual-receipt SHA-256 pin. The command rejected it before writing an output, then the exact computed pin produced the three accepted deterministic runs. The environment's virtual environment also lacked the optional `python -m build` frontend; that setup route produced no wheel. The maintained `pip wheel --no-deps --no-build-isolation` path then produced the exact verified 2.30.0 wheel above. Neither setup result contributes character/material evidence, but both are retained here so the same invocation mistakes are not repeated.
 
 ## Current conclusion
 
