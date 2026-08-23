@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 01:19:15 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 01:34:13 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -8,17 +8,28 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
 
-## Current material result — the first Zeke hair UV-to-texture chain is proved
+## Current material result — shine isolated; the real texture seam remains
 
 [`xpp-tool` 2.26.0](https://github.com/deucebucket/infamous-xpp-textures/pull/75), completed through [issue #74](https://github.com/deucebucket/infamous-xpp-textures/issues/74), adds the permanent `character-material-export` command on top of the 2.25 lineage. It writes deterministic strict and clean-preview GLBs while preserving the exact material-coverage boundary.
 
-![Current matte full-record Zeke hair preview](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-preview.png)
+![Unlit Zeke hair base-color diagnostic at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-unlit-basecolor-angle-neg58.png)
 
-![Matte full-record angle 035 showing unresolved patch boundaries](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-angle-035.png)
+![Unlit Zeke hair base-color diagnostic at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-unlit-basecolor-angle-035.png)
 
-![Matte full-record angle 145 showing unresolved patch boundaries](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-angle-145.png)
+![Unlit Zeke hair base-color diagnostic at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-unlit-basecolor-angle-145.png)
 
-**Current visual:** these keep the imported rough, nonmetallic color/normal material on the full 294-triangle record. They are useful clean previews, but explicitly **provisional on 19 faces**: the exact runtime event proves the material on 275 triangles and the exporter extrapolates it across the remaining 19 for presentation. The new side angles expose black/gray patch boundaries, so they are negative material-completeness evidence rather than beauty shots. The separate orange audit view remains in the devlog.
+**Current visual:** these are deliberately unlit base-color diagnostics. They keep the
+imported color texture and exact UV graph while bypassing lights, generated normals,
+the normal map, alpha, metallic, roughness, and specular response. The ugly white shine
+and half-light split disappear, proving those parts came from review presentation. The
+hard seam and mismatched strand directions survive, proving UV/material coverage is a
+separate defect. They remain **provisional on 19 faces**: one runtime event proves the
+material on 275 of 294 triangles and preview mode extrapolates the other 19.
+
+**RR — Really Readable rundown:** we fixed what the lamp was doing to the evidence;
+we did not fix the hair yet. This is still one partial hair component, not Zeke's whole
+hair set, whole character, authored PBR, 4× textures, or a mod-ready asset. The older
+lit views remain as historical receipts but are no longer showcased.
 
 **12:55:02 AM CDT audit correction:** the earlier three views used the maintained rigid-model review renderer's historical metallic override. That made hair look shiny and discarded imported normal-map wiring. The strict audit export keeps all **294** retail triangles but assigns the proved `Zeke_Hair_C/N` material only to the exact **275-triangle** runtime subset. Its remaining **19 triangles** are orange diagnostic clay because this draw does not prove their material. The current preview above preserves the same imported graph but intentionally extrapolates it for readability.
 

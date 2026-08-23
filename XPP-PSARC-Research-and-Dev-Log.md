@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 01:19:15 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 01:34:13 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -30,15 +30,61 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
 
-## xpp-tool 2.26.0 merged — matte multi-angle audit exposes the real remaining defect
+## Unlit base-color diagnostic — shine removed, UV/material seam retained
+
+Entry time: **2026-08-23, 01:34:13 AM CDT (America/Chicago)** — final-code
+three-angle render and immediate publication.
+
+Private decomp [issue #622](https://github.com/deucebucket/infamous-decomp/issues/622)
+tracks the permanent renderer mode and [PR #623](https://github.com/deucebucket/infamous-decomp/pull/623)
+is the review/CI path. The image result is published now rather than waiting for that
+source PR to merge.
+
+![Unlit Zeke hair base-color diagnostic at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-unlit-basecolor-angle-neg58.png)
+
+![Unlit Zeke hair base-color diagnostic at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-unlit-basecolor-angle-035.png)
+
+![Unlit Zeke hair base-color diagnostic at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-unlit-basecolor-angle-145.png)
+
+### RR — Really Readable rundown
+
+- **What changed:** the permanent diagnostic keeps the imported Base Color source
+  and exact UV graph, then routes only that color through an emission shader. Studio
+  lights, generated normals, the normal texture, alpha, metallic, roughness, and
+  specular response cannot affect the hair.
+- **What the pictures prove:** the white shine and broad half-light split disappear
+  at all three angles. Those defects came from lighting/normal/material response in
+  the review setup, not from retail base color.
+- **What is still actually wrong:** the hard seam and conflicting strand directions
+  remain while unlit. That defect lives in the surviving base-color/UV/material
+  assignment. One proved draw covers 275 triangles; the other 19 faces are still
+  presentation-only extrapolation.
+- **Why this is not a beauty or PBR render:** unlit mode intentionally throws away
+  light response to answer one diagnostic question. It is not the final hair shader,
+  authored PBR, 4× texture work, full hair assembly, full Zeke, or an emulator mod.
+- **What happens next:** locate the additional material/pass/state evidence for the
+  19 faces and check whether other Zeke hair records participate. Once coverage and
+  UV assignment are proved, return to a calibrated lit/PBR review.
+
+Final-code PNG receipts: -58° **1,164,524 bytes**, SHA-256
+`4771de26fd4aceb2a4ca56ac648a4d1e31d87e8d38c42a470f45046b237b024d`;
+35° **1,247,772 bytes**, SHA-256
+`3285d202b2d1e6fd822a1e5553ce5b8b60053b4d70cb2655c489231a4fe2d70a`;
+145° **1,226,872 bytes**, SHA-256
+`a725d464e6dbe74c3b03998805287f1a8dbc028845fb44131ac9a5c690133466`.
+Blender 5.2.0 rendered 1600×1200 with light energy 0 and exposure 2. A repeated
+-58° invocation refused the occupied output, exited 1 with Blender
+`--python-exit-code 1`, and left the original hash unchanged.
+
+## xpp-tool 2.26.0 merged — superseded lit multi-angle audit exposed the defect
 
 Entry time: **2026-08-23, 01:19:15 AM CDT (America/Chicago)** — merge completion and immediate multi-angle publication.
 
 [Issue #74](https://github.com/deucebucket/infamous-xpp-textures/issues/74) is closed **COMPLETED** through self-reviewed, merged [PR #75](https://github.com/deucebucket/infamous-xpp-textures/pull/75), source [`2dc3306401683909b96edf929591977662a5ef87`](https://github.com/deucebucket/infamous-xpp-textures/commit/2dc3306401683909b96edf929591977662a5ef87), merge [`0d878c0f1afd64b1464c17a9b3b9b56a8cc605fc`](https://github.com/deucebucket/infamous-xpp-textures/commit/0d878c0f1afd64b1464c17a9b3b9b56a8cc605fc). The branch is pruned locally and remotely.
 
-![Matte full-record Zeke hair angle 035](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-angle-035.png)
-
-![Matte full-record Zeke hair angle 145](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-angle-145.png)
+The two lit images from this checkpoint remain in wiki Git history and by exact
+receipt below. They are no longer embedded because the later unlit A/B proved that
+their uneven brightness was confounded by lighting and generated-normal response.
 
 ### RR — Really Readable rundown
 
@@ -56,7 +102,8 @@ Verification: changed-file Ruff passes, `compileall` passes, **219 tests pass**,
 
 Entry time: **2026-08-23, 01:01:12 AM CDT (America/Chicago)** — preview render creation and immediate publication.
 
-![Current matte full-record Zeke hair preview](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-preview.png)
+The lit preview remains in wiki Git history but is no longer embedded; the current
+unlit trio above is the honest material/UV diagnostic.
 
 ### RR — Really Readable rundown
 
