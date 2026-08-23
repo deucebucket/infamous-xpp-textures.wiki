@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 4:35:09 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:36:42 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -18,7 +18,11 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 ![Unlit preview of Zeke jacket-family record 534628 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-record-534628-unlit-preview-neg58.png)
 
-**RR — Really Readable rundown:** this is no longer a tiny jacket detail. Exact record **534628** has **661 vertices / 1002 triangles** and visibly carries the jacket torso, lapels, star patch, sleeves, and hand-end geometry. The exact runtime draw proves `Zeke_Jacket_N/A/S/C` on **492 triangles**; this clean preview extrapolates it over **510** still-unobserved triangles, so the picture is an assembly clue rather than final material-completeness proof. It was published immediately at **2026-08-23, 4:33:43 AM CDT**. More angles, strict coverage, placement, missing adjoining pieces, rigging, 4×/PBR, and mod round trip remain open.
+![Unlit preview of Zeke jacket-family record 534628 at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-record-534628-unlit-preview-035.png)
+
+![Unlit preview of Zeke jacket-family record 534628 at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-record-534628-unlit-preview-145.png)
+
+**RR — Really Readable rundown:** this is no longer a tiny jacket detail. Exact record **534628** has **661 vertices / 1002 triangles** and visibly carries the jacket torso, lapels, star patch, sleeves, elbow patches, and hand-end geometry. The exact runtime draw proves `Zeke_Jacket_N/A/S/C` on **492 triangles**; these clean previews extrapolate it over **510** still-unobserved triangles, so the pictures are assembly clues rather than final material-completeness proof. The first view published at **2026-08-23, 4:33:43 AM CDT**; 35° and 145° followed at **4:36:36 AM** and **4:36:42 AM**. Strict coverage, placement, missing adjoining pieces, rigging, 4×/PBR, and mod round trip remain open.
 
 ## Live issue #80 — the first exact Zeke head-family render
 
