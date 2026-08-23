@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 4:30:27 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:32:26 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -36,6 +36,10 @@ Entry time: **2026-08-23, 4:30:27 AM CDT (America/Chicago)** — render creation
 
 ![Unlit preview of Zeke head-family record 536280 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-record-536280-unlit-preview-neg58.png)
 
+![Unlit preview of Zeke head-family record 536280 at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-record-536280-unlit-preview-035.png)
+
+![Unlit preview of Zeke head-family record 536280 at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-record-536280-unlit-preview-145.png)
+
 ### RR — Really Readable rundown
 
 - **What happened:** the existing permanent lineage and material exporters accepted page-two event 11 / source record **536280**. The exact record has **277 vertices / 404 triangles**, shader-proved half3 UV input 9 at byte 4, fragment `TEX0`, and four uniquely named `Zeke_Head_N/A/S/C` retail images.
@@ -44,7 +48,7 @@ Entry time: **2026-08-23, 4:30:27 AM CDT (America/Chicago)** — render creation
 - **What remains open:** a `Zeke_Head` texture family does not prove this record alone is the complete head. Other face/eye/mouth/hair/accessory passes, exact assembly placement, seams, normals, authored 4×/PBR, bones, rigging, RPCS3 reverse packing, and native import remain separate gates.
 - **What happens next:** publish the other useful angles, retain a strict observed/unobserved audit view, then render the separately proved jacket and packs records without delaying any valid frame.
 
-Exact image receipt: **1,156,041 bytes**, SHA-256 `7b1f9809852cd57f7637338b5a3b6c14c6982e776a35c39cb927866210f44a14`; 1600×1200; Blender 5.2.0; accepted `--unlit-base-color --light-energy-scale 0 --exposure 2` route. The deterministic preview GLB A/B pair is SHA-256 `75cc5672d5338a47b9d70aadcd4071742d07e567d9da4fcd763a4c9b754d4040`; its payload-free receipt A/B pair is `e5d13dab42bdf9020138b249b0f6835c7b1928fdf209c0137114827af4fba5ab`. The raw GLB and retail images remain private/operator-owned outside Git.
+Exact image receipts: -58° **1,156,041 bytes**, SHA-256 `7b1f9809852cd57f7637338b5a3b6c14c6982e776a35c39cb927866210f44a14`; 35° **1,075,189 bytes**, `b0824cf8b3e1ee0b8b442248ed633b572355a279d858aa4f3caa83cb4a15e566`; 145° **1,129,228 bytes**, `9681d51bf708033bfb4a9ad29cb90f3ebc1da2ad9809a4657dbb81664f82d0a0`. All are 1600×1200, Blender 5.2.0, accepted `--unlit-base-color --light-energy-scale 0 --exposure 2` route. The deterministic preview GLB A/B pair is SHA-256 `75cc5672d5338a47b9d70aadcd4071742d07e567d9da4fcd763a4c9b754d4040`; its payload-free receipt A/B pair is `e5d13dab42bdf9020138b249b0f6835c7b1928fdf209c0137114827af4fba5ab`. The raw GLB and retail images remain private/operator-owned outside Git.
 
 ## xpp-tool 2.28.0 — complete four-map jacket-family export and first renders
 

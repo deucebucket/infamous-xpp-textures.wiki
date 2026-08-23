@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 4:30:27 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:32:26 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -12,7 +12,11 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 ![Unlit preview of Zeke head-family record 536280 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-record-536280-unlit-preview-neg58.png)
 
-**RR — Really Readable rundown:** this is the first exact source-to-UV-to-`Zeke_Head` render. Record **536280** contains **277 vertices / 404 triangles** and samples the exact retail `N/A/S/C` family. The recognizable face, hairline, neck, and skin coloring are real progress. The clean view is still a preview: the runtime draw proves this material on **174 triangles** and extrapolates it over the other **230** for inspection. It is not a complete head, corrected seam, rig, 4×/PBR result, or mod round trip. The image was published immediately at **2026-08-23, 4:30:27 AM CDT**; additional angles and the strict split follow without holding this one back.
+![Unlit preview of Zeke head-family record 536280 at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-record-536280-unlit-preview-035.png)
+
+![Unlit preview of Zeke head-family record 536280 at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-record-536280-unlit-preview-145.png)
+
+**RR — Really Readable rundown:** this is the first exact source-to-UV-to-`Zeke_Head` render. Record **536280** contains **277 vertices / 404 triangles** and samples the exact retail `N/A/S/C` family. The recognizable face, hairline, neck, and skin coloring are real progress. The clean views are still previews: the runtime draw proves this material on **174 triangles** and extrapolates it over the other **230** for inspection. The side/rear angles also make the missing passes and large open regions impossible to hide. It is not a complete head, corrected seam, rig, 4×/PBR result, or mod round trip. The first view was published immediately at **2026-08-23, 4:30:27 AM CDT**; 35° and 145° followed at **4:32:20 AM** and **4:32:26 AM**.
 
 ## Current material result — the second exact Zeke component carries all four shader maps
 
