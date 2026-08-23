@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 12:35:18 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:41:37 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -14,7 +14,11 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 ![First Zeke hair render with the proved retail UV and color material](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-first.png)
 
-**Live issue #74 visual checkpoint:** the first deterministic material GLB imports as **184 vertices / 294 triangles / one UV layer / two embedded retail images**. This 1600×1200 Blender 5.2.0 render publishes before the exporter PR because visual evidence never waits. It is the hair component only, with a still-unproved position semantic and generated inspection normals—not full Zeke, authored PBR, 4× texture work, or a delivery proof.
+![Zeke hair retail-material progress angle 035](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-angle-035.png)
+
+![Zeke hair retail-material progress angle 145](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-retail-material-angle-145.png)
+
+**Live issue #74 visual checkpoint:** the first deterministic material GLB imports as **184 vertices / 294 triangles / one UV layer / two embedded retail images**. All three 1600×1200 Blender 5.2.0 views publish before the exporter PR because visual evidence never waits. The extra angles reveal a sharp material transition hidden by the first view; coordinate convention, diagnostic position meaning, alpha/material behavior, and a real atlas seam remain candidates until isolated. This is the hair component only—not full Zeke, authored PBR, 4× texture work, or a delivery proof.
 
 ### RR — Really Readable rundown
 
