@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 4:38:24 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:44:23 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -60,6 +60,8 @@ Entry time: **2026-08-23, 4:33:43 AM CDT (America/Chicago)** — render creation
 
 ![Unlit preview of Zeke jacket-family record 534628 at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-record-534628-unlit-preview-145.png)
 
+![Strict unlit material audit for Zeke jacket-family record 534628](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-record-534628-strict-unlit-neg58.png)
+
 ### RR — Really Readable rundown
 
 - **What happened:** page-two event 3 binds source record **534628** to shader UV input 9 / `TEX0` and the exact `Zeke_Jacket_N/A/S/C` family. The full source record is **661 vertices / 1002 triangles**.
@@ -69,6 +71,8 @@ Entry time: **2026-08-23, 4:33:43 AM CDT (America/Chicago)** — render creation
 - **What happens next:** publish additional angle checks, retain the strict material partition, and continue to the independently proved packs component without withholding any valid view.
 
 Exact image receipts: -58° **1,244,005 bytes**, SHA-256 `1db53a3d713c3c1286f6c4fb1dd53000dc1763f0f444c7a8eb9430c2300c8a0d`; 35° **1,177,210 bytes**, `5a59340fcc23aa72de763193ae9ae59515244d4b11af90efb607c46a4ee6c580`; 145° **1,126,462 bytes**, `3ad7432538961d5e76927d09cf03a99a08d6ef090edaeb4e8dcdf401996af504`. All are 1600×1200, Blender 5.2.0, accepted unlit route. Deterministic preview GLB A/B is SHA-256 `68e5cf9eff063ee597976a714a726564c545d0ec5cce4cab8993922edfd35ee8`; receipt A/B is `7ee821e432196f9dc51b82182dde75aedfa9dbee62000dffa37378229683fdf7`. Strict GLB A/B is `78dd2b52ac0d6e5a40732b990e057d4c89f3b0202388a565d16d8ef15bf0cb3f`; strict receipt A/B is `dd51c1b0bb49c6d303c50c03ae388e40b79c85f54ebb8c19fba69326bee63426`. Raw GLBs and retail images remain private/operator-owned outside Git.
+
+The strict unlit image is **1,227,606 bytes**, SHA-256 `cfc44e17f58d2322911b61375c146a98904da4b3ad163fe5d0879c237abc4d3d`. It was created by the in-progress permanent mixed-material repair tracked in private decomp issue #624. Exact textured-versus-orange partition is visual audit evidence only; it does not make unobserved triangles invalid or prove their eventual material.
 
 ## Live issue #80 — first exact Zeke head-family render
 
