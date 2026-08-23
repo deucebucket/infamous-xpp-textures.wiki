@@ -1,12 +1,22 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 11:52:08 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:08:08 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Immediate progress render — Zeke head reaches 212/404
+
+![Strict five-page Zeke head material audit with 212 proved and 192 unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-material-212-strict-unlit-neg58.png)
+
+**RR — Really Readable rundown:** this is Zeke's separate head/skin component, rendered the moment its new five-page union became available. The face, eyebrow, and scalp pixels are exact retail `Zeke_Head_C/N` evidence on **212 of 404** triangles. The peach region is the other **192** complete mesh faces whose material assignment is not proved yet; it is not missing geometry. Hair, eyes, teeth, glasses, clothing, and body are separate components and are not being hidden inside this image.
+
+The permanent exporter exposed a real four-map-anchor validation bug and now passes the exact data twice on the open [issue #102](https://github.com/deucebucket/infamous-xpp-textures/issues/102) branch. The repair is not released or merged yet. This image is published immediately as progress evidence and will stay labeled that way until the normal review/PR flow completes.
+
+[Read the exact five-page gains, asset hashes, limitation boundary, and repair status.](XPP-PSARC-Research-and-Dev-Log#immediate-progress-render--five-page-zeke-head-union-reaches-212404)
 
 ## Released xpp-tool 2.39.0 — opening animation advances Zeke hair to 290/294
 

@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest progress render: Zeke head 212/404](XPP-PSARC-Research-and-Dev-Log#immediate-progress-render--five-page-zeke-head-union-reaches-212404)
 - [Newest release/render: 290/294 strict Zeke hair](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2390--opening-animation-advances-zeke-hair-to-290294)
 - [Merged compatible-pass PR #101](https://github.com/deucebucket/infamous-xpp-textures/pull/101)
 - [Completed compatible-pass issue #100](https://github.com/deucebucket/infamous-xpp-textures/issues/100)
