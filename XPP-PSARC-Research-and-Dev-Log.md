@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 6:53:58 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 7:12:16 AM CDT (America/Chicago)**
 
 ## First exact repeated-draw hair-union GLB and strict render
 
-Entry time: **2026-08-23, 6:53:58 AM CDT (America/Chicago)** — the first real output from in-progress [issue #86](https://github.com/deucebucket/infamous-xpp-textures/issues/86), under parent [issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37). Source review and merge remain pending; the image is published immediately rather than waiting for the release.
+First-output time: **2026-08-23, 6:53:58 AM CDT (America/Chicago)** — the image was published immediately rather than waiting for source release. Release-completion time: **2026-08-23, 7:12:16 AM CDT (America/Chicago)** — [issue #86](https://github.com/deucebucket/infamous-xpp-textures/issues/86), under parent [issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37), is complete through merged [PR #87](https://github.com/deucebucket/infamous-xpp-textures/pull/87).
 
 ![Strict unlit Zeke hair union at -58 degrees: 282 proved triangles and 12 orange unresolved triangles](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-union-strict-unlit-neg58.png)
 
@@ -13,7 +13,7 @@ Entry time: **2026-08-23, 6:53:58 AM CDT (America/Chicago)** — the first real 
 - **What happened:** the old coverage tool could prove that page two plus page three cover more hair faces, but it emitted only counts and hashes. The new permanent bridge revalidates both strict observations, rebuilds their exact retail-ordered triangle union privately, and exports one editable GLB using the existing proved positions, UVs, and retail `Zeke_Hair_C/N` images.
 - **What it means:** this file now textures **282 / 294** retail hair triangles instead of only 275. The twelve peach/orange faces are the only remaining material-unproved faces in this record. The approved matte brown appearance is unchanged; this strict audit is separate from—and does not replace—the clean accepted baseline.
 - **Why the orange pieces remain:** seeing a face in the retail mesh is not proof that this exact hair material belongs on it. The tool refuses to paint those twelve faces by guesswork. A later compatible runtime draw must provide their own exact triangle evidence.
-- **What happens next:** complete source review, tests, PR/merge, and permanent operator documentation; then use a genuinely different pose/state/occlusion capture to close the remaining twelve faces. This still does not prove complete hair, a full head/body, feet, original normals/tangents, bones/weights, 4× textures, authored PBR, RPCS3 repacking, or native import.
+- **What happens next:** keep this exact 282-face GLB and use a genuinely different pose/state/occlusion capture to close the remaining twelve faces. Do not repeat already-finished export work. This still does not prove complete hair, a full head/body, feet, original normals/tangents, bones/weights, 4× textures, authored PBR, RPCS3 repacking, or native import.
 
 ### Exact first output
 
@@ -23,7 +23,9 @@ Entry time: **2026-08-23, 6:53:58 AM CDT (America/Chicago)** — the first real 
 - Blender: **5.2.0 LTS**, 1600×1200, -58°, unlit base color, studio-light scale 0, exposure 2.0.
 - PNG: **1,206,359 bytes**, SHA-256 `fb297acd2c725e57d8e2e0c59c99985d024a25daf59296e10d22392c20401fe4`.
 - Transform receipt: **1,763 bytes**, SHA-256 `13012e4966ebda28aeb50249c7861930150eeae9a212361b9034fd3852af543f` (retained locally; it contains no new visual claim).
-- Current source verification: **239 tests pass**, including deterministic union-index recovery, strict exporter reconciliation, exact anchor selection, bounds, malformed/ambiguous evidence rejection, component-ledger admission, CLI wiring, and atomic no-overwrite publication.
+- Final source verification: **240 tests pass**, including deterministic union-index recovery, strict exporter reconciliation, exact anchor selection, declared texture suffix/name identity, bounds, malformed/ambiguous evidence rejection, component-ledger admission, CLI wiring, and atomic no-overwrite publication.
+- Source flow: feature `18012dbf` → self-reviewed [PR #87](https://github.com/deucebucket/infamous-xpp-textures/pull/87#issuecomment-5385927407) → merge [`8c0e369a`](https://github.com/deucebucket/infamous-xpp-textures/commit/8c0e369a185cd778ff3f69edb8f938c1dcf6c141); issue #86 closed and topic branch pruned.
+- Reproducible build: two pinned-epoch **219,696-byte** wheels, SHA-256 `f1bc08008d652fe73cbb4e86ab70b20658ff692947bea103139a786b1ae4fa1c`; a fresh isolated install exposed the command and reported version 2.32.0.
 
 The first Blender invocation used a relative script path that the Flatpak sandbox resolved under `/app/blender`; it failed before import and produced no output. Repeating with the maintained absolute script path completed normally. That setup error is not model evidence and is recorded only so it is not repeated.
 
