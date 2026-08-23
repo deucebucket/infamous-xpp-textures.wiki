@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 1:08:00 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -11,6 +11,8 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 ## Live progress — five exact Zeke components now share one editable GLB
 
 ![Five exact page-two Zeke components with proved retail base color and peach unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-neg58.png)
+
+![Reverse angle of the same five-component strict assembly](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-035.png)
 
 **RR — Really Readable rundown:** this is the first strict relative assembly of the current hair, jacket, packs, head, and small jacket-detail records. The pieces visibly meet in one recognizable Zeke pose because the in-progress permanent assembler reverses only the recenter translation recorded by each checksum-pinned material export. The brown hair and dark clothing are material-proved faces. The peach faces—including the two tiny hair spots the user identified—are present mesh faces whose material assignment is still unproved; they are deliberately obvious instead of silently borrowing skin or clothing.
 
