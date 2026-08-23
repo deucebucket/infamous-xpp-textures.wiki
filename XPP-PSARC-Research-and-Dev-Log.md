@@ -1,6 +1,28 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 8:25:25 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 8:53:31 AM CDT (America/Chicago)**
+
+## Progress render — partial-range hair material bridge reaches 288/294
+
+First-output time: **2026-08-23, 8:52:25 AM CDT (America/Chicago)** — published immediately while [issue #94](https://github.com/deucebucket/infamous-xpp-textures/issues/94) remains open. Source review, release, and canonical-ledger promotion are still pending.
+
+![Strict unlit Zeke hair audit after the page-one partial-range material bridge: 288 proved triangles and 6 orange unresolved triangles](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-partial-material-288-strict-unlit-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the exact page-one draw now passes the same UV, shader, runtime-index, retail-record, and named-texture checks as the earlier full-range material observations. Combining it with pages two and three textures **288 / 294** retail hair triangles. The prior strict union textured 282 and left 12 orange; this progress render leaves **6 orange triangles** in two small regions.
+- **What it means:** the approved matte, evenly brown, no-shine/no-patchiness/no-split-light appearance is preserved while material proof expands underneath it. This is a real six-face improvement, not a lighting change and not guessed texture extrapolation.
+- **Why this was safe:** the page-one capture contains 183 of 184 source vertices, but its exact runtime index list uses only vertices **0–182**. The bridge re-reads those bytes, proves every referenced vertex is inside the captured slice, and rechecks the exact `Zeke_Hair_A/C/N/S` sampler identities before admitting any face.
+- **What happens next:** finish tests and review for the permanent partial-observation path, reproduce the GLB/report, merge through the issue/PR flow, and promote the final receipt. The remaining six triangles still require a genuinely different exact draw; they stay orange until proved.
+
+### Immediate visual receipt
+
+- Blender **5.2.0 LTS**, 1600×1200, -58°, unlit base color, light-energy scale 0, exposure 2.0.
+- PNG: **1,187,390 bytes**, SHA-256 `6b80f816abb734ad3e2dde45225252dd28521c34b099c0142e4a024d42095cc1`.
+- Development GLB: **179,204 bytes**, SHA-256 `f11dc2be73ccba0aaad2576b76ae8e904c7302e8e44f3a6aa18c1cbc81705e3b`.
+- Development export report: SHA-256 `c6521464611f2f460eb6a01b711367b0ac5da347654ea6b5fee13269ea82dae2`.
+- Strict union: page one **276**, page two adds **11**, page three adds **1**; final **288 proved / 6 unresolved / 294 retail**.
+- Boundary: this is an in-progress visual receipt, not yet the released tool identity or canonical ledger. It does not prove complete hair/Zeke, retail normals/tangents, rigging, 4× textures, authored PBR, RPCS3 mod round trip, or native import.
 
 ## Partial-range hair draw proves a 288/294 topology union
 
