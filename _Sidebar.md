@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: paged Zeke diagnostic](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2170-validates-page-two-and-a-32-draw-overlay)
+- [Paged validation issue #56](https://github.com/deucebucket/infamous-xpp-textures/issues/56)
+- [Merged paged tooling PR #57](https://github.com/deucebucket/infamous-xpp-textures/pull/57)
 - [Latest: xpp-tool 2.16 screenshot-space replay](XPP-PSARC-Research-and-Dev-Log#2026-08-22--xpp-tool-2160-screenshot-space-replay-aligns-all-16-v3-draws)
 - [Completed screen-space replay issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54)
 - [Merged screen-space replay PR #55](https://github.com/deucebucket/infamous-xpp-textures/pull/55)

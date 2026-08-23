@@ -6,6 +6,25 @@ This wiki is the evidence-first development log for `deucebucket/infamous-xpp-te
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
+## Current paged diagnostic — a second seated-Zeke pose validates, but it is not missing feet
+
+[`xpp-tool` 2.17.0](https://github.com/deucebucket/infamous-xpp-textures/pull/57) and completed [issue #56](https://github.com/deucebucket/infamous-xpp-textures/issues/56) page beyond the first 16 screenshot-linked draws. The real foreground run excluded the exact page-one keys, captured the next 16 keys, and validated the v4 bundle and two-page chain twice byte-for-byte.
+
+![Foreground rooftop proof with seated Zeke visible](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-page2-foreground-zeke.png)
+
+![Page-two screenshot-space replay](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-page2-screen-space-seated-cluster.png)
+
+![Checked page-one plus page-two overlay](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-pages1-2-screen-space-overlay.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** page two captured **16 new keys**, **6,288 selected vertices**, and **4,273 triangles** after excluding the exact 16 page-one keys. The checked two-page export contains **32 unique keys**, **12,600 selected vertices**, and **8,534 triangles**.
+- **What it means:** page two visibly reconstructs seated Zeke again at a slightly different animation/material state. Overlaying both pages fills more of the head and body silhouette, but it also overlays two moments in time. This is better evidence about the draw set, not one clean editable character.
+- **Why pulling a character is hard:** the GPU does not receive one convenient “Zeke model.” It receives separate per-frame draws for clothing, skin, hands, props, and other passes after animation and transforms. A changed shader, texture set, pose, visibility decision, or pass creates a different capture key even when the same body area is drawn again.
+- **What the next test proves:** classify stable source components across frames and deliberately cover an angle or scene that renders the missing lower body. A third copy of the same seated pose would add data but would not prove feet, UVs, materials, bones, weights, or reverse import.
+
+This result is diagnostic only. It is not world-space reconstruction, retail texturing, PBR, rigging, skinning, a complete body, or a mod-ready Zeke.
+
 ## Current merged diagnostic — screenshot-space replay reveals a seated character-shaped cluster
 
 [Issue #54](https://github.com/deucebucket/infamous-xpp-textures/issues/54) is closed **COMPLETED** through merged [PR #55](https://github.com/deucebucket/infamous-xpp-textures/pull/55), merge [`ec0cc42f85435ac85955c66ae455dd034061898f`](https://github.com/deucebucket/infamous-xpp-textures/commit/ec0cc42f85435ac85955c66ae455dd034061898f). `xpp-tool` 2.16 aligns all **16 exact v3 draws** in screenshot space—screen-normalized GPU coordinates corresponding to the captured image, not the game's 3D world space.

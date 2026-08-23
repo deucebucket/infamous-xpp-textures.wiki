@@ -4,7 +4,7 @@ Last updated: **2026-08-22**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.16.0**. It replays the 16-draw v3 capture in screenshot space after 2.15 independently decoded the fragment programs and reconciled their statically referenced sampler masks. The replay reveals a coherent seated character-shaped cluster, while ownership, completeness, world-space placement, UVs, materials, and rigging remain unproved.
+The current merged tooling checkpoint is `xpp-tool` **2.17.0**. It adds a strict exclusion manifest, validates paged v4 runtime bundles, and merges exact page selections without capture-key overlap. The accepted page-two run reconstructs a second seated-Zeke pose; the two-page overlay is fuller, but it combines two animation moments and is not one mod-ready character. Ownership, completeness, world-space placement, UVs, materials, and rigging remain unproved.
 
 The first **runtime-complete Zeke geometry component** remains proved: `male_base_Zeke.xpp` **record 533752** is the hair component, bound to an exact runtime index beginning `231100e4…` and its exact captured position payload. Blender 5.2.0 renders the component as **one mesh, 184 vertices, and 294 triangles**.
 
@@ -27,6 +27,59 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## 2026-08-22 — xpp-tool 2.17.0 validates page two and a 32-draw overlay
+
+[Issue #56](https://github.com/deucebucket/infamous-xpp-textures/issues/56) is closed **COMPLETED** through merged [PR #57](https://github.com/deucebucket/infamous-xpp-textures/pull/57), merge [`56f872d5445e114df7087657c8d66efc9321cdb5`](https://github.com/deucebucket/infamous-xpp-textures/commit/56f872d5445e114df7087657c8d66efc9321cdb5). Verification passed **177 tests**, `compileall`, focused Ruff, diff-check, and a clean wheel build.
+
+![Foreground rooftop proof with seated Zeke visible](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-page2-foreground-zeke.png)
+
+![Page-two screenshot-space replay](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-page2-screen-space-seated-cluster.png)
+
+![Checked page-one plus page-two overlay](/deucebucket/infamous-xpp-textures/wiki/assets/20260822-pages1-2-screen-space-overlay.png)
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The private foreground observer consumed the exact 16-key page-one exclusion manifest and wrote a complete v4 bundle. It observed one excluded key, captured the next 16 unique keys, reached its bounded 16-draw limit, and wrote 111 payload files / 494,974 bytes without changing guest memory.
+
+Page two validates as **6,288 selected vertices / 4,273 triangles**. The exact two-page chain validates as **32 non-overlapping keys, 12,600 selected vertices, and 8,534 triangles**. Fragment-sampler, vertex-transform, screen-position replay, cumulative exclusion, and page merge outputs were each reproduced byte-for-byte.
+
+#### What does it mean?
+
+**Proven:** the paging contract works on real foreground gameplay, the second bundle excludes page one exactly, and both pages align to the same screenshot region. Page two visibly reconstructs the seated character cluster at a slightly different animation state.
+
+**Visual inference:** the cluster agrees strongly with seated Zeke in the exact foreground frame. The two-page overlay fills more of the head/body outline. It does not produce a single coherent pose because page one and page two were captured at different instants.
+
+#### Why is a full editable character still hard?
+
+The GPU sees a stream of draws, not a source asset named “Zeke.” His skin, jacket, straps, hands, pants, props, depth/shadow passes, and animation states can be separate submissions. By capture time, source containers, material ownership, skeleton hierarchy, skin weights, UV meaning, and bind transforms are no longer packaged as one convenient object. Paging by exact runtime key can therefore collect another pose of already-seen surfaces before it finds an occluded shoe.
+
+This is why the full model requires both directions of evidence:
+
+1. runtime draws prove what was actually rendered and where;
+2. XPP/source records prove editable topology, UVs, materials, joints, weights, and how to rebuild the game data.
+
+#### What will the next test prove?
+
+Correlate page-one and page-two events by persistent source topology and material identity, then target a camera/scene/LOD where the missing lower body is actually visible. Do not spend page three on the same seated view unless it can discriminate a new component. Feet, complete body ownership, UVs, retail materials, bones, weights, inverse binds, PBR, 4× texture binding, and reverse import remain open.
+
+### Exact receipts
+
+| Evidence | Exact result |
+|---|---|
+| Page-one exclusion manifest | 16 keys; 1,052 bytes; SHA-256 `9fc830b3b514d18cfc81fa56eafef5f0953be9a98cd5f38087408d6545f30a39` |
+| v4 completion | 16 captured draws; 1 observed exclusion; 111 payload files; 494,974 payload bytes; limit reached |
+| Page-two GLB | 115,584 bytes; SHA-256 `17f9bb11f1ef358c396213ef1c5f9ece8219f1b53badc3b7c39df07110ae5ad4` |
+| Cumulative 32-key manifest | SHA-256 `a08b105b33ded9859d6532f3821f74258c030d5fa178a4b47fe116174418f650` |
+| Two-page GLB | 234,220 bytes; SHA-256 `01d2b6b254c99051ccb729164eff99e875aaeff0becaac86f62730389c67b914` |
+| Foreground screenshot | 1,280×720; published SHA-256 `3193b0fd536a45a8e7bff7a022fdf0da14bae04683b313c4897313582e5bd59a` |
+| Page-two render | 1,280×720; published SHA-256 `f28c99f15e8ce24f227d856989725f62f0495dca32b07b2c84108f237aef3c3e` |
+| Two-page overlay render | 1,280×720; published SHA-256 `9ba668bde983b9286ab4dbf11024427384577c59751a533be0ef96c4ddcba4a2` |
+| Runtime snapshot | 317 seconds; 476% process CPU; 1,755,924 KiB RSS; 100% GPU busy; active stereo 48 kHz RPCS3 audio |
+
+The performance snapshot is descriptive and capture-heavy; it is not a retail-performance benchmark. No FPS sample was collected for this gate. No capture payload, GLB, game data, or private path is published.
 
 ## 2026-08-22 — xpp-tool 2.16.0 screenshot-space replay aligns all 16 v3 draws
 
