@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest: exact hair pass census and ledger preservation](XPP-PSARC-Research-and-Dev-Log#exact-hair-pass-census-and-canonical-ledger-preservation)
+- [Merged pass-census PR #89](https://github.com/deucebucket/infamous-xpp-textures/pull/89)
+- [Merged ledger-receipt PR #91](https://github.com/deucebucket/infamous-xpp-textures/pull/91)
 - [Newest render: exact 282/294 hair union](XPP-PSARC-Research-and-Dev-Log#first-exact-repeated-draw-hair-union-glb-and-strict-render)
 - [Merged union-export PR #87](https://github.com/deucebucket/infamous-xpp-textures/pull/87)
 - [Completed union-export issue #86](https://github.com/deucebucket/infamous-xpp-textures/issues/86)

@@ -1,6 +1,46 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 7:19:34 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 8:01:28 AM CDT (America/Chicago)**
+
+## Exact hair pass census and canonical-ledger preservation
+
+Entry time: **2026-08-23, 8:01:28 AM CDT (America/Chicago)** — [issue #88](https://github.com/deucebucket/infamous-xpp-textures/issues/88) closed through merged [PR #89](https://github.com/deucebucket/infamous-xpp-textures/pull/89), then [issue #90](https://github.com/deucebucket/infamous-xpp-textures/issues/90) closed through merged [PR #91](https://github.com/deucebucket/infamous-xpp-textures/pull/91). Both topic branches are pruned.
+
+### RR — Really Readable rundown
+
+- **What happened:** the game really does draw Zeke's hair with multiple shader and texture combinations. The permanent 2.33 census compares those draws face by face. The page-three four-map `A/C/N/S` pass and page-three `C/N` pass use different fragment programs and texture bindings, but both draw the exact same **275** triangle occurrences.
+- **What it means:** those are two coats of material over the same geometry—not a second hidden chunk of hair. Page two and page three each contribute seven faces the other selection misses, so all known passes still cover **282 / 294** and leave the same **12** material-unobserved faces.
+- **Why this matters:** every real pass must survive for faithful future materials, but treating layered passes as new mesh would duplicate faces and make the Blender asset worse. Version 2.34 now stores all three exact pass signatures in Zeke's canonical ledger while keeping page-specific animated position captures separate.
+- **What happens next:** preserve the approved matte/even-brown hair appearance and every pass receipt. Capture again only for a genuinely different pose, state, or draw that can expose the remaining twelve. Do not repeat this four-map pass expecting extra geometry.
+
+### Exact pass result — xpp-tool 2.33.0
+
+- Stable tool: `xpp-tool.character-material-pass-census.v1`.
+- Observations / pass signatures / runtime index payloads: **3 / 3 / 2**.
+- Page-three `A/C/N/S` versus page-three `C/N`: **identical 275-face multiset**, zero left-only, zero right-only, same runtime index payload, different pass signature.
+- Page two versus either page-three pass: **268** shared, **7** unique on each side, **282** in the pairwise union.
+- Any-pass result: **282 covered / 12 unobserved / 294 retail triangles**; covered multiset SHA-256 `b200ac9b3a0e3c7a53ffb20c1da772194819b65f5e87920eda645eeb0b8da10c`; unobserved multiset SHA-256 `e45c2af0523a3e819b4b7111289060a57f1bed63283430716037c375dd050191`.
+- Reversed-input A/B reports: **13,180 bytes**, SHA-256 `6b363998f495ea9e8bd318cff8da62a3e06c920088f8098f9b2c34cb8c280048`; occupied-output retry exited 1 and preserved it.
+- Source `7cec23f4` merged as [`7cf8f0ba`](https://github.com/deucebucket/infamous-xpp-textures/commit/7cf8f0bad45d8902eedc5ffa4cc60de5c0473a01) after [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/89#pullrequestreview-5002412529).
+- Verification: **244 tests**, changed-file Ruff/format, Python compilation, diff/attribution checks, deterministic A/B, bounds/rejections, and no-overwrite proof.
+- Reproducible wheel: two **225,509-byte** builds, SHA-256 `0cfec335a3376de6d761a0a315ddc062eb9448087b03f0c1cc5d4301e3943633`; fresh isolated install passed.
+
+### Canonical receipt result — xpp-tool 2.34.0
+
+The maintained ledger now accepts repeatable checksum-pinned pass-census receipts only when their exact XPP, source record, vertex/triangle topology, retail index, texture family, covered/unobserved counts, and both union hashes reconcile with one already-admitted union material export. It validates every canonical observation/pass ID, group, relationship, count, equality flag, and false completion gate before attaching anything.
+
+- Canonical totals remain **5 components / 5 material observations / 5 published render receipts / 1 accepted visual baseline**.
+- New retained evidence: **1 pass census / 3 pass signatures / 2 runtime index payloads / 1 coextensive layered pair**.
+- The census links to `infamous-1:bcus98119-v0100:zeke:p2:r533752`; page-two/page-three position receipts are not merged.
+- Hair remains **282 proved / 12 unresolved**. Jacket remains 492/510, packs 167/135, head 174/230, and jacket detail 24/0.
+- Reversed-input A/B ledgers: **44,794 bytes**, SHA-256 `d64a613f6be9a165537493c98f730d77945108a7969524207dcc7fd748e7f44e`; occupied-output retry exited 1 and preserved it.
+- Source `5000fe39` merged as [`1f9fdd5f`](https://github.com/deucebucket/infamous-xpp-textures/commit/1f9fdd5f1fa879220f849e9f6dad8043723498df) after [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/91#pullrequestreview-5002432556).
+- Verification: **245 tests**, strict reconciliation/rejection coverage, changed-file Ruff/format, Python compilation, diff/attribution checks, and deterministic real evidence.
+- Reproducible wheel: two **230,065-byte** builds, SHA-256 `81f68fcc6ccd4005c03a6302c8d2e184c5e867367eaa34d9f926473db05e303c`; fresh isolated install exposed both new ledger inputs.
+
+### Visual and scope boundary
+
+This offline gate generated no GLB or PNG, so no image was withheld. The approved matte, evenly brown, no-shine/no-patchiness/no-split-light hair image remains the locked visual regression baseline shown below. The `A` and `S` suffixes and different fragment programs prove distinct inputs, not authored PBR meanings or compositing order. Missing-face assignment, complete hair/head/body/feet, original normals/tangents, skeleton, weights, 4× textures, authored PBR, RPCS3 round trip, and native import remain open.
 
 ## First exact repeated-draw hair-union GLB and strict render
 

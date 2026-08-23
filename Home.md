@@ -1,12 +1,18 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 6:53:58 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 8:01:28 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Zeke hair passes are now classified and preserved
+
+**RR — Really Readable rundown:** Zeke hair has three proved shader/material pass signatures but only two distinct face selections. The four-map `A/C/N/S` page-three pass and the `C/N` page-three pass are different material layers over the exact same 275 triangles; they are not another missing hair piece. Page two versus page three adds seven unique faces per side, so the complete known union remains **282 / 294** with **12** unobserved. [`xpp-tool` 2.33.0](https://github.com/deucebucket/infamous-xpp-textures/pull/89) proves that relationship, and [2.34.0](https://github.com/deucebucket/infamous-xpp-textures/pull/91) stores all three signatures in the canonical Zeke ledger without merging poses or duplicating geometry. The ledger remains five components and one accepted matte baseline. No render was created or withheld by these offline gates.
+
+[Read the exact pass census and ledger receipts.](XPP-PSARC-Research-and-Dev-Log#exact-hair-pass-census-and-canonical-ledger-preservation)
 
 ## First exact combined-coverage Zeke hair GLB
 
