@@ -6,6 +6,8 @@ Last updated: **2026-08-23, 12:22:37 PM CDT (America/Chicago)**
 
 Release time: **2026-08-23, 12:22:37 PM CDT (America/Chicago)**. Public [issue #102](https://github.com/deucebucket/infamous-xpp-textures/issues/102) is closed completed through reviewed, merged [PR #103](https://github.com/deucebucket/infamous-xpp-textures/pull/103). Feature `af75f97a`, review correction `e950a729`, and final receipt `1795cac9` merged as [`85e4dd89`](https://github.com/deucebucket/infamous-xpp-textures/commit/85e4dd8976e94a8cbe02d65deeffdafd1952ec48); the topic branch is pruned locally and remotely.
 
+The exact release receipt is also preserved on parent [issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37#issuecomment-5387361926).
+
 ![Strict five-page Zeke head material audit with proved texture and unresolved peach faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-material-212-strict-unlit-neg58.png)
 
 ### RR — Really Readable rundown
