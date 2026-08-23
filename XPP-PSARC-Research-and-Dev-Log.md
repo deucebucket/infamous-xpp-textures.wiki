@@ -1,10 +1,29 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 1:09:02 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 1:22:30 PM CDT (America/Chicago)**
 
 ## Live progress — first strict five-component Zeke assembly
 
 Entry time: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**. Public [issue #106](https://github.com/deucebucket/infamous-xpp-textures/issues/106) is open. The permanent source implementation, review, PR, and release remain in progress; this image is published immediately because render publication is not a release gate.
+
+### Immediate visual correction — the two hair spots are gone
+
+Correction time: **2026-08-23, 1:22:30 PM CDT (America/Chicago)**. User review correctly found two flesh-colored patches inside the otherwise brown hair. The strict audit contains exactly the corresponding **four unresolved triangles in two connected regions (3 + 1)**. A new permanent selective-preview path now changes only record **533752**'s unresolved primitive to that record's single admitted `Zeke_Hair` material; it does not repaint any other component.
+
+![Clean-hair selective preview at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-hair-preview-unlit-neg58.png)
+
+![Clean-hair selective preview at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-hair-preview-unlit-035.png)
+
+![Clean-hair selective preview at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-hair-preview-unlit-145.png)
+
+**RR — Really Readable rundown:** the user was right—those were two tiny bad-looking presentation spots in the hair. They were not holes; they were four complete mesh faces painted with the diagnostic peach material because no captured draw had formally assigned them. Every one of their eight vertices is shared with surrounding proved hair, the source record is explicitly `Zeke_Hair`, and its only admitted display pair is `Zeke_Hair_C/N`. The clean preview therefore applies that hair material only to those four faces. It looks correct from all three angles, while the receipt continues to say **290/294 runtime-proved, four preview-filled**. The strict images remain below so the clean picture can never overwrite the evidence.
+
+- Selective-preview GLB A/B: **2,081,628 bytes**, SHA-256 `abac165ee1d4f8e356964e91d22935cad67fe03b91f0aed3ec5c942dbea700d6`.
+- Selective-preview receipt A/B: SHA-256 `fd1232aa811aee2d9f744320e0d81f65cb9e35c0464fc66d0f59833f4c4425d5`.
+- Receipt declares `preview_extrapolated_record_offsets=[533752]`, **4** extrapolated triangle occurrences, and `preview_is_runtime_material_proof=false`. Strict assembly counts remain **1,147 proved / 879 unresolved** across all components.
+- Blender 5.2.0 renders use imported unlit base color and zero light-energy scale. -58°: **1,781,599 bytes**, SHA-256 `fe25f64e6127a2bfe421b982397fecde9529d36e7c48fe50dd2c125dc6740ac6`; 35°: **1,670,644 bytes**, `10ea2075d9d372d64142ed41f40ca023e7355278d21f0cdd49058e3017e57dca`; 145°: **1,707,758 bytes**, `02e1913b575696cfe368ed0ca81e142dad08196d9c71f7b364adaabeb8493f81`.
+- Visual result: no peach face remains inside the hair from these three views; matte/even-brown appearance is unchanged. Peach on the head, jacket, packs, or missing components remains visible and was not guessed away.
+- Source issue #106 is still open and no PR/release is claimed at this checkpoint. The strict default remains unchanged; the selective preview is opt-in and checksum-pinned.
 
 ![Five exact page-two Zeke components with proved retail base color and peach unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-neg58.png)
 
@@ -16,7 +35,7 @@ Entry time: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**. Public [issue #106
 
 - **What happened:** five checksum-pinned material GLBs from the same runtime page—hair, main jacket, packs, head, and small jacket detail—were combined into one editable GLB. Each source export had been centered separately for inspection. The assembler restores their relative offsets from the exact recorded centers and performs no hand alignment.
 - **What it means:** the components now visibly meet in one recognizable Zeke pose instead of floating as five separately centered pieces. This is the first useful strict multi-component placement image, not a complete character.
-- **What the peach areas mean:** they are complete mesh faces with no proved material assignment in the admitted runtime draws. The four unresolved hair triangles form the two tiny spots the user called out: one three-triangle patch and one one-triangle patch. They are not accepted skin color and will not be hidden by guessing.
+- **What the peach areas mean:** they are complete mesh faces with no proved material assignment in the admitted runtime draws. The strict control still shows the two tiny 3 + 1 hair patches. The clean preview above fills only those hair faces and labels the extrapolation instead of pretending runtime proof increased.
 - **Why the proof remains narrow:** the captured position attribute is still a diagnostic hypothesis. Exact recenter reversal proves internal consistency of these five reports; it does not prove original object/world-space semantics, skeleton attachment, or that every needed source component has been found.
 - **What happens next:** finish the source issue/PR/release, publish every additional angle as it is rendered, then close material gaps from genuinely different runtime pass/state evidence and add missing components without repeating already completed work.
 
@@ -30,11 +49,11 @@ Entry time: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**. Public [issue #106
 - PNG: **1,781,572 bytes**, SHA-256 `525f188102c94c702a4f393769d866d176f5c7dd69e12cde064656e5051428aa`.
 - Immediate 35-degree PNG: **1,672,077 bytes**, SHA-256 `18674fec5a2d3d4fbad69c0ef8a654a57f57bc28b861350641d4ced2289f6fed`. This angle exposes the large still-unresolved clothing/skin regions rather than hiding them behind the proved front surfaces.
 - Immediate 145-degree PNG: **1,707,613 bytes**, SHA-256 `89dbf08d54932ea0f5a4def799732f56c7a3cf5c347273b82158c291523776b0`. The opposite side confirms the same pieces remain coherently placed while exposing a different unresolved-face distribution.
-- The assembler rejected the first real run before writing output because older strict exports use the maintained `runtime-observed exact triangle subset` label. Support was widened only to that exact exporter-owned role; focused assembler+gap-locator verification then passed **12 / 12** and the full functional suite passed **290 / 290**.
+- The assembler rejected the first real run before writing output because older strict exports use the maintained `runtime-observed exact triangle subset` label. Support was widened only to that exact exporter-owned role. That intermediate checkpoint passed **12 focused / 290 full** tests; selective-preview coverage has since expanded the suite and final release totals will be recorded after review.
 
 ### Hard boundary
 
-This intermediate image proves deterministic same-page relative placement and preserved imported materials. It does not prove a complete body, feet, eyes, teeth, glasses, book, every clothing/state part, complete material ownership, retail normals/tangents, bones/weights, authored PBR, 4× textures, RPCS3 replacement/repack, or native-decomp import. The peach diagnostic faces remain intentionally visible. The immutable NPUA reference, RPCS3 runtime/profiles, shadPS4, and Second Son decomp were untouched.
+This intermediate image proves deterministic same-page relative placement and preserved imported material resources. The clean-hair variant is a truthful visual preview, not new runtime material evidence. It does not prove a complete body, feet, eyes, teeth, glasses, book, every clothing/state part, complete material ownership, retail normals/tangents, bones/weights, authored PBR, 4× textures, RPCS3 replacement/repack, or native-decomp import. The immutable NPUA reference, RPCS3 runtime/profiles, shadPS4, and Second Son decomp were untouched.
 
 ## Released xpp-tool 2.41.0 — cross-page poses stay one source component
 

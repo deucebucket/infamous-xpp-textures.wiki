@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 1:09:02 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 1:22:30 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -10,13 +10,21 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 ## Live progress — five exact Zeke components now share one editable GLB
 
+![Five-component Zeke assembly with only the two tiny hair gap regions selectively preview-filled](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-hair-preview-unlit-neg58.png)
+
+![Reverse clean-hair preview angle](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-hair-preview-unlit-035.png)
+
+![Opposite clean-hair preview angle](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-hair-preview-unlit-145.png)
+
+**Hair follow-up:** the two flesh-colored hair spots the user identified are gone in this new three-angle set. The in-progress assembler's selective preview redirects only the four unresolved triangles in exact hair record **533752** to that component's one admitted `Zeke_Hair` display material. The strict 290/294 proof and images remain below as the audit control: this cleaner presentation is explicitly labeled an extrapolation, not four newly observed runtime assignments. Other peach head/clothing faces stay visible and unresolved.
+
 ![Five exact page-two Zeke components with proved retail base color and peach unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-neg58.png)
 
 ![Reverse angle of the same five-component strict assembly](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-035.png)
 
 ![Opposite side of the same five-component strict assembly](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-145.png)
 
-**RR — Really Readable rundown:** this is the first strict relative assembly of the current hair, jacket, packs, head, and small jacket-detail records. The pieces visibly meet in one recognizable Zeke pose because the in-progress permanent assembler reverses only the recenter translation recorded by each checksum-pinned material export. The brown hair and dark clothing are material-proved faces. The peach faces—including the two tiny hair spots the user identified—are present mesh faces whose material assignment is still unproved; they are deliberately obvious instead of silently borrowing skin or clothing.
+**RR — Really Readable rundown:** this is the first relative assembly of the current hair, jacket, packs, head, and small jacket-detail records. The pieces visibly meet in one recognizable Zeke pose because the in-progress permanent assembler reverses only the recenter translation recorded by each checksum-pinned material export. The clean-hair pictures answer the immediate visual defect without corrupting the paper trail; the strict pictures still show exactly where runtime proof ends.
 
 The deterministic A/B result is **five components / 1,434 vertices / 2,026 triangle occurrences** in a **2,081,256-byte** editable GLB, SHA-256 `afb6eb3221367bc95275a812d6fa52cd6741f3efb78462a1a808c6151f248c1a`. Across those components, **1,147** face occurrences have exact material evidence and **879** remain diagnostic. This is useful placement progress, not full Zeke, original object-space proof, retail normals/tangents, rigging, 4×, authored PBR, or mod round trip. Public [issue #106](https://github.com/deucebucket/infamous-xpp-textures/issues/106) remains the active source gate; no PR or release is claimed yet.
 
