@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 12:55:02 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 01:01:12 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -29,6 +29,22 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## Live issue #74 current visual — matte full-record preview without hidden proof promotion
+
+Entry time: **2026-08-23, 01:01:12 AM CDT (America/Chicago)** — preview render creation and immediate publication.
+
+![Current matte full-record Zeke hair preview](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-matte-full-record-preview.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the permanent exporter now has two explicit policies. `observed-only` is the proof/audit view: 275 retail-material faces and 19 orange unbound faces. `preview-full-record` applies the observed hair material to all 294 exact retail triangles so the object can be judged without warning patches.
+- **Why this is honest:** the clean preview's receipt retains `full_topology_material_coverage=false` and `unobserved_material_preview_extrapolated=true`. The picture is useful and visually complete, while the report refuses to turn the 19 inferred assignments into evidence.
+- **What the picture shows:** the imported metallic `0`, roughness `1`, color map, normal-map connection, alpha graph, exact topology, and shader-proved UV rows survive Blender import. The old chrome appearance is gone.
+- **What remains open:** some gray transitions remain visible in the underlying material/UV result. Their cause must be isolated among alpha handling, another material/pass/state, diagnostic position meaning, or UV convention. Full Zeke, recovered retail normals, 4×, PBR, rig, reverse packing, and native import remain false.
+- **What happens next:** publish more matte angles as created, compare the strict and preview modes, and find the missing material/state coverage before any full-record material promotion.
+
+Deterministic preview A/B GLB: **177,084 bytes**, SHA-256 `39d8773b4deecaff5ebcf6cabae3b5e5b19b14a6030f47d3b3e56f95c0e71f6b`. Preview A/B report SHA-256 `d1261f53a968e3720b805796ac50db39e84e5ef7e8b3b6c88f8e7651e7e928a8`. Render: **1,896,008 bytes**, SHA-256 `8f4e3ebaf85db68772482ca82dfd9c27f8ef68b6412e8db250c965092a2adb1f`. No game payload is published.
 
 ## Live issue #74 correction — imported material preserved and exact triangle scope exposed
 
