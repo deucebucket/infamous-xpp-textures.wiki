@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 01:42:51 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 3:58:17 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.26.0**. It turns the first exact Zeke geometry-to-UV-to-texture chain into deterministic strict and clean-preview GLBs. Hair record **533752** retains all 184 vertices / 294 triangles, the proved half2 UV layer, and the unique named `Zeke_Hair_C.psd` plus `Zeke_Hair_N.psd` images. Exact runtime indices prove this material on 275 triangles; 19 remain explicitly unproved. This is a permanent dual-output material record for the near-term RPCS3 repack lane and later native importer, not a full character, 4×/PBR material, or delivery proof.
+The current merged tooling checkpoint is `xpp-tool` **2.27.0**. Hair record **533752** remains the first material-exported component. The new checkpoint proves a second exact chain for record **536488**: all **26 vertices / 24 triangles**, shader-selected half3 UV input 9 at byte 4, fragment `TEX0`, and the four named `Zeke_Jacket_N/A/S/C` textures. It corrects packed guest-storage width without relaxing the complete-layout proof. Neither component is promoted to a full jacket, full Zeke, authored PBR/4× material, RPCS3 round trip, or native import.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
@@ -29,6 +29,64 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## xpp-tool 2.27.0 — packed-source fix proves a second Zeke material chain
+
+Entry time: **2026-08-23, 3:58:17 AM CDT (America/Chicago)** — merge completion and wiki publication.
+
+[Issue #76](https://github.com/deucebucket/infamous-xpp-textures/issues/76) is closed **COMPLETED** through self-reviewed, merged [PR #77](https://github.com/deucebucket/infamous-xpp-textures/pull/77). Source commit [`87dee7d`](https://github.com/deucebucket/infamous-xpp-textures/commit/87dee7d) merged as [`484699763712dc0de14ecce62643970d6351322e`](https://github.com/deucebucket/infamous-xpp-textures/commit/484699763712dc0de14ecce62643970d6351322e). The topic branch is pruned locally and remotely.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The next source-bound Zeke component uses a **10-byte** packed row:
+
+1. attribute 3 contributes four bytes at byte 0;
+2. attribute 9 contributes three half-floats / six bytes at byte 4;
+3. together they exactly cover the row without a gap or overlap;
+4. only this descriptor order keeps all half-float values finite;
+5. the vertex shader carries attribute 9 X/Y to output register 7;
+6. the fragment shader reads that output as `TEX0` for all four target samplers.
+
+The prior command used the renderer's padded host-upload rule, where a half3 may occupy eight host bytes. That rule is correct for preparing some PC GPU buffers but wrong for measuring this original packed XPP stream. It made the real row appear to require **4 + 8 = 12 bytes** and rejected it. Version 2.27 uses the source-proved **4 + 6 = 10-byte** guest layout while leaving conservative rules unchanged for unproved formats.
+
+#### What does it mean?
+
+We now have the second machine-checkable Zeke material chain:
+
+- XPP record **536488**;
+- **26 vertices**, **72 indices**, **24 triangles**;
+- one exact source stream, SHA-256 `944f0eac05297fc4a7b1aa98d1a7fe82f6f70959d001e2c0c4890f5596badc97`;
+- UV input 9 at byte 4, with observed X/Y bounds **0.217041015625–0.98974609375** and **0.01409912109375–0.619140625**;
+- sampler 0 → `Zeke_Jacket_N.psd`;
+- sampler 1 → `Zeke_Jacket_A.psd`;
+- sampler 2 → `Zeke_Jacket_S.psd`;
+- sampler 3 → `Zeke_Jacket_C.psd`.
+
+Unlike the hair draw's **275 proved + 19 unobserved** triangle split, this runtime index list exactly matches the complete 24-triangle retail component. There is no material-unobserved triangle remainder inside this record.
+
+#### Why is a full character still hard?
+
+This result solves **material wiring**, not **assembly identity**. The GPU draws Zeke as batches, and the XPP stores anonymous geometry contracts beside named texture families. Knowing that this batch samples `Zeke_Jacket` still does not prove whether the geometry is a collar, clasp, jacket panel, strap-adjacent detail, or another pass. A complete editable character requires every piece to be found exactly once, placed in common object space, assigned the right UV/material state, and reconciled with bones, weights, LOD/state variants, glasses, book, clothes, hands, feet, and gear. That is why a recognizable fragment can arrive early while a trustworthy full Blender character takes longer.
+
+#### What happens next?
+
+Extend the permanent material exporter from the hair `C/N` pair to this four-texture family. `A` and `S` remain retail suffixes until a separate shader/material-state proof establishes their channel behavior; they are not silently converted into PBR alpha or specular maps. Any valid component render publishes immediately. The component then joins the canonical Zeke assembly inventory without being mislabeled as a full jacket or full character.
+
+### Exact receipts
+
+| Receipt | Exact result |
+|---|---|
+| Feature / merge | `87dee7d` / `484699763712dc0de14ecce62643970d6351322e` |
+| Source record | offset `536488`; 26 vertices; 10-byte stride; 72 indices / 24 triangles |
+| Vertex / fragment programs | `e82a77697d84e0dba1e6dea4f547516cfb297ba7cda0865989b02a42bc981ef0` / `586ed93209b0a92cf9077bd066bd45567c5f3fb2c125d2e7711330d6cfd228eb` |
+| Packed layout | attribute 3: byte 0 / 4 bytes; attribute 9: byte 4 / 6 bytes; 1 of 2 permutations finite and complete |
+| Deterministic report | 8,450 bytes; SHA-256 `ef38d50983af2ab79f18a60def0f54bd91794da198b3fa07862930eb0bf678e9`; two publications byte-identical |
+| Wheel | `infamous_xpp_textures-2.27.0-py3-none-any.whl`; 194,856 bytes; SHA-256 `5ccd03942d1fc3d16be60c36a5a261df5ab4f8559ca48c1b9d8748ee0913b5c9` |
+| Verification | 6 focused / 221 full tests; wheel build; `compileall`; diff and attribution checks |
+
+The report is payload-free: it stores identities, counts, names, bounded numeric summaries, and lineage tokens, not XPP, vertex, index, shader, or texture bytes. This offline gate changed no emulator, game archive, profile, launcher, guest memory, or Blender asset. It created **no render**, so no image was withheld. The accepted unlit hair trio remains the visual baseline until the four-map exporter creates the next honest component view.
 
 ## Unlit base-color diagnostic — shine removed, UV/material seam retained
 

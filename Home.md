@@ -1,12 +1,27 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 01:42:51 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 3:58:17 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Current binding result — a second exact Zeke component reaches its jacket textures
+
+[`xpp-tool` 2.27.0](https://github.com/deucebucket/infamous-xpp-textures/pull/77), completed through [issue #76](https://github.com/deucebucket/infamous-xpp-textures/issues/76), fixes the permanent shader-lineage command's packed-source width calculation. It proves Zeke record **536488** as one complete **26-vertex / 24-triangle** component with an exact UV path to the named `Zeke_Jacket_N`, `A`, `S`, and `C` texture family.
+
+### RR — Really Readable rundown
+
+- **What happened:** the XPP stores each row as four non-UV bytes followed by three half-floats, for **10 bytes total**. The earlier command incorrectly used the **8-byte padded PC-GPU upload size** for that half3 element, making the row appear to need 12 bytes. Version 2.27 uses the **6-byte packed game-storage size** and still requires one exact no-gap/no-overlap tiling.
+- **What it means:** the tool now follows another real Zeke piece from retail triangles, through shader-selected UV input 9 at byte 4 and fragment `TEX0`, to four unique named jacket textures. This is the second proved geometry-to-UV-to-texture chain, not a visual guess.
+- **Why this still is not a full jacket or full Zeke:** the evidence proves which texture family this draw samples, but not whether the 24-triangle piece is a collar, clasp, jacket detail, or another sub-piece. Zeke remains a multipart assembly whose mesh ownership, orientation, rigging, and completeness must reconcile across all records.
+- **What happens next:** extend the material exporter from the hair `C/N` pair to this exact `N/A/S/C` family without inventing alpha/specular/PBR roles. Publish the first resulting component render immediately, then continue the same permanent chain over the remaining Zeke pieces.
+
+The report repeated byte-for-byte at **8,450 bytes**, SHA-256 `ef38d50983af2ab79f18a60def0f54bd91794da198b3fa07862930eb0bf678e9`. All **221 tests** pass. [PR #77](https://github.com/deucebucket/infamous-xpp-textures/pull/77) merged as [`484699763712dc0de14ecce62643970d6351322e`](https://github.com/deucebucket/infamous-xpp-textures/commit/484699763712dc0de14ecce62643970d6351322e), and its topic branch is pruned locally and remotely.
+
+This gate created no render, so no image is being held back. The accepted unlit hair views below remain the current visual baseline: balanced base color, no fake shine, and no claim that one component is complete Zeke.
 
 ## Current material result — shine isolated; the real texture seam remains
 
