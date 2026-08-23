@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 4:46:08 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 5:07:32 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -8,7 +8,15 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
 
-## Live issue #80 — Zeke's packs resolve into a textured pouch assembly
+## xpp-tool 2.29.0 — the candidate list is now a permanent census
+
+[`xpp-tool` 2.29.0](https://github.com/deucebucket/infamous-xpp-textures/pull/81) completes [issue #80](https://github.com/deucebucket/infamous-xpp-textures/issues/80) with a durable `character-material-candidate-census` command. It asks the checksum-pinned source evidence for every full-range candidate on a page, subtracts only exact completed event/record identities, and gives every remaining candidate an accepted or rejected lineage receipt.
+
+**RR — Really Readable rundown:** the manual list said “test these three.” The permanent census found the complete truth: page two has **six** eligible full-range events. Three are already-finished work—jacket detail event 5 and two hair events—so exact exclusions protect them from being redone. The other three independently pass as jacket record **534628**, head record **536280**, and packs record **535048**. That explains why the renders below are evidence-backed components and also prevents us from accidentally skipping or duplicating candidates next time.
+
+Final A/B reports are byte-identical at **5,901 bytes**, SHA-256 `6a5b5c88924aa81103ad3c87f259e75d4d43f94ce80150efaf9e1b719b87692b`; an occupied-output retry exits 1 and preserves the original bytes. All **226 tests** pass. The 2.29.0 wheel is **201,139 bytes**, SHA-256 `64a8047958200f10c35f90859771071669a45520f36ebc6f756e814a138faf9f`. Source `d135a761` merged as [`4a2b19a1`](https://github.com/deucebucket/infamous-xpp-textures/commit/4a2b19a1a169903cc4832a28d343f20ad8b13dee); the topic branch is pruned.
+
+## Completed issue #80 — Zeke's packs resolve into a textured pouch assembly
 
 ![Unlit preview of Zeke packs-family record 535048 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-packs-record-535048-unlit-preview-neg58.png)
 
@@ -20,7 +28,7 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 **RR — Really Readable rundown:** record **535048** is now an exact editable **286-vertex / 302-triangle** component using `Zeke_Packs_N/A/S/C`. All three clean views read as a linked utility-pouch or pack assembly rather than random scraps. Runtime evidence proves the material on **167 triangles**; preview mode extrapolates it onto the other **135**, so placement and complete material coverage are still open. The strict fourth image shows that boundary honestly: textured faces are proved, while peach/orange faces are unresolved. The first image published immediately at **2026-08-23, 4:35:09 AM CDT**; 35° and 145° followed at **4:38:18 AM** and **4:38:24 AM**; the strict audit followed at **4:46:08 AM**. It is one accessory component, not a complete belt/loadout, 4×/PBR asset, rigged object, or game-ready mod.
 
-## Live issue #80 — a substantial jacket-and-arms component appears
+## Completed issue #80 — a substantial jacket-and-arms component appears
 
 ![Unlit preview of Zeke jacket-family record 534628 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-record-534628-unlit-preview-neg58.png)
 
@@ -34,7 +42,7 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 
 **Strict audit:** the fourth image was published at **4:44:23 AM CDT** from the in-progress permanent mixed-material renderer repair ([private decomp issue #624](https://github.com/deucebucket/infamous-decomp/issues/624)). Textured faces are the exact 492-triangle runtime subset; peach/orange faces are the 510 not proved by this draw. It is intentionally uglier and more truthful than the clean preview.
 
-## Live issue #80 — the first exact Zeke head-family render
+## Completed issue #80 — the first exact Zeke head-family render
 
 ![Unlit preview of Zeke head-family record 536280 at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-record-536280-unlit-preview-neg58.png)
 

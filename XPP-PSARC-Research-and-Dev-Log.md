@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 4:46:08 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 5:07:32 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.28.0**. Hair record **533752** remains the first material-exported component. Record **536488** is now the second: all **26 vertices / 24 triangles**, shader-selected half3 UV input 9 at byte 4, fragment `TEX0`, and all four exact `Zeke_Jacket_N/A/S/C` images embedded in sampler order. `C` and `N` receive the existing name-derived display wiring; `A` and `S` remain explicitly unassigned. Neither component is promoted to a full jacket, full Zeke, authored PBR/4× material, RPCS3 round trip, or native import.
+The current merged tooling checkpoint is `xpp-tool` **2.29.0**. Hair record **533752** and jacket-detail record **536488** remain protected completed components. The permanent page census now proves the next three full-range candidates as records **534628** (`Zeke_Jacket`), **536280** (`Zeke_Head`), and **535048** (`Zeke_Packs`) without redoing the completed events. Every clean and strict render below remains component evidence, not a complete character, authored PBR/4× material, RPCS3 round trip, or native import.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
@@ -30,7 +30,21 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
 
-## Live issue #80 — exact Zeke packs-family component
+## xpp-tool 2.29.0 — permanent full-range material candidate census
+
+Entry time: **2026-08-23, 5:07:32 AM CDT (America/Chicago)** — merge completion.
+
+### RR — Really Readable rundown
+
+- **What happened:** [issue #80](https://github.com/deucebucket/infamous-xpp-textures/issues/80) closed through self-reviewed, merged [PR #81](https://github.com/deucebucket/infamous-xpp-textures/pull/81). Version 2.29.0 adds `character-material-candidate-census`, a bounded maintained command that derives the full eligible list from pinned source evidence instead of copying candidates into shell commands.
+- **What the complete list says:** page two contains **six** full-source-range candidates. Exact completion exclusions remove event 5 / record 536488 and hair events 15–16 / record 533752. The remaining event 3 / 534628, event 11 / 536280, and event 13 / 535048 all pass the unchanged geometry → packed UV → shader → named texture lineage.
+- **Why the first general run was not the final completion-filtered run:** it excluded only event 5 and therefore truthfully rediscovered both already-completed hair events. Those 5-accepted reports remain private evidence; they were not mislabeled as new work. The corrected exact exclusion set yields the intended **3 accepted / 0 rejected** final census and prevents that duplication next time.
+- **What this means:** accepted says each component is safe for the full lineage/export/render chain. It does not say all faces have their final material, that the pieces are assembled, or that any component is a full character.
+- **What happens next:** reconcile jacket/head/packs into the canonical completion ledger, retain every published view, then run this same bounded census on the next evidence page without repeating completed events. Material placement, missing passes, rigging, 4×/PBR, reverse packing, and native import remain separate gates.
+
+Exact final A/B output: **5,901 bytes**, SHA-256 `6a5b5c88924aa81103ad3c87f259e75d4d43f94ce80150efaf9e1b719b87692b`. The output is payload-free and contains each lineage-report SHA-256; an occupied-output retry exits 1 and preserves the first report. Changed-file Ruff and formatting pass, Python compilation passes, and **226 tests pass**. The wheel is **201,139 bytes**, SHA-256 `64a8047958200f10c35f90859771071669a45520f36ebc6f756e814a138faf9f`. Source [`d135a761`](https://github.com/deucebucket/infamous-xpp-textures/commit/d135a76199bc7a43143d97bd178796e38490fef0) merged as [`4a2b19a1`](https://github.com/deucebucket/infamous-xpp-textures/commit/4a2b19a1a169903cc4832a28d343f20ad8b13dee); issue and PR are closed/merged and the branch is pruned locally and remotely. No game payload, GLB, texture, report, or private path entered Git.
+
+## Completed issue #80 — exact Zeke packs-family component
 
 Entry time: **2026-08-23, 4:35:09 AM CDT (America/Chicago)** — render creation and immediate publication.
 
@@ -54,7 +68,7 @@ Exact image receipts: -58° **1,284,751 bytes**, SHA-256 `05d6f89dfd2aa0ae6a0b37
 
 The strict unlit audit followed at **4:46:08 AM CDT**: **1,255,786 bytes**, SHA-256 `bdf4be09c2bb820bc3c3b89c648a3a360d6547bd217349816eae8c680e0e6476`. It shows the exact **167 textured / 135 unresolved-orange** partition. The in-progress permanent renderer repair remains tracked in private decomp [issue #624](https://github.com/deucebucket/infamous-decomp/issues/624).
 
-## Live issue #80 — substantial jacket-and-arms component
+## Completed issue #80 — substantial jacket-and-arms component
 
 Entry time: **2026-08-23, 4:33:43 AM CDT (America/Chicago)** — render creation and immediate publication.
 
@@ -78,7 +92,7 @@ Exact image receipts: -58° **1,244,005 bytes**, SHA-256 `1db53a3d713c3c1286f6c4
 
 The strict unlit image is **1,227,606 bytes**, SHA-256 `cfc44e17f58d2322911b61375c146a98904da4b3ad163fe5d0879c237abc4d3d`. It was created by the in-progress permanent mixed-material repair tracked in private decomp issue #624. Exact textured-versus-orange partition is visual audit evidence only; it does not make unobserved triangles invalid or prove their eventual material.
 
-## Live issue #80 — first exact Zeke head-family render
+## Completed issue #80 — first exact Zeke head-family render
 
 Entry time: **2026-08-23, 4:30:27 AM CDT (America/Chicago)** — render creation and immediate publication.
 
