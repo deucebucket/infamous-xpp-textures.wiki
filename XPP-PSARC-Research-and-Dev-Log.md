@@ -1,6 +1,45 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 12:22:37 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:41:23 PM CDT (America/Chicago)**
+
+## Released xpp-tool 2.41.0 — cross-page poses stay one source component
+
+Release time: **2026-08-23, 12:41:23 PM CDT (America/Chicago)**. Public [issue #104](https://github.com/deucebucket/infamous-xpp-textures/issues/104) is closed completed through [self-reviewed](https://github.com/deucebucket/infamous-xpp-textures/pull/105#pullrequestreview-5002976781), merged [PR #105](https://github.com/deucebucket/infamous-xpp-textures/pull/105). Feature [`7fd9393d`](https://github.com/deucebucket/infamous-xpp-textures/commit/7fd9393d65a3ce3438c687af15ddf8f2b00cf416) merged as [`df2824bd`](https://github.com/deucebucket/infamous-xpp-textures/commit/df2824bd9b3bc44e70e3d4746d74ace7505b7839); the topic branch is pruned locally and remotely. Parent receipts are preserved on [material/PBR issue #37](https://github.com/deucebucket/infamous-xpp-textures/issues/37#issuecomment-5387513704) and [assembly issue #36](https://github.com/deucebucket/infamous-xpp-textures/issues/36#issuecomment-5387513773).
+
+![Canonical installed-wheel 290/294 matte Zeke hair audit](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-material-290-strict-unlit-neg58.png)
+
+![Five-page 212/404 Zeke head material audit](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-material-212-strict-unlit-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** page one and page two contain observations of the same exact retail Zeke head record, but their position payloads describe different poses. The old v1 ledger includes runtime page in the component ID. Keeping both observations there would make one source head look like two inventory items; dropping either would lose useful pose evidence.
+- **What changed:** the new explicit v2 mode gives the exact retail record one source-component ID and keeps every runtime page, event, draw, render, and position-payload hash beneath it. The canonical inventory remains **five source components** while retaining **six material observations and eight published renders**.
+- **What the pictures mean:** the hair image is the approved canonical appearance—matte brown, evenly lit, no plastic shine, patchiness, or split-tone lighting—but it remains **290 / 294** material-proved. The separate head is **212 / 404**. Neither picture is full Zeke, and this ledger release created no new render to withhold.
+- **Why the grouping is safe:** it is not based on the word “Zeke” or visual similarity. XPP byte size/hash, source record offset, vertex count, retail triangle/index identity, and exact UV offset/payload must all agree. Position payloads may differ only because each one remains preserved as a distinct pose observation. A visual receipt is rejected unless its exact page+record was admitted.
+- **What happens next:** use v2 for the all-item inventory so already-complete components are not repeated and alternate states are not lost. Continue finding the final four hair assignments, remaining head/body/clothing/accessory records, exact assembly, rig/skin, 4x maps, authored PBR, RPCS3 repack/replacement proof, and native-decomp import as independent gates.
+
+### Exact canonical ledger proof
+
+- Tool: permanent `xpp-tool.character-component-ledger.v2`, selected only with `--group-cross-page-source-records`. The default command remains v1.
+- Canonical v2 result: **5 source components / 6 material observations / 8 published render receipts / 1 accepted visual baseline**.
+- Hair record 533752: runtime page 2, **290 / 294**, three retained render receipts.
+- Head record 536280: runtime pages **1 and 2**, page-two **174 / 404** plus page-one **212 / 404**, two distinct position-payload identities, and two retained render receipts under one source-component ID.
+- Jacket record 534628: **492 / 1,002**. Packs record 535048: **167 / 302**. Jacket-detail record 536488 remains complete at **24 / 24**.
+- Normal and reversed real inputs produce identical **38,655-byte** v2 ledgers, SHA-256 `2f74d3e4db3d51256053c39626ceea1a1fb1c5f9375b7bbd63e6b17552cd1c40`.
+- The extended visual-receipt manifest is **5,004 bytes**, SHA-256 `bd3440b805679e32b0637a438e366b1cca8bccd3c59001946e1a08282eba2957`.
+- A real default-v1 compatibility run remains byte-identical to the released 2.36 ledger: **30,923 bytes**, SHA-256 `e61a78fbdc80cecaa97984cbc0cca3bd9a53df075134b0afbd7b5bba79a9553c`.
+- Occupied-output validation rejected and preserved the target byte-for-byte. Vertex, retail-index, UV, unknown-render-page, malformed-mode, duplicate-input, hash, and bound drift all fail closed.
+
+### Release and verification receipts
+
+- Source hashes: component ledger `07e6590ed75cb9f7d01f8671d7f096f0e449bc4a61b4b5bf70ed8e32ab932de7`; CLI `ad5d622e55456b31c0d64b4960cebb1bdd9f347c9747913c22061007840cb24c`; focused tests `85915cc05fab538e1474256594fe4a89804e4d704e44e4114b8ce70a006ee59c`.
+- Verification: **286 tests** pass; Ruff format/check, Python compilation, diff validation, and attribution scan pass.
+- Reproducible package: two builds with `SOURCE_DATE_EPOCH=1787506200` plus the exact committed-tree rebuild are byte-identical at **257,033 bytes**, SHA-256 `880a589aa9b67b165e3b16eccb8a671763fd89febb4023460e7e869c65cbb82d`.
+- A fresh isolated environment installed that wheel and reproduced the exact v2 ledger and exact v1 compatibility ledger byte-for-byte.
+
+### Hard boundary
+
+This release fixes inventory identity and pose retention. It does not align hair/head/body parts, fill any material-unproved face, recover original normals or tangents, recover bones/weights, create 4x textures or authored PBR, repack an RPCS3 mod, prove foreground replacement, or import a character into the native decomp. Full-character, RPCS3-round-trip, and native-import completion remain explicitly false. The immutable offline NPUA reference, RPCS3 profiles, emulator runtime, shadPS4, and Second Son decomp were untouched.
 
 ## Released xpp-tool 2.40.0 — five-page Zeke head union reaches 212/404
 

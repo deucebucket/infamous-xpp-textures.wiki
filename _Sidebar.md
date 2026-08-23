@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest release: cross-page poses remain one source component](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2410--cross-page-poses-stay-one-source-component)
+- [Merged cross-page ledger PR #105](https://github.com/deucebucket/infamous-xpp-textures/pull/105)
+- [Completed cross-page ledger issue #104](https://github.com/deucebucket/infamous-xpp-textures/issues/104)
 - [Newest release/render: Zeke head 212/404](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2400--five-page-zeke-head-union-reaches-212404)
 - [Merged four-map anchor export PR #103](https://github.com/deucebucket/infamous-xpp-textures/pull/103)
 - [Completed four-map anchor export issue #102](https://github.com/deucebucket/infamous-xpp-textures/issues/102)

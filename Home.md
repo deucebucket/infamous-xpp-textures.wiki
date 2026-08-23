@@ -1,12 +1,26 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 12:22:37 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:41:23 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Released xpp-tool 2.41.0 — both Zeke head poses now belong to one source component
+
+![Approved matte and evenly lit Zeke hair: 290 proved faces and four orange unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-material-290-strict-unlit-neg58.png)
+
+![Current five-page Zeke head material audit: 212 proved faces and 192 unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-material-212-strict-unlit-neg58.png)
+
+**RR — Really Readable rundown:** these are still separate editable Zeke components, not a finished character. The important repair is the checklist underneath them. Page one and page two showed the same exact retail head record in different poses. The old ledger would either count that as two heads or discard one pose. Version 2.41 stores **one head source component with both pose observations**, so the canonical inventory remains **five components** while retaining **six material observations and eight published render receipts**.
+
+The approved hair image above is now the protected canonical visual: matte brown, even lighting, no plastic shine, patchiness, or half-light/half-dark split. Its technical state remains **290 / 294**, with four tiny orange material-unproved faces. The head remains **212 / 404**. No new render was created by this bookkeeping release, so the existing truthful images are reused immediately rather than delaying the release or pretending the remaining work is done.
+
+Public [issue #104](https://github.com/deucebucket/infamous-xpp-textures/issues/104) is closed completed through reviewed, merged [PR #105](https://github.com/deucebucket/infamous-xpp-textures/pull/105). The permanent v2 mode requires exact source XPP, record, topology/index, and UV identity; it preserves page-specific pose hashes and rejects unknown render pages. The default v1 ledger remains byte-for-byte compatible.
+
+[Read the exact grouping contract, wheel proof, source hashes, review, and remaining assembly/mod gates.](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2410--cross-page-poses-stay-one-source-component)
 
 ## Released xpp-tool 2.40.0 — Zeke head reaches 212/404
 
