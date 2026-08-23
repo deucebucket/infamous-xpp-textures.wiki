@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 4:07:32 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:10:36 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -27,9 +27,13 @@ This gate created no render, so no image is being held back. The accepted unlit 
 
 ![Unlit record-536488 jacket-family component at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-neg58.png)
 
+![Unlit record-536488 jacket-family component at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-035.png)
+
+![Unlit record-536488 jacket-family component at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-145.png)
+
 **RR — Really Readable rundown:** the first four-map export renders as two small, widely separated textured islands. That is useful evidence, not a disappointing failure: all **24/24 triangles** use the exact shader-proved `Zeke_Jacket` UV/material chain, and the visible writing/color variation shows that the recovered UVs address real retail content. It also proves why this record must not be called “the jacket.” It is one jacket-family detail/pass whose exact human-readable part name and placement in the whole character remain open.
 
-The image was published immediately from [issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78) at **2026-08-23, 4:06:47 AM CDT**. It is a 1600×1200 unlit base-color diagnostic: **987,141 bytes**, SHA-256 `81bcab81c3e73d1ff0b769a5dbdd237ccf9cf3f31320a517121cb485b04dbba0`. It is not full Zeke, full jacket geometry, PBR, 4×, or a mod round trip.
+The first image was published immediately from [issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78) at **2026-08-23, 4:06:47 AM CDT**; the 35° and 145° checks followed at **4:10:02 AM** and **4:10:08 AM**. All are 1600×1200 unlit base-color diagnostics. They are not full Zeke, full jacket geometry, PBR, 4×, or a mod round trip.
 
 ## Current material result — shine isolated; the real texture seam remains
 

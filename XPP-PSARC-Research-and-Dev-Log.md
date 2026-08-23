@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 4:07:32 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:10:36 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
@@ -36,6 +36,10 @@ Entry time: **2026-08-23, 4:06:47 AM CDT (America/Chicago)** — render creation
 
 ![Unlit record-536488 jacket-family component at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-neg58.png)
 
+![Unlit record-536488 jacket-family component at 35 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-035.png)
+
+![Unlit record-536488 jacket-family component at 145 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-145.png)
+
 ### RR — Really Readable rundown
 
 - **What happened:** the in-progress permanent exporter consumed the merged 2.27 lineage and produced two byte-identical **513,796-byte GLBs**. Each contains all **26 vertices / 24 triangles**, the exact UV layer, and all four shader-selected `Zeke_Jacket_N/A/S/C` retail images. `C` and `N` receive only the existing display wiring; `A` and `S` are embedded and explicitly unassigned.
@@ -43,7 +47,7 @@ Entry time: **2026-08-23, 4:06:47 AM CDT (America/Chicago)** — render creation
 - **Why it looks like two floating scraps:** this is one anonymous packed geometry record rendered alone in its source-space diagnostic coordinates. Texture-family ownership does not make it the whole jacket. The separated islands may be small garment details or one pass; exact part naming and full-character placement remain unproved.
 - **What happens next:** finish tests/docs and issue → PR → self-review → merge for [issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78), inspect additional angles without delaying this one, then join the component into the canonical Zeke assembly only after its placement/identity is proved.
 
-Exact visual receipt: **1600×1200**, **987,141 bytes**, SHA-256 `81bcab81c3e73d1ff0b769a5dbdd237ccf9cf3f31320a517121cb485b04dbba0`. Blender 5.2.0 used the maintained `--unlit-base-color --light-energy-scale 0 --exposure 2` route. One preliminary launcher invocation used a Flatpak-internal relative script path, exited nonzero before importing the GLB, created no output directory, and contributed no asset evidence. The corrected absolute-script invocation produced this image.
+Exact visual receipts: -58° **987,141 bytes**, SHA-256 `81bcab81c3e73d1ff0b769a5dbdd237ccf9cf3f31320a517121cb485b04dbba0`; 35° **983,540 bytes**, SHA-256 `ed546f9624912b32761b9c127fe3d5ab532a3f7f68f0aec0ceec45b1f451e271`; 145° **994,118 bytes**, SHA-256 `cf389fbef50eae7e99e4af971d3e4b18a7f54d412e1a2b188eb8415ccc3d812c`. All are **1600×1200**. Blender 5.2.0 used the maintained `--unlit-base-color --light-energy-scale 0 --exposure 2` route. One preliminary launcher invocation used a Flatpak-internal relative script path, exited nonzero before importing the GLB, created no output directory, and contributed no asset evidence. The corrected absolute-script invocations produced these images.
 
 This is a progress render, not a beauty render, full jacket, full Zeke, authored PBR, 4× material, rig, RPCS3 mod, or native-decomp import. The raw GLB and retail images remain private/operator-owned outside Git and the wiki.
 
