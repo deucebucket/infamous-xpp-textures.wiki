@@ -1,6 +1,34 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 12:41:23 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**
+
+## Live progress — first strict five-component Zeke assembly
+
+Entry time: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**. Public [issue #106](https://github.com/deucebucket/infamous-xpp-textures/issues/106) is open. The permanent source implementation, review, PR, and release remain in progress; this image is published immediately because render publication is not a release gate.
+
+![Five exact page-two Zeke components with proved retail base color and peach unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** five checksum-pinned material GLBs from the same runtime page—hair, main jacket, packs, head, and small jacket detail—were combined into one editable GLB. Each source export had been centered separately for inspection. The assembler restores their relative offsets from the exact recorded centers and performs no hand alignment.
+- **What it means:** the components now visibly meet in one recognizable Zeke pose instead of floating as five separately centered pieces. This is the first useful strict multi-component placement image, not a complete character.
+- **What the peach areas mean:** they are complete mesh faces with no proved material assignment in the admitted runtime draws. The four unresolved hair triangles form the two tiny spots the user called out: one three-triangle patch and one one-triangle patch. They are not accepted skin color and will not be hidden by guessing.
+- **Why the proof remains narrow:** the captured position attribute is still a diagnostic hypothesis. Exact recenter reversal proves internal consistency of these five reports; it does not prove original object/world-space semantics, skeleton attachment, or that every needed source component has been found.
+- **What happens next:** finish the source issue/PR/release, publish every additional angle as it is rendered, then close material gaps from genuinely different runtime pass/state evidence and add missing components without repeating already completed work.
+
+### Exact first-render receipt
+
+- Deterministic normal/reversed-input A/B assembly: **5 components / 1,434 vertices / 2,026 retail triangle occurrences**.
+- Material split: **1,147 proved / 879 unresolved** triangle occurrences across all five components.
+- Editable GLB: **2,081,256 bytes**, SHA-256 `afb6eb3221367bc95275a812d6fa52cd6741f3efb78462a1a808c6151f248c1a`.
+- Payload-free receipt: SHA-256 `d143c366c62e97e06d3e3a45291c4a1bf1ecc33acfc12d36da3da9ba3d79a2ee`.
+- Render: Blender **5.2.0 LTS**, maintained decomp renderer revision `104df7b84bfc5bbf959dd21664a6a7805e487bce`, script SHA-256 `a96cdbe8a93139bb83c4c93fa30f75bd011f1299518fbad993eb16d94b90cae5`, 1600×1200 at -58 degrees, unlit imported base color, light-energy scale 0.
+- PNG: **1,781,572 bytes**, SHA-256 `525f188102c94c702a4f393769d866d176f5c7dd69e12cde064656e5051428aa`.
+- The assembler rejected the first real run before writing output because older strict exports use the maintained `runtime-observed exact triangle subset` label. Support was widened only to that exact exporter-owned role; focused assembler+gap-locator verification then passed **12 / 12** and the full functional suite passed **290 / 290**.
+
+### Hard boundary
+
+This intermediate image proves deterministic same-page relative placement and preserved imported materials. It does not prove a complete body, feet, eyes, teeth, glasses, book, every clothing/state part, complete material ownership, retail normals/tangents, bones/weights, authored PBR, 4× textures, RPCS3 replacement/repack, or native-decomp import. The peach diagnostic faces remain intentionally visible. The immutable NPUA reference, RPCS3 runtime/profiles, shadPS4, and Second Son decomp were untouched.
 
 ## Released xpp-tool 2.41.0 — cross-page poses stay one source component
 

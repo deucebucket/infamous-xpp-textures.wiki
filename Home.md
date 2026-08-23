@@ -1,12 +1,22 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 12:41:23 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Live progress — five exact Zeke components now share one editable GLB
+
+![Five exact page-two Zeke components with proved retail base color and peach unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-neg58.png)
+
+**RR — Really Readable rundown:** this is the first strict relative assembly of the current hair, jacket, packs, head, and small jacket-detail records. The pieces visibly meet in one recognizable Zeke pose because the in-progress permanent assembler reverses only the recenter translation recorded by each checksum-pinned material export. The brown hair and dark clothing are material-proved faces. The peach faces—including the two tiny hair spots the user identified—are present mesh faces whose material assignment is still unproved; they are deliberately obvious instead of silently borrowing skin or clothing.
+
+The deterministic A/B result is **five components / 1,434 vertices / 2,026 triangle occurrences** in a **2,081,256-byte** editable GLB, SHA-256 `afb6eb3221367bc95275a812d6fa52cd6741f3efb78462a1a808c6151f248c1a`. Across those components, **1,147** face occurrences have exact material evidence and **879** remain diagnostic. This is useful placement progress, not full Zeke, original object-space proof, retail normals/tangents, rigging, 4×, authored PBR, or mod round trip. Public [issue #106](https://github.com/deucebucket/infamous-xpp-textures/issues/106) remains the active source gate; no PR or release is claimed yet.
+
+[Read the exact first-render receipt and open limits.](XPP-PSARC-Research-and-Dev-Log#live-progress--first-strict-five-component-zeke-assembly)
 
 ## Released xpp-tool 2.41.0 — both Zeke head poses now belong to one source component
 
