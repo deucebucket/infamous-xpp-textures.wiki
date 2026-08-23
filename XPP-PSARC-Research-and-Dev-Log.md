@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 7:12:16 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 7:19:34 AM CDT (America/Chicago)**
 
 ## First exact repeated-draw hair-union GLB and strict render
 
@@ -26,6 +26,12 @@ First-output time: **2026-08-23, 6:53:58 AM CDT (America/Chicago)** — the imag
 - Final source verification: **240 tests pass**, including deterministic union-index recovery, strict exporter reconciliation, exact anchor selection, declared texture suffix/name identity, bounds, malformed/ambiguous evidence rejection, component-ledger admission, CLI wiring, and atomic no-overwrite publication.
 - Source flow: feature `18012dbf` → self-reviewed [PR #87](https://github.com/deucebucket/infamous-xpp-textures/pull/87#issuecomment-5385927407) → merge [`8c0e369a`](https://github.com/deucebucket/infamous-xpp-textures/commit/8c0e369a185cd778ff3f69edb8f938c1dcf6c141); issue #86 closed and topic branch pruned.
 - Reproducible build: two pinned-epoch **219,696-byte** wheels, SHA-256 `f1bc08008d652fe73cbb4e86ab70b20658ff692947bea103139a786b1ae4fa1c`; a fresh isolated install exposed the command and reported version 2.32.0.
+
+### Canonical ledger promotion
+
+Promotion time: **2026-08-23, 7:19:34 AM CDT (America/Chicago)**. A second deterministic union export used the already-accepted page-two lineage as its anchor so the existing page-two visual-baseline receipt stayed attached to the same canonical component identity. Its A/B GLBs are **179,208 bytes**, SHA-256 `0dac13cb094f86c9c917a3c0c632ba3b79766709b4181a8a9f11532c2f6ca7ff`; its A/B reports are **5,432 bytes**, SHA-256 `2e1aa98fa183ade513e1e4e12dcaf54764d256cecde963cf7a9253c6d1dcf73d`.
+
+The canonical Zeke ledger was then rebuilt with that union report plus the four existing jacket, packs, head, and jacket-detail receipts. Both outputs are byte-identical at **29,905 bytes**, SHA-256 `32dd7917a01e1feadb9ffbfe3cd519d112f926ca9cb6583e9e463164c36b8cc5`. It still contains **5 components / 5 material observations / 5 published render receipts / 1 accepted visual baseline**. Hair now reads **282 proved / 12 unresolved** instead of 275/19; jacket remains 492/510, packs 167/135, head 174/230, and jacket detail 24/0. An occupied-output retry exited 1 and preserved the exact ledger hash. No render was generated or withheld by this ledger-only promotion.
 
 The first Blender invocation used a relative script path that the Flatpak sandbox resolved under `/app/blender`; it failed before import and produced no output. Repeating with the maintained absolute script path completed normally. That setup error is not model evidence and is recorded only so it is not repeated.
 
