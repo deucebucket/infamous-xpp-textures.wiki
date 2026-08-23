@@ -1,12 +1,27 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-22, 11:05:54 PM CDT (America/Chicago)**
+Last updated: **2026-08-22, 11:40:02 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Current inventory result — finished work is protected without pretending it is a finished mod
+
+[`xpp-tool` 2.24.0](https://github.com/deucebucket/infamous-xpp-textures/pull/71), completed through [issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70), adds the permanent `asset-completion-inventory` command. The exact first run reconciles **57 retail static GLB exports**, **19 unique 8K asset renders**, **1 gameplay screenshot**, **1 duplicate gallery file entry**, **15,437 corrected texture records**, and **0 character renders**.
+
+### RR — Really Readable rundown
+
+- **What happened:** the earlier “20 finished 8K renders” count was a 20-file gallery total. The exact tree is **19 asset renders + 1 gameplay screenshot**. One `swat-rifle` entry is duplicated. Nine render names join one static GLB under a narrow exact-normalized rule; ten stay unresolved instead of being guessed.
+- **What it means:** we will not re-export the 57 proved retail GLBs or recreate the 19 existing pictures. But a GLB skips only that static export, and a PNG skips only that picture. Neither is promoted to correctly aligned, fully textured, repackable, RPCS3-ready, or native-ready.
+- **Why the native lane should later be easier:** RPCS3 must obey the original XPP/PSARC loader. A native decomp can consume the same canonical mesh/material/skeleton manifest through a loader we control. Building that native runtime is the longer prerequisite; once it exists, each individual native mod should require less retail-format detective work.
+- **What happens next:** the inventory selects Zeke from the checksum-pinned BCUS/NPUA census as the first unfinished batch. The near-term exit is a complete editable Blender asset and harmless retail RPCS3 round trip. The native import remains a separate later gate and never delays that emulator proof.
+
+The inventory contains **68 records: 0 complete / 58 partial / 10 unknown**. That zero is intentional honesty: there are many completed work products, but no known asset yet passes the whole editable-model, correctness, retail round-trip, and delivery definition. The real report repeated byte-for-byte at **139,615 bytes**, SHA-256 `4fa987496ecd55ff7ae402fa5719152151192849f7e6648eb0d6dff67db8740a`. It contains no model/texture payload, Drive identifier, local contact path, or render bytes.
+
+No render was created by this metadata-only gate, so no image was withheld. Every honest future component render, complete render, close-up, angle, or turntable still publishes as soon as it exists; media never gates unrelated evidence and partial work is never labeled complete.
 
 ## Current asset result — Zeke is multipart, but his substantial textures are self-contained
 
@@ -17,7 +32,7 @@ Starting with the 2.20 entry, every new devlog update records the exact date and
 - **What happened:** both `male_base_Zeke.xpp` builds contain **31 named texture descriptors** and **16 packed geometry contracts**. The package directly references multipart names including head, jacket, hair, shoes, glasses, straps, clasps, firearm, and comic book. All **31 / 31** texture identities match uniquely across builds even though all 31 descriptor positions changed.
 - **What it means:** Zeke is not one mesh or one texture. He is a collection of object pieces and surface families. However, the full scan found no substantial Zeke texel payload hiding in another package; the only exact external reuse is an **8-byte 1×1 utility texture**. Other XPPs may still control visibility, clothing state, LOD, animation, or flavor selection.
 - **Why a full Blender character is still hard:** names, 16 anonymous packed geometry records, and 31 named texture descriptors are three separate lists. We still must prove which name owns each mesh and which material/UV binding selects each texture family. Guessing would create missing, duplicated, or mistextured pieces.
-- **What happens next:** [issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70) first ingests the existing completed-asset inventory so work is not duplicated, then carries one canonical asset manifest to two independent outputs: retail-compatible RPCS3 packs first and native-decomp imports later.
+- **What happens next:** [issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70) is now complete through 2.24. Work resumes in the evidence-selected Zeke batch: bind each packed geometry record to its named piece and then prove material/UV selection before complete Blender export or reverse packing.
 
 The native path should ultimately be cleaner because our decomp can define a stable asset loader instead of reproducing every retail XPP/PSARC quirk. It is still the longer dependency chain because enough of the renderer and asset runtime must exist first. Native import therefore never gates the near-term RPCS3 mod path.
 

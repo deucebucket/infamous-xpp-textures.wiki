@@ -2,10 +2,12 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: canonical completion inventory](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2240--canonical-completion-inventory-and-independent-delivery-lanes)
+- [Completed inventory issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70)
+- [Merged inventory PR #71](https://github.com/deucebucket/infamous-xpp-textures/pull/71)
 - [Latest: multipart character/item census](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2230--permanent-multipart-characteritem-census)
 - [Completed asset-census issue #68](https://github.com/deucebucket/infamous-xpp-textures/issues/68)
 - [Merged asset-census PR #69](https://github.com/deucebucket/infamous-xpp-textures/pull/69)
-- [Next: canonical completion inventory #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70)
 - [Proper-similarity decoder discriminator](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2220--proper-similarity-breaks-the-affine-family-tie)
 - [Completed similarity issue #66](https://github.com/deucebucket/infamous-xpp-textures/issues/66)
 - [Merged similarity PR #67](https://github.com/deucebucket/infamous-xpp-textures/pull/67)

@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-22, 11:05:54 PM CDT (America/Chicago)**
+Last updated: **2026-08-22, 11:40:02 PM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.23.0**. It adds a permanent two-build, full-profile character/item census and proves that Zeke is multipart: both target packages contain **31 named texture descriptors** and **16 packed geometry contracts**, with package references to head, jacket, hair, shoes, glasses, straps, clasps, firearm, and comic book. A checksum-verified scan of **5,038 packages / 3,769,944,736 bytes / 31,557 descriptors** found no substantial Zeke texture payload outside the target package. Names, geometry records, and material/UV bindings remain separate evidence, so complete assembly, correct texturing, Blender completion, RPCS3 round trip, and native-decomp import all remain open.
+The current merged tooling checkpoint is `xpp-tool` **2.24.0**. It adds a permanent completion inventory before any broad character/item batch. The first run protects **57 retail static GLB exports** and **19 unique 8K asset renders** from duplicate work, separates **1 gameplay screenshot** and **1 duplicate file entry**, preserves **15,437 corrected texture records**, and confirms **0 character renders**. Its 68 canonical/evidence records are **0 complete / 58 partial / 10 unknown** because no asset yet passes the whole editable-model, correctness, retail round-trip, and delivery definition. Zeke is the first unfinished batch selected from the separate checksum-pinned 2.23 BCUS/NPUA census.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
@@ -29,6 +29,96 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 - **What publishes after assembly:** publish the first full-character 4K immediately, followed progressively by closeups, multi-angle shots, a turntable, 4×-texture mode, and a clearly labeled authored-PBR mode. None of those outputs gates counts, hashes, reports, screenshots, or any other safe wiki evidence.
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
+
+## xpp-tool 2.24.0 — canonical completion inventory and independent delivery lanes
+
+Entry time: **2026-08-22, 11:39:44 PM CDT (America/Chicago)** — merge completion.
+
+[Issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70) is closed **COMPLETED** through self-reviewed, merged [PR #71](https://github.com/deucebucket/infamous-xpp-textures/pull/71), merge [`07303acc13a393074fc19c9eb6aadc9210cca101`](https://github.com/deucebucket/infamous-xpp-textures/commit/07303acc13a393074fc19c9eb6aadc9210cca101). The feature commit is [`9e6a25c5d29a7a3aadb9b719cec395ec643d2b9b`](https://github.com/deucebucket/infamous-xpp-textures/commit/9e6a25c5d29a7a3aadb9b719cec395ec643d2b9b), the [self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/71#issuecomment-5384246506) found no blocker, and the feature branch was pruned locally and remotely.
+
+### RR — Really Readable rundown
+
+#### What happened?
+
+The new maintained `asset-completion-inventory` command reads four exact authorities without importing their payloads into Git:
+
+1. the decomp graphics/assets tally;
+2. the 57-row owner-held retail static-GLB manifest;
+3. a metadata-only snapshot of the owner-held gallery tree;
+4. the complete BCUS/NPUA Zeke census selected for the first unfinished batch.
+
+Every input is a bounded regular non-symlink file with a required SHA-256 pin. The command validates declared counts, successful GLB receipts, safe relative output paths, duplicate claims, candidate identity in both census targets, and unique canonical record IDs. It strips private contact paths, keeps game/model/texture/render bytes outside the report, and writes deterministic JSON only to a new path.
+
+The earlier tally said “20 finished 8K renders.” Exact reconciliation shows that means **20 gallery files**, not 20 asset renders:
+
+| Evidence class | Exact result |
+|---|---:|
+| Successful retail static GLB exports | **57** |
+| Unique 8K asset renders | **19** |
+| Gameplay screenshots in that total | **1** |
+| Duplicate gallery file entries | **1** (`swat-rifle-8k.png`) |
+| Exact normalized render-to-GLB joins | **9** |
+| Unresolved render subjects | **10** |
+| Corrected texture records | **15,437**; tally says **98.1% good** |
+| Character renders | **0** |
+| Canonical/evidence records | **68** |
+| Whole-asset verdicts | **0 complete / 58 partial / 10 unknown** |
+
+#### What does it mean?
+
+The inventory prevents duplicate work without lowering the definition of done:
+
+- a proved retail static GLB skips only `retail_static_glb_export`;
+- an existing 8K PNG skips only `existing_8k_gallery_render`;
+- the gameplay screenshot is evidence of the running game, not a model render;
+- the duplicate file is recorded once and does not inflate render coverage;
+- a render joins a static model only under case-insensitive exact alphanumeric stem identity after removing terminal `8k`/`pbr` tags;
+- ambiguous, suffix-only, or composite names remain unresolved.
+
+No GLB or PNG is promoted to complete orientation, alignment, piece coverage, UV/material correctness, skinning, 4×/PBR, RPCS3 round trip, or native import. Existing work is protected; missing work stays visible.
+
+#### Why are native mods the longer but eventually easier lane?
+
+Retail RPCS3 mods have to satisfy code we do not control: XPP layout, descriptor/fixup rules, PSARC membership and order, build-local identities, guest memory behavior, and the original loader's assumptions. That is why one apparently simple texture or model replacement can require so much reverse engineering.
+
+The native decomp can eventually read our canonical mesh/material/skeleton record through an importer we define. Once the decomp asset/resource layer and renderer exist, each later native mod should need less format-specific chipping away. The difficult part is reaching that native runtime first. Therefore:
+
+- **near-term priority:** complete editable asset → reversible retail XPP/PSARC → foreground RPCS3 gameplay proof;
+- **long-term reuse:** the same canonical record → decomp importer → native runtime proof;
+- **dependency rule:** native readiness never blocks the retail emulator result.
+
+#### Why is Zeke the first unfinished batch?
+
+The inventory does not choose him from a loose filename guess. The pinned 2.23 census independently proves:
+
+- the same target package in both builds;
+- 31 named texture descriptors per build;
+- 16 packed geometry contracts per build;
+- 31 / 31 unique cross-build texture identities despite 31 / 31 index reorderings;
+- multipart object names;
+- false complete-Blender, character-render, RPCS3-round-trip, and native-import gates.
+
+The next work is therefore exact and bounded: bind every geometry record to the named piece inventory, prove UV/material-to-texture selection, prove object-space orientation/alignment and rig/state/LOD relations, export one complete editable Blender asset, then round-trip one harmless retail edit in RPCS3. Native import reuses that record later.
+
+#### What happens to renders?
+
+Nothing waits for a beauty package. Any honest component render, partial assembly, full-body render, face close-up, new angle, or turntable publishes when it exists. A missing render never blocks hashes, counts, reports, screenshots, or another devlog entry. A partial image remains labeled partial. The full Zeke study still means complete body/clothes/hair/gear, multiple close views, 360-degree coverage, retail and 4× textures, and a separately labeled authored-PBR mode.
+
+### Exact receipts and verification
+
+| Receipt | SHA-256 / result |
+|---|---|
+| Decomp tally input | `4b12fa345f65d21bee2e1b1e6e23f6841564e0af2b48c215cbb21facb2bea763` |
+| Retail GLB manifest input | `4ede7af780b8c8d3e582cf6e356a5a07b2dd933f71cc71f84fd88c96fa265efe` |
+| Metadata-only gallery snapshot | `cfeaf9f545a9b615e06ed42156bbb0efb58eab916cb0cdb67c74b595f1c13ee5` |
+| Zeke census input | `3147038834efd92e38bdfccf3e8cf41be6172c080cbff0866ffd99cc236e3e5f` |
+| Final inventory | **139,615 bytes**; `4fa987496ecd55ff7ae402fa5719152151192849f7e6648eb0d6dff67db8740a` |
+| Determinism | two final runs byte-identical |
+| Tests | **211 passed**; focused inventory **5 passed** |
+| Other checks | changed-file Ruff lint/format, `compileall`, CLI help, wheel build, diff check, hash/doc reconciliation |
+| Wheel | **174,139 bytes**; `a3068e40ae66bb0f2c52fcdc3472d7203a482c2dd65f789a02c82b286b21e4ab` |
+
+Repository-wide Ruff still reports four pre-existing findings in untouched early files; all changed Python files pass. No model, texture, game payload, render, Drive ID, private contact path, or local path entered Git or the wiki. This metadata-only work created no visual, so there was no new image to publish or withhold.
 
 ## xpp-tool 2.23.0 — permanent multipart character/item census
 
@@ -91,7 +181,7 @@ That makes each **native mod** cleaner once the native renderer and asset system
 
 #### What happens next?
 
-[Issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70) will ingest the existing authoritative completion inventory before any broad batch. The main decomp currently records **57 retail GLBs with zero export failures**, **20 finished 8K gallery renders**, and **15,437 corrected texture records**; character renders remain zero. Only an asset that passes the same identity/completeness/provenance gates may be skipped. This prevents “all assets” from becoming “redo everything we already have.”
+[Issue #70](https://github.com/deucebucket/infamous-xpp-textures/issues/70) is now complete through the 2.24 entry above. It corrected the 20-file gallery total to **19 unique asset renders + 1 gameplay screenshot**, retained **57 retail GLBs with zero export failures** and **15,437 corrected texture records**, and kept character renders at zero. Only the exact proved work class is skipped. This prevents “all assets” from becoming “redo everything we already have.”
 
 Then the first unfinished character/item batch is selected from evidence. Its canonical record will independently track complete body/pieces, orientation/alignment, UVs, materials, retail and 4× textures, skeleton/weights, state/LOD variants, Blender output, immediate progress renders, RPCS3 reverse pack, and native-decomp import.
 
