@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 4:10:36 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:22:04 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
@@ -8,22 +8,20 @@ Every major result includes an **RR — Really Readable rundown** followed by ex
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
 
-## Current binding result — a second exact Zeke component reaches its jacket textures
+## Current material result — the second exact Zeke component carries all four shader maps
 
-[`xpp-tool` 2.27.0](https://github.com/deucebucket/infamous-xpp-textures/pull/77), completed through [issue #76](https://github.com/deucebucket/infamous-xpp-textures/issues/76), fixes the permanent shader-lineage command's packed-source width calculation. It proves Zeke record **536488** as one complete **26-vertex / 24-triangle** component with an exact UV path to the named `Zeke_Jacket_N`, `A`, `S`, and `C` texture family.
+[`xpp-tool` 2.28.0](https://github.com/deucebucket/infamous-xpp-textures/pull/79), completed through [issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78), turns the merged 2.27 lineage into a deterministic Blender GLB. Zeke record **536488** remains one complete **26-vertex / 24-triangle** component with all four exact `Zeke_Jacket_N`, `A`, `S`, and `C` images embedded in shader-sampler order.
 
 ### RR — Really Readable rundown
 
-- **What happened:** the XPP stores each row as four non-UV bytes followed by three half-floats, for **10 bytes total**. The earlier command incorrectly used the **8-byte padded PC-GPU upload size** for that half3 element, making the row appear to need 12 bytes. Version 2.27 uses the **6-byte packed game-storage size** and still requires one exact no-gap/no-overlap tiling.
-- **What it means:** the tool now follows another real Zeke piece from retail triangles, through shader-selected UV input 9 at byte 4 and fragment `TEX0`, to four unique named jacket textures. This is the second proved geometry-to-UV-to-texture chain, not a visual guess.
+- **What happened:** the permanent exporter now accepts one bounded two-to-eight-image shader family, embeds every exact runtime-matched retail image, and writes only the already-supported name-derived `C` base-color and `N` normal display links. `A` and `S` stay embedded but explicitly unassigned.
+- **What it means:** the tool now preserves another real Zeke piece from retail triangles, through shader-selected half3 UV input 9 and fragment `TEX0`, into an editable GLB with the complete observed four-map source set. It does not pretend the extra letters prove modern PBR roles.
 - **Why this still is not a full jacket or full Zeke:** the evidence proves which texture family this draw samples, but not whether the 24-triangle piece is a collar, clasp, jacket detail, or another sub-piece. Zeke remains a multipart assembly whose mesh ownership, orientation, rigging, and completeness must reconcile across all records.
-- **What happens next:** extend the material exporter from the hair `C/N` pair to this exact `N/A/S/C` family without inventing alpha/specular/PBR roles. Publish the first resulting component render immediately, then continue the same permanent chain over the remaining Zeke pieces.
+- **What happens next:** keep this completed component in the canonical Zeke inventory, prove what `A` and `S` mean from shader/material state, and repeat the same source-to-UV-to-texture export chain over the remaining pieces before assembly.
 
-The report repeated byte-for-byte at **8,450 bytes**, SHA-256 `ef38d50983af2ab79f18a60def0f54bd91794da198b3fa07862930eb0bf678e9`. All **221 tests** pass. [PR #77](https://github.com/deucebucket/infamous-xpp-textures/pull/77) merged as [`484699763712dc0de14ecce62643970d6351322e`](https://github.com/deucebucket/infamous-xpp-textures/commit/484699763712dc0de14ecce62643970d6351322e), and its topic branch is pruned locally and remotely.
+The current GLB repeated byte-for-byte at **513,796 bytes**, SHA-256 `bd364627c4bd2e57cb7088320859d1839e5b67fa4d3d91acd487646ea83e3c47`; its payload-free report repeated at **5,818 bytes**, SHA-256 `a208e1335c10ea5fb27585ede1499af26f075ddce57bc491d91ab9ce5815f09e`. All **223 tests** pass. [PR #79](https://github.com/deucebucket/infamous-xpp-textures/pull/79) merged as [`0dc3d880fb659209e656ae88962b9d72496e4099`](https://github.com/deucebucket/infamous-xpp-textures/commit/0dc3d880fb659209e656ae88962b9d72496e4099), and its topic branch is pruned locally and remotely.
 
-This gate created no render, so no image is being held back. The accepted unlit hair views below remain the current visual baseline: balanced base color, no fake shine, and no claim that one component is complete Zeke.
-
-### Live issue #78 render — exact jacket-family detail islands
+### Completed 2.28 render — exact jacket-family detail islands
 
 ![Unlit record-536488 jacket-family component at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-neg58.png)
 
@@ -33,7 +31,7 @@ This gate created no render, so no image is being held back. The accepted unlit 
 
 **RR — Really Readable rundown:** the first four-map export renders as two small, widely separated textured islands. That is useful evidence, not a disappointing failure: all **24/24 triangles** use the exact shader-proved `Zeke_Jacket` UV/material chain, and the visible writing/color variation shows that the recovered UVs address real retail content. It also proves why this record must not be called “the jacket.” It is one jacket-family detail/pass whose exact human-readable part name and placement in the whole character remain open.
 
-The first image was published immediately from [issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78) at **2026-08-23, 4:06:47 AM CDT**; the 35° and 145° checks followed at **4:10:02 AM** and **4:10:08 AM**. All are 1600×1200 unlit base-color diagnostics. They are not full Zeke, full jacket geometry, PBR, 4×, or a mod round trip.
+The first image was published immediately from [issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78) at **2026-08-23, 4:06:47 AM CDT**; the 35° and 145° checks followed at **4:10:02 AM** and **4:10:08 AM**. All are 1600×1200 unlit base-color diagnostics. They are not full Zeke, full jacket geometry, PBR, 4×, or a mod round trip. The accepted unlit hair views below remain the separate no-fake-shine baseline.
 
 ## Current material result — shine isolated; the real texture seam remains
 

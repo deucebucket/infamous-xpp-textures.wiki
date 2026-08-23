@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 4:10:36 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:22:04 AM CDT (America/Chicago)**
 
 ## Current conclusion
 
-The current merged tooling checkpoint is `xpp-tool` **2.27.0**. Hair record **533752** remains the first material-exported component. The new checkpoint proves a second exact chain for record **536488**: all **26 vertices / 24 triangles**, shader-selected half3 UV input 9 at byte 4, fragment `TEX0`, and the four named `Zeke_Jacket_N/A/S/C` textures. It corrects packed guest-storage width without relaxing the complete-layout proof. Neither component is promoted to a full jacket, full Zeke, authored PBR/4× material, RPCS3 round trip, or native import.
+The current merged tooling checkpoint is `xpp-tool` **2.28.0**. Hair record **533752** remains the first material-exported component. Record **536488** is now the second: all **26 vertices / 24 triangles**, shader-selected half3 UV input 9 at byte 4, fragment `TEX0`, and all four exact `Zeke_Jacket_N/A/S/C` images embedded in sampler order. `C` and `N` receive the existing name-derived display wiring; `A` and `S` remain explicitly unassigned. Neither component is promoted to a full jacket, full Zeke, authored PBR/4× material, RPCS3 round trip, or native import.
 
 Timestamp standard: every new entry from 2.20 onward records the exact date and time in **12-hour America/Chicago format**. Older date-only entries remain historically unchanged; no time is invented retroactively.
 
@@ -30,9 +30,9 @@ The first **runtime-complete Zeke geometry component** remains proved: `male_bas
 
 The existing 4K hair partial predates this corrected policy and remains as historical evidence.
 
-## Live issue #78 — first four-map jacket-family component render
+## xpp-tool 2.28.0 — complete four-map jacket-family export and first renders
 
-Entry time: **2026-08-23, 4:06:47 AM CDT (America/Chicago)** — render creation and immediate publication.
+Entry time: **2026-08-23, 4:06:47 AM CDT (America/Chicago)** — first render creation and immediate publication. Completion update: **4:22:04 AM CDT**.
 
 ![Unlit record-536488 jacket-family component at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-jacket-event5-unlit-angle-neg58.png)
 
@@ -42,10 +42,14 @@ Entry time: **2026-08-23, 4:06:47 AM CDT (America/Chicago)** — render creation
 
 ### RR — Really Readable rundown
 
-- **What happened:** the in-progress permanent exporter consumed the merged 2.27 lineage and produced two byte-identical **513,796-byte GLBs**. Each contains all **26 vertices / 24 triangles**, the exact UV layer, and all four shader-selected `Zeke_Jacket_N/A/S/C` retail images. `C` and `N` receive only the existing display wiring; `A` and `S` are embedded and explicitly unassigned.
+- **What happened:** the merged permanent exporter consumed the 2.27 lineage and produced two final byte-identical **513,796-byte GLBs**. Each contains all **26 vertices / 24 triangles**, the exact UV layer, and all four shader-selected `Zeke_Jacket_N/A/S/C` retail images. `C` and `N` receive only the existing display wiring; `A` and `S` are embedded and explicitly unassigned.
 - **What the picture proves:** the recovered UV coordinates address coherent, non-random retail imagery on both geometry islands. Every triangle in this record belongs to the exact runtime material draw, so there is no orange/unobserved remainder.
 - **Why it looks like two floating scraps:** this is one anonymous packed geometry record rendered alone in its source-space diagnostic coordinates. Texture-family ownership does not make it the whole jacket. The separated islands may be small garment details or one pass; exact part naming and full-character placement remain unproved.
-- **What happens next:** finish tests/docs and issue → PR → self-review → merge for [issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78), inspect additional angles without delaying this one, then join the component into the canonical Zeke assembly only after its placement/identity is proved.
+- **What happens next:** preserve this finished component in the canonical inventory, independently prove the native meaning of `A` and `S`, and repeat this durable chain over the remaining Zeke records. Assembly still waits for exact placement/identity evidence; renders never wait for assembly.
+
+[Issue #78](https://github.com/deucebucket/infamous-xpp-textures/issues/78) is closed **COMPLETED** through self-reviewed, merged [PR #79](https://github.com/deucebucket/infamous-xpp-textures/pull/79). Source commit [`0435e75fd0f863aa8afef69612cddb1353c42bf7`](https://github.com/deucebucket/infamous-xpp-textures/commit/0435e75fd0f863aa8afef69612cddb1353c42bf7) merged as [`0dc3d880fb659209e656ae88962b9d72496e4099`](https://github.com/deucebucket/infamous-xpp-textures/commit/0dc3d880fb659209e656ae88962b9d72496e4099). The topic branch is pruned locally and remotely.
+
+The final GLB C/D pair is **513,796 bytes**, SHA-256 `bd364627c4bd2e57cb7088320859d1839e5b67fa4d3d91acd487646ea83e3c47`. Its payload-free report C/D pair is **5,818 bytes**, SHA-256 `a208e1335c10ea5fb27585ede1499af26f075ddce57bc491d91ab9ce5815f09e`. The report records four embedded shader-bound images, display-assigned `C/N`, unassigned `A/S`, **24 observed / 0 unobserved triangles**, and no native-PBR claim. The installable 2.28.0 wheel is **196,356 bytes**, SHA-256 `c649fff162f5bc9b4ed1275da7ae93d0bbe2beb49c2c5f3884ed38ada87db71d`. Verification passed **6 focused / 223 full tests**, a deliberately reversed sampler-input test, wheel build, diff check, and attribution scan.
 
 Exact visual receipts: -58° **987,141 bytes**, SHA-256 `81bcab81c3e73d1ff0b769a5dbdd237ccf9cf3f31320a517121cb485b04dbba0`; 35° **983,540 bytes**, SHA-256 `ed546f9624912b32761b9c127fe3d5ab532a3f7f68f0aec0ceec45b1f451e271`; 145° **994,118 bytes**, SHA-256 `cf389fbef50eae7e99e4af971d3e4b18a7f54d412e1a2b188eb8415ccc3d812c`. All are **1600×1200**. Blender 5.2.0 used the maintained `--unlit-base-color --light-energy-scale 0 --exposure 2` route. One preliminary launcher invocation used a Flatpak-internal relative script path, exited nonzero before importing the GLB, created no output directory, and contributed no asset evidence. The corrected absolute-script invocations produced these images.
 
