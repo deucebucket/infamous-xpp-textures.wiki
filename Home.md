@@ -1,12 +1,23 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 1:22:30 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 4:55 PM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+
+
+## Live progress — 2.42.0 wheel reproduces the five-component export
+
+**RR:** a clean install of `infamous_xpp_textures` **2.42.0** rebuilt the page-two five-component Zeke assembly: **5 components / 1434 vertices / 2026 triangles**. Strict and preview GLBs were written from that installed tool. This does not add new observed materials and does not change the 290/294 hair proof.
+
+- Wheel: `infamous_xpp_textures-2.42.0-py3-none-any.whl`
+- Scope: title `infamous-1`, build `bcus98119-v0100`
+- Strict/preview outputs live under the Deck model-lab `xpp-tool-2.42.0-release-final-20260823/installed/` tree (outside git)
+- Next: byte-for-byte compare of installed-tool strict vs preview vs the already-published wiki images
 
 ## Live progress — five exact Zeke components now share one editable GLB
 
