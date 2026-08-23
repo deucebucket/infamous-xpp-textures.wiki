@@ -1,6 +1,71 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 10:54:47 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 11:42:28 AM CDT (America/Chicago)**
+
+## Released xpp-tool 2.39.0 — opening animation advances Zeke hair to 290/294
+
+Entry time: **2026-08-23, 11:42:28 AM CDT (America/Chicago)** — public [issue #100](https://github.com/deucebucket/infamous-xpp-textures/issues/100) closed completed through reviewed, merged [PR #101](https://github.com/deucebucket/infamous-xpp-textures/pull/101). Feature `4695c6f7` plus self-review correction `52f11ece` merged as [`0633c044`](https://github.com/deucebucket/infamous-xpp-textures/commit/0633c04480623a05955e86e28026e72094d10879); the topic branch is pruned. The bounded foreground capture is tracked separately by private RPCS3 [issue #50](https://github.com/deucebucket/rpcs3-infamous-dev/issues/50), under still-open parent [issue #35](https://github.com/deucebucket/rpcs3-infamous-dev/issues/35).
+
+![Canonical installed-wheel 290/294 matte Zeke hair audit](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-material-290-strict-unlit-neg58.png)
+
+![Foreground Game Mode page-five frame with Zeke in the opening reading/book animation](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page5-foreground.png)
+
+![Exact RPCS3 capture-complete frame for page five](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page5-rpcs3-capture-complete.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the fifth bounded Game Mode capture targeted Zeke's opening reading/book animation instead of repeating the seated rooftop state. Two captured calls bind uniquely to the correct complete retail hair record. Their 274-face selection contains **two material-bound triangle occurrences that no earlier page supplied**.
+- **What changed in Blender:** the exact retail hair mesh was already complete at 184 vertices / 294 triangles. The missing work was face-to-material proof, not another side or dimension. The strict editable GLB advances from **288 proved / 6 orange** to **290 proved / 4 orange**. The approved matte, evenly brown hair remains unchanged.
+- **Why the tool needed a real extension:** page five binds four named textures, `Zeke_Hair_A/C/N/S`, while the canonical display anchor binds `C/N`. The decoded `C/N` pixels, descriptor identities, dimensions, and runtime prefixes are exact matches. Version 2.39 accepts that safe display subset and records `A/S` only as unassigned evidence. It does not invent PBR.
+- **What happens next:** preserve this 290-face component and the locked appearance. Use the deterministic 80-key exclusion only for another genuinely different animation, state, pass, or LOD that can supply one or more of the final four assignments. Continue head/body/feet/rig and repack work independently; none of those gates waits for the last four hair faces.
+
+### Foreground capture proof
+
+- Session: `zeke-hair-opening-20260823-page5`; complete marker **SHA-256 `137f1ae9360554ddc6ba741d87633016fde1b39813fa48e5e48dbf1ff8d76113`**.
+- Inputs: 501-row texture allowlist, **32,565 bytes**, SHA-256 `d5aa557786472068f197d84b003a59c1cb8b69bcd54e4c785d97b5090663400d`; exact 64-key starting exclusion, **4,172 bytes**, SHA-256 `28aa7b2fca6c6a1126d16d4145b84993632b265a37b4850afc5908a5146012fb`.
+- Capture: **16 draws / 111 payload files / 495,160 payload bytes / 0 write failures**; 28 target uploads; one excluded key observed; shader reference proved; guest memory untouched.
+- Foreground composite: **2,265,841 bytes**, SHA-256 `fb0b2f488eaa73b08b4ae79435e4528b5954f988a0207753da8f48fbb55a9a1f`.
+- Exact RPCS3 frame: **1,699,762 bytes**, SHA-256 `765887f5eeb047fe34e095152ffd127d7e9d4ce4112932a4fe94b92032333c4a`.
+- Descriptive 22-sample trace: **22.328 mean / 22.905 median FPS**, 15.560 minimum, 29.840 maximum; **455.909%** mean process CPU; **1,150,072 KiB** peak RSS; **86.364%** mean coarse GPU-busy sample. Startup and capture overhead are included, so these are reachability diagnostics, not a clean performance baseline.
+- RPCS3 stereo audio was active at **48 kHz**. The process was terminated only after the capture sealed and exited promptly. No one-shot marker or RPCS3 process remains from the run. Retail/HD profiles and the immutable offline NPUA reference were untouched.
+
+### Exact source, material, and four-face result
+
+Two independent reductions are byte-identical.
+
+- Fragment-sampler receipt: **17,788 bytes**, SHA-256 `781e6071d0aacecd342aa0c5052948e3e5841743282a707e8c40560b267f528e`; all 16 events statically reference target slots.
+- Five-page source census: **162,903 bytes**, SHA-256 `04250d770e0ced6511b29f5a77a5811cf0b122999677c66655e08078b98ce62c`.
+- Hair record **533752** remains **184 vertices / 294 triangles**, retail index SHA-256 `231100e4d154ed8a819829aa92586bc506c3a666a154d76298af8b5044a4a6ab`.
+- Page-five events 15 and 16 both bind the complete 184-row source range and the same 274-triangle index payload, SHA-256 `85b88826b49de180fc89b3f8f65f0053ccebc0cdbe3aec8671bd98d4a3b0078a`. Event 15 adds exactly **2** occurrences; event 16 adds **0**.
+- Covered multiset after page five: SHA-256 `b764039ab74e9b0956d286f1af6cd842c29e79bc0b28b1d46669fb9506ba4f83`. Remaining four-face multiset: SHA-256 `168f12193cccaeb44329ee1f6b9cbbe8e6d702fde3bff89e2d6aa2c0cc2369b7`.
+- Four-map page-five material report A/B: **5,902 bytes**, SHA-256 `9ed45c545adb31abd71769fb18210b4b02be0fbcac6ae14171264ab5ceccd947`; its diagnostic GLB A/B is **288,176 bytes**, SHA-256 `a2f2e4967ea07e38affd78f1d9299fd4a0119d984b706619d5ff7f0d8b9efc09`.
+- Deterministic continuation manifest A/B: **80 keys / 5,212 bytes**, SHA-256 `31c8fdb9f1b3c052c34f8a3317fbfe787687f07d04635c1de0c8854758126442`.
+
+### xpp-tool 2.39.0 release proof
+
+The permanent `character-material-coverage-union` and `character-material-coverage-export` IDs were extended; no disposable tool or new duplicate ID was created.
+
+- Contract: display-assigned and unassigned suffix lists must be present together, bounded, unique, disjoint, and cover every texture. Shader-bound count drift, a missing/reassigned display anchor, or a conflicting repeated extra texture identity fails closed.
+- Display compatibility pins descriptor, name, suffix, dimensions, decoded RGBA, and runtime-prefix identity. Only the generated embedded-PNG container hash is excluded from cross-pass identity; the canonical anchor owns the final embedded display PNG.
+- Final installed-wheel A/B, including reverse full-observation order: **290 / 294** across four observations. GLB **179,204 bytes**, SHA-256 `a18546b7dcf6db48e54affa0acdb5c045f074fa369c1e3df8386a321b2e78745`; report **5,430 bytes**, SHA-256 `3cbdff5d85ab857c881e3b9d2bf73fc6ba7fc0addf481ae219be3344c5cd731e`.
+- Verification: **279 tests**, Ruff format/check, Python compilation, diff validation, malformed assignment/count/identity rejection, deterministic A/B and input-order proof.
+- Reproducible release: two pinned-epoch **254,618-byte** wheels, SHA-256 `c503da8d5e12741b271aa90f2ca286f501de022f18a95c22c8e6f17214a0c0b5`; a fresh isolated install reproduced the exact owned GLB/report.
+
+### Every immediate render, with the canonical one identified
+
+The first source-environment export reached the same 290/294 face set and the same decoded retail images but encoded the generated PNG containers differently. Its immediate Blender audit was published because renders are never withheld:
+
+![First source-environment 290/294 audit](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-material-290-source-env-unlit-neg58.png)
+
+- First audit: **1,753,289 bytes**, SHA-256 `875926f8153084b45b9a63da329809e49d76ded876827802ff405d2d0bd94a0e`.
+- Canonical installed-wheel audit shown at the top: **1,753,289 bytes**, SHA-256 `fd4dc943c38f1dd697eddf787c9f8756fe0af8dc48656adecb35cdc930f0f56e`.
+- Both use Blender **5.2.0 LTS**, 1600×1200, -58 degrees, unlit base color, and studio-light scale 0. The installed-wheel image is the release receipt. Both visibly preserve the approved matte/even-brown look and mark only the four unresolved faces orange.
+
+### Negative/setup evidence and hard boundary
+
+One arm request contained a mistyped input hash and failed closed before creating a session or marker. One first fragment-sampler call omitted the mandatory v4 exclusion and failed before producing output. Both were corrected using the maintained interfaces; neither contributed model evidence. The first public code draft also said “four additional” faces; self-review corrected it to **two additional / four remaining** in commit `52f11ece` before merge.
+
+This is a complete editable **hair topology with 290 proved face assignments**, not complete Zeke. It does not recover retail normals/tangents, bones, weights, feet, full head/body assembly, 4x textures, authored PBR roles, a replacement/repack round trip in RPCS3, or native-decomp import. Those lanes continue independently, and future renders remain publish-immediately artifacts rather than release gates.
 
 ## Released xpp-tool 2.38.0 — the six hair faces are two embedded patches
 

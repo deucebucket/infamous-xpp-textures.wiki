@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest release/render: 290/294 strict Zeke hair](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2390--opening-animation-advances-zeke-hair-to-290294)
+- [Merged compatible-pass PR #101](https://github.com/deucebucket/infamous-xpp-textures/pull/101)
+- [Completed compatible-pass issue #100](https://github.com/deucebucket/infamous-xpp-textures/issues/100)
 - [Newest release: six hair faces are two embedded patches](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2380--the-six-hair-faces-are-two-embedded-patches)
 - [Merged material-gap locator PR #99](https://github.com/deucebucket/infamous-xpp-textures/pull/99)
 - [Completed material-gap locator issue #98](https://github.com/deucebucket/infamous-xpp-textures/issues/98)

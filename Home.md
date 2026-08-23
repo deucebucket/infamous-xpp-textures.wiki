@@ -1,12 +1,24 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 10:54:47 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 11:42:28 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Released xpp-tool 2.39.0 — opening animation advances Zeke hair to 290/294
+
+![Approved matte Zeke hair with 290 proved triangles and four orange unresolved triangles](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-material-290-strict-unlit-neg58.png)
+
+![Foreground page-five opening-animation capture with Zeke visible](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page5-foreground.png)
+
+**RR — Really Readable rundown:** the opening reading/book animation finally issued a useful different Zeke hair pass. It is still the same complete **184-vertex / 294-triangle** retail hair mesh and the same exact `Zeke_Hair_C/N` display pixels, but this draw covers **two** faces none of the first four pages proved. Strict editable material coverage therefore advances from **288 / 294** to **290 / 294**. The four peach/orange faces are the only remaining unproved assignments; the approved matte, evenly brown, no-shine/no-patchiness/no-split-light look remains locked.
+
+Public [issue #100](https://github.com/deucebucket/infamous-xpp-textures/issues/100) is complete through reviewed, merged [PR #101](https://github.com/deucebucket/infamous-xpp-textures/pull/101). `xpp-tool` 2.39.0 now safely accepts this four-map full-range pass because its exact display-assigned `C/N` identities match the anchor. `A/S` stay explicitly unassigned instead of being guessed as PBR roles. All **279 tests** pass; installed-wheel A/B exports and reverse observation order reproduce the exact 290/294 result; the topic branch is pruned.
+
+[Read the foreground capture, strict validator, release receipts, both immediate renders, and four-face next gate.](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2390--opening-animation-advances-zeke-hair-to-290294)
 
 ## Released xpp-tool 2.38.0 — the last six hair faces are two tiny embedded patches
 
