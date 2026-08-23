@@ -1,6 +1,44 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 10:28:07 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 10:54:47 AM CDT (America/Chicago)**
+
+## Released xpp-tool 2.38.0 — the six hair faces are two embedded patches
+
+Entry time: **2026-08-23, 10:54:47 AM CDT (America/Chicago)** — [issue #98](https://github.com/deucebucket/infamous-xpp-textures/issues/98) is closed completed through self-reviewed, merged [PR #99](https://github.com/deucebucket/infamous-xpp-textures/pull/99). Source `2bfc61d5`, self-review hardening `18481074`, and merge [`006b8c25`](https://github.com/deucebucket/infamous-xpp-textures/commit/006b8c25254a82b9b9c0c63b745bd881d8c05756) are on clean, synchronized `main`; the topic branch is pruned locally and remotely.
+
+![Accepted matte Zeke hair baseline with the six unresolved audit faces shown in orange](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-partial-material-288-strict-unlit-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** the maintained `character-material-gap-locator` revalidated the exact 288/294 strict hair GLB and report, then measured only the six unresolved faces in diagnostic mesh and proved UV space.
+- **What it means:** the six faces form **two separate three-triangle patches**. They use **10 unique vertices**, all 10 are also used by surrounding proved hair, and every unresolved face shares an edge with proved hair. Zeke's hair is not missing a detachable chunk, another side, or another dimension. The remaining problem is six embedded material assignments.
+- **Why this changes the search:** camera rotation can show the locations from another view, but camera movement alone does not guarantee a new GPU index/material draw. Page four already proved the same rooftop state repeats known hair faces. The next capture should seek a different in-engine animation, material pass, state, or LOD.
+- **What happens next:** preserve the approved matte/even-brown visual baseline and use the permanent 64-key exclusion in a genuinely different Zeke state. The first new truthful render is published immediately; no render waits for the runtime issue, release, 360, 4×, or PBR work to finish.
+
+### Exact gap evidence
+
+- Strict material authority: GLB **179,204 bytes**, SHA-256 `f11dc2be73ccba0aaad2576b76ae8e904c7302e8e44f3a6aa18c1cbc81705e3b`; report **5,430 bytes**, SHA-256 `87a41528677928bb555217b6c21916dfef65ea85f81eabbbae91433a357034eb`.
+- Component: retail record **533752**, **184 vertices / 294 triangles**; **288 material-proved / 6 unresolved**.
+- Connectivity: **2 edge-connected components**, each containing **3 triangles**; **10 unique gap vertices / 10 shared with observed hair / 0 gap-only vertices**.
+- Boundary contact: **9 shared boundary edges**; all **6 / 6** unresolved faces share at least one edge and vertex with observed hair.
+- Relative size: **0.012627171** diagnostic surface-area fraction (**1.2627171%**) and **0.009167829** UV triangle-area fraction (**0.9167829%**).
+- Diagnostic distribution: normalized vertex centroid `[0.579656133, 0.276086997, 0.621271159]`; extent fractions `[0.673230237, 0.592255791, 0.556612605]`. Those broad spans reflect two separated tiny clusters, not one large missing patch.
+- UV distribution: normalized centroid `[0.391530098, 0.177946489]`; extent fractions `[0.730116365, 0.42678422]` across both clusters.
+- Diagnostic dominant orientations: **3 negative-Y / 3 positive-X / 0 degenerate**. These are mesh-coordinate directions, not proved camera directions.
+
+### Permanent-tool and release proof
+
+- Maintained command: `xpp-tool character-material-gap-locator`; stable inventory ID `xpp-tool.character-material-gap-locator.v1`; compatible `if1-tex` entry point retained.
+- Inputs are regular non-symlink files with explicit SHA-256 pins. GLB is capped at **64 MiB**; input report and output at **256 KiB**; vertices and triangles at **1,048,576** each. Output is atomic, new-only, and never overwrites evidence.
+- The report withholds raw positions, UV rows, triangle indices, textures, source paths, and payload lists. It emits only deterministic aggregate connectivity, adjacency, bounds, normalized location, area, and orientation evidence.
+- Self-review found and fixed a strictness defect before merge: exact `VEC3` float positions, `VEC2` float UVs, scalar unsigned-short indices, declared buffer-view bounds, and nonnegative indices are now mandatory. [The review and correction are recorded here.](https://github.com/deucebucket/infamous-xpp-textures/pull/99#issuecomment-5386904574)
+- Verification: **8 focused / 274 full tests**, changed-file Ruff format/check, Python compilation, diff validation, malformed-schema and no-overwrite rejection.
+- Source A/B and isolated installed-wheel reports are byte-identical at **5,020 bytes**, SHA-256 `1af28fdb445b9c6f8b75f801f92f9f7023ecadfb787b8120bb9cf0e337d0acab`.
+- Two pinned-epoch wheels are byte-identical at **252,423 bytes**, SHA-256 `f4d1d34c8c91541f5837e1a660459f061bf3ae4837882aeaa74650d55e800ba4`; a fresh isolated environment installed 2.38.0, exposed the command, and reproduced the exact owned report.
+
+### Visual and delivery boundary
+
+This locator is an offline evidence tool. It created no GLB or PNG and therefore withheld no image. The accepted matte, evenly brown, no-shine/no-patchiness/no-split-light render above remains the locked regression baseline. Position axes are not proved object/world or camera space, and UV location does not identify which runtime pass owns a face. Complete hair ownership, full Zeke assembly, original normals/tangents, rigging, 4× maps, authored PBR, reverse packing, foreground RPCS3 replacement proof, and native-decomp import remain open.
 
 ## Foreground page four — correct hair source, zero new hair faces
 

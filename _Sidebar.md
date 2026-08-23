@@ -2,6 +2,9 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Newest release: six hair faces are two embedded patches](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2380--the-six-hair-faces-are-two-embedded-patches)
+- [Merged material-gap locator PR #99](https://github.com/deucebucket/infamous-xpp-textures/pull/99)
+- [Completed material-gap locator issue #98](https://github.com/deucebucket/infamous-xpp-textures/issues/98)
 - [Newest runtime: page four binds hair but adds zero faces](XPP-PSARC-Research-and-Dev-Log#foreground-page-four--correct-hair-source-zero-new-hair-faces)
 - [Completed private page-four issue #49](https://github.com/deucebucket/rpcs3-infamous-dev/issues/49)
 - [Newest release: cross-build six-face hair-gap proof](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2370--the-six-face-zeke-hair-gap-is-identical-across-builds)

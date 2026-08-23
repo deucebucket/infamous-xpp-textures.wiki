@@ -1,12 +1,22 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 10:28:07 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 10:54:47 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Released xpp-tool 2.38.0 — the last six hair faces are two tiny embedded patches
+
+![Accepted matte Zeke hair baseline: 288 proved triangles and 6 orange unresolved triangles](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-partial-material-288-strict-unlit-neg58.png)
+
+**RR — Really Readable rundown:** [issue #98](https://github.com/deucebucket/infamous-xpp-textures/issues/98) is complete through self-reviewed, merged [PR #99](https://github.com/deucebucket/infamous-xpp-textures/pull/99). The new permanent gap locator proves that the six orange Zeke hair faces are **two clusters of three triangles**, not a missing hair clump, missing side, or flat one-angle model. All **10** vertices used by those faces already belong to the surrounding proved hair, and every unresolved face shares an edge with proved hair. Together they are only **1.263%** of the diagnostic surface area and **0.917%** of UV triangle area.
+
+That narrows the search: rotating the camera may help us see the spots, but it cannot make the game issue a different material draw by itself. The next runtime gate must target a different Zeke animation, material pass, state, or LOD. The approved matte, evenly brown, no-shine/no-patchiness/no-split-light appearance remains locked. This offline gate created no new render, so the accepted image is reused instead of delaying the evidence.
+
+[Read the exact two-patch proof, release receipts, and next-state decision.](XPP-PSARC-Research-and-Dev-Log#released-xpp-tool-2380--the-six-hair-faces-are-two-embedded-patches)
 
 ## Foreground page four — correct hair record, zero new hair faces
 
