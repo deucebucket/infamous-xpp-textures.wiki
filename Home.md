@@ -1,12 +1,22 @@
 # inFAMOUS 1 XPP texture research
 
-Last updated: **2026-08-23, 5:52:49 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 6:26:55 AM CDT (America/Chicago)**
 
 This wiki is the evidence-first development log for `deucebucket/infamous-xpp-textures`. It covers only the inFAMOUS 1 XPP/PSARC texture and model-tooling workflow.
 
 Every major result includes an **RR — Really Readable rundown** followed by exact structural checks, runtime evidence, measurements, and tracking links.
 
 Starting with the 2.20 entry, every new devlog update records the exact date and time in **12-hour America/Chicago format**. Older date-only entries stay unchanged rather than receiving invented times.
+
+## Runtime page three — Zeke hair and head coverage move forward
+
+![Foreground page-three capture with Zeke visible in rooftop gameplay](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page3-foreground.png)
+
+![Strict unlit page-three Zeke hair audit at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-page3-strict-unlit-neg58.png)
+
+**RR — Really Readable rundown:** the third bounded foreground RPCS3 capture found genuinely new Zeke surface evidence. The exact three-page union raises hair from **275 to 282 / 294** and head from **185 to 200 / 404**. Jacket stays **493 / 1,002**, packs stay **170 / 302**, and the small jacket-detail record stays complete at **24 / 24**. The orange strict render is deliberately page-three-only: its 19 orange faces are not “bad hair”; they are faces this one draw cannot authorize. Seven are independently proved by the compatible earlier hair pass, so the combined remaining hair gap is now **12**.
+
+The accepted clean matte/unlit appearance remains the visual baseline: no fake shine, no patchiness, and no split-tone lighting. This new strict picture is an audit overlay, not its replacement. The runtime bundle completed with **16 draws / 128 files / zero write failures**, 15 of 16 page-three events bound uniquely to retail records, and RPCS3 was stopped cleanly. This advances material coverage, not full-character assembly, feet, original normals/tangents, bones/weights, authored PBR, 4× textures, reverse packing, or a working replacement mod.
 
 ## xpp-tool 2.31.0 — repeated views no longer fool the material checklist
 

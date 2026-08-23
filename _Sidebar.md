@@ -2,6 +2,7 @@
 
 - [Current status](Home)
 - [XPP / PSARC Research and Dev Log](XPP-PSARC-Research-and-Dev-Log)
+- [Latest: page-three hair/head coverage](XPP-PSARC-Research-and-Dev-Log#runtime-page-three--exact-hair-and-head-material-coverage-advances)
 - [Latest: exact repeated-draw material coverage](XPP-PSARC-Research-and-Dev-Log#xpp-tool-2310--exact-repeated-draw-material-coverage)
 - [Merged material-coverage PR #85](https://github.com/deucebucket/infamous-xpp-textures/pull/85)
 - [Completed material-coverage issue #84](https://github.com/deucebucket/infamous-xpp-textures/issues/84)

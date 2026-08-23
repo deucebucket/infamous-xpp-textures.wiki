@@ -1,6 +1,51 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 5:52:49 AM CDT (America/Chicago)**
+Last updated: **2026-08-23, 6:26:55 AM CDT (America/Chicago)**
+
+## Runtime page three — exact hair and head material coverage advances
+
+Entry time: **2026-08-23, 6:26:55 AM CDT (America/Chicago)** — foreground capture, deterministic offline reduction, strict render, and immediate publication completed under private RPCS3 issue #46.
+
+![Foreground page-three capture with Zeke visible in rooftop gameplay](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page3-foreground.png)
+
+![Strict unlit page-three Zeke hair audit at -58 degrees](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-hair-page3-strict-unlit-neg58.png)
+
+### RR — Really Readable rundown
+
+- **What happened:** RPCS3 ran in foreground Game Mode with the first **32** exact Zeke capture keys excluded. After the bounded 250-second scene gate, the observer captured the next **16** distinct texture-bound draws, wrote its completion marker, and was stopped cleanly.
+- **What this adds:** 15 of 16 page-three events bind uniquely to editable records in retail `male_base_Zeke.xpp`; one remains unmatched. The exact three-page union adds **7 hair triangles** and **15 head triangles**. Hair is now **282 / 294** and head **200 / 404**. Jacket remains **493 / 1,002**, packs **170 / 302**, and jacket detail remains complete at **24 / 24**.
+- **Why this orange render is still valid:** it is the strict page-three draw by itself, which proves **275 / 294** hair triangles. Orange marks the 19 faces this single draw cannot authorize. A like-for-like two-texture union with the earlier compatible hair pass proves seven of those faces and leaves **12** unproved overall. The accepted clean matte/unlit preview remains the appearance baseline.
+- **What remains open:** full character assembly, feet, original normals/tangents, bones and weights, authored PBR, 4× textures, reverse packing, foreground replacement proof, and native-decomp import. The screenshot proves reachability; the single performance sample is not a benchmark.
+
+### Exact coverage result
+
+| Component | Prior union | Page-three observation | Three-page union | New faces |
+|---|---:|---:|---:|---:|
+| Hair, record 533752 | 275 / 294 | 275 / 294 | **282 / 294** | **7** |
+| Head, record 536280 | 185 / 404 | 154 / 404 | **200 / 404** | **15** |
+| Main jacket, record 534628 | 493 / 1,002 | 492 / 1,002 | **493 / 1,002** | **0** |
+| Packs, record 535048 | 170 / 302 | 170 / 302 | **170 / 302** | **0** |
+| Jacket detail, record 536488 | 24 / 24 | 24 / 24 | **24 / 24** | **0** |
+
+The hair union uses page-three event 15, whose two-texture binding exactly matches the earlier hair observation. Page-three event 14 is a distinct four-texture pass and correctly fails the same-material union contract. That failure is real material-state evidence, not a pose or position mismatch; the permanent tool already ignores animated position payloads when checking material coverage.
+
+### Runtime and deterministic receipts
+
+- Launch: **6:01:45 AM CDT**; capture completed **6:06:33 AM**; clean teardown **6:07:59 AM**.
+- Output: **16 draws / 128 files / 598,838 bytes**, including **111 payload files / 494,884 payload bytes**, with zero topology write failures.
+- Completion marker SHA-256: `cbcd15adf93c6b0bfa603e73cfed3acf86051a801938cefdb8bd34c087c92ab2`.
+- Next 48-key exclusion manifest SHA-256: `035fc54d0083f14d75dd22fa97b047020797fbf38cb01815320e0827aeabec34`.
+- Foreground PNG: **1,695,088 bytes**, SHA-256 `e44d2c05b5d3937e85e796832c451f0f2f530cc4e86b5408ac91355827a04e31`.
+- Strict unlit PNG: **1,197,737 bytes**, SHA-256 `373896ac7a9cf036c05aa4006b447d702b3de977eb9c4389c45a974656fa0f85`.
+- Fragment sampler A/B: `2fd7e6bf6f54ccd28a1bc90256ba363dac632d3cb8ec4b9438b5aa09e54fe3b5`; vertex transform A/B: `9ae7d49e34ef8545fcb4afce6530a4df40edd786329b9a40809d5749ff56be01`.
+- Three-page source census A/B: `2be0bb1a477ad92c50d0a8cea5b41ee8b884435a9e9ed9a224f7ac0aaefa5ad8`; **45 / 48 unique, zero ambiguous, 14 / 16 retail records represented**.
+- Coverage receipts: hair `4a1d1cfb…51d30`, head `862d9345…c22f4`, jacket `892f31d4…3a9af`, packs `7b16b805…a908915`, detail `ad0fad22…1c4583`; every final report repeated byte-identically.
+
+The last foreground diagnostic snapshot showed **18.28 FPS**, **458%** process CPU, **1,675,420 KiB** RSS, **98** threads, and **100%** GPU busy while the observer was active. It is retained only as a one-point diagnostic. The reused metrics collector produced two empty identical CSV headers because Gamescope exposed a stale active-window ID; those files are rejected setup evidence, not performance data.
+
+No RPCS3 or public-tool source change was needed. The existing private observer plus merged public `character-material-coverage-union` command completed the gate, so there is no source branch or PR for this capture-only issue. Game archives and guest memory were untouched.
+
+This wiki also supplies the byte-identical public image mirror used by the private RPCS3 devlog. Seven older inFAMOUS 1 visual receipts that lacked a public hash match were added alongside the two new page-three images; no logs, source, payloads, private paths, or new technical claims crossed that boundary.
 
 ## xpp-tool 2.31.0 — exact repeated-draw material coverage
 
