@@ -1,6 +1,6 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 1:08:00 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 1:09:02 PM CDT (America/Chicago)**
 
 ## Live progress — first strict five-component Zeke assembly
 
@@ -9,6 +9,8 @@ Entry time: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**. Public [issue #106
 ![Five exact page-two Zeke components with proved retail base color and peach unresolved faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-neg58.png)
 
 ![Reverse angle of the same five-component strict assembly](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-035.png)
+
+![Opposite side of the same five-component strict assembly](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-page2-five-component-strict-unlit-145.png)
 
 ### RR — Really Readable rundown
 
@@ -27,6 +29,7 @@ Entry time: **2026-08-23, 1:06:05 PM CDT (America/Chicago)**. Public [issue #106
 - Render: Blender **5.2.0 LTS**, maintained decomp renderer revision `104df7b84bfc5bbf959dd21664a6a7805e487bce`, script SHA-256 `a96cdbe8a93139bb83c4c93fa30f75bd011f1299518fbad993eb16d94b90cae5`, 1600×1200 at -58 degrees, unlit imported base color, light-energy scale 0.
 - PNG: **1,781,572 bytes**, SHA-256 `525f188102c94c702a4f393769d866d176f5c7dd69e12cde064656e5051428aa`.
 - Immediate 35-degree PNG: **1,672,077 bytes**, SHA-256 `18674fec5a2d3d4fbad69c0ef8a654a57f57bc28b861350641d4ced2289f6fed`. This angle exposes the large still-unresolved clothing/skin regions rather than hiding them behind the proved front surfaces.
+- Immediate 145-degree PNG: **1,707,613 bytes**, SHA-256 `89dbf08d54932ea0f5a4def799732f56c7a3cf5c347273b82158c291523776b0`. The opposite side confirms the same pieces remain coherently placed while exposing a different unresolved-face distribution.
 - The assembler rejected the first real run before writing output because older strict exports use the maintained `runtime-observed exact triangle subset` label. Support was widened only to that exact exporter-owned role; focused assembler+gap-locator verification then passed **12 / 12** and the full functional suite passed **290 / 290**.
 
 ### Hard boundary
