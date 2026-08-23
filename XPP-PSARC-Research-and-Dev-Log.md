@@ -1,10 +1,10 @@
 # inFAMOUS 1 XPP / PSARC Research and Dev Log
 
-Last updated: **2026-08-23, 12:08:08 PM CDT (America/Chicago)**
+Last updated: **2026-08-23, 12:22:37 PM CDT (America/Chicago)**
 
-## Immediate progress render — five-page Zeke head union reaches 212/404
+## Released xpp-tool 2.40.0 — five-page Zeke head union reaches 212/404
 
-Progress time: **2026-08-23, 12:08:08 PM CDT (America/Chicago)**. Public [issue #102](https://github.com/deucebucket/infamous-xpp-textures/issues/102) is open for the permanent export repair. No PR or release claim is made yet.
+Release time: **2026-08-23, 12:22:37 PM CDT (America/Chicago)**. Public [issue #102](https://github.com/deucebucket/infamous-xpp-textures/issues/102) is closed completed through reviewed, merged [PR #103](https://github.com/deucebucket/infamous-xpp-textures/pull/103). Feature `af75f97a`, review correction `e950a729`, and final receipt `1795cac9` merged as [`85e4dd89`](https://github.com/deucebucket/infamous-xpp-textures/commit/85e4dd8976e94a8cbe02d65deeffdafd1952ec48); the topic branch is pruned locally and remotely.
 
 ![Strict five-page Zeke head material audit with proved texture and unresolved peach faces](https://raw.githubusercontent.com/wiki/deucebucket/infamous-xpp-textures/assets/20260823-zeke-head-material-212-strict-unlit-neg58.png)
 
@@ -13,23 +13,25 @@ Progress time: **2026-08-23, 12:08:08 PM CDT (America/Chicago)**. Public [issue 
 - **What this is:** one complete **277-vertex / 404-triangle** retail Zeke head/skin mesh. Five exact runtime observations now prove the retail display material on **212** triangle occurrences; **192** remain peach and explicitly unassigned.
 - **Why it looks like a partial head:** this XPP record is a component, not all of Zeke. Hair, eyes, teeth, glasses, clothing, and body live in other component records. Within this record, the peach faces are present geometry whose material ownership is still unproved—not holes.
 - **What improved:** page one contributes 154 faces; page two adds 31; page three adds 15; page four adds 8; page five adds 4. The prior published three-page result was 200/404, so the sealed page-four and page-five captures supply **12** additional proved assignments.
-- **Why this image is already here:** the user requires every truthful render to be published when created. This 1600×1200 matte/unlit audit is live before the repair PR and is clearly labeled progress, not release.
-- **What happens next:** finish the maintained exporter repair through tests, review, PR, merge, and branch pruning. Then preserve this exact head receipt in the canonical component ledger while additional states close the remaining 192 assignments and the full-character assembly proceeds independently.
+- **Why this image was already here:** every truthful render is published when created instead of waiting on source release. This 1600×1200 matte/unlit audit went live while issue #102 was open and now remains the exact released component receipt.
+- **What happens next:** preserve this exact head receipt in the canonical component ledger while genuinely different runtime states close the remaining 192 assignments. Hair, eyes, teeth, glasses, body, rigging, 4x/PBR, and mod round-trip work continue independently; none blocks publication of the others.
 
-### Exact evidence and current repair state
+### Exact evidence and released repair state
 
 - Page-four lineage A/B: **8,448 bytes**, SHA-256 `b65dcdc9d2fe251d04ad1f914d4d9459b9e8a6bbf3ecc7a010de55faf4607d0d`.
 - Page-five lineage A/B: **8,447 bytes**, SHA-256 `4ac21e3a66be517866eab3ab15a48e27827d648c1808df978117b94aab8b6484`.
 - Page-four strict material GLB A/B: **493,960 bytes**, SHA-256 `137c27a39bb0ba01a915efebc3ec05fe64945473a1b74bf294dec6b7a5aa2659`; report **5,920 bytes**, `c3ddfbc03f9469357be294f9b32a1d15cc583688d3de006cc50f1fb881478e38`.
 - Page-five strict material GLB A/B: **493,956 bytes**, SHA-256 `897764985cf131e89853bd7dd7478e5bc5cb2bdc2812fc7114fb283ab6738990`; report **5,917 bytes**, `f99f91d277f0cd17bb2eedc04d5b50cc8afcf71cdb5d8b228ec37392874a54d3`.
 - Five-page coverage receipt: **7,365 bytes**, SHA-256 `f9059ed8577d63b672bec67d43b4f609424b6f6e3146385862c05b1d3b0f16f7`; covered multiset `272f6d1fb550239459fa3b42a051349e301c260350cfcabf22abff9a83e94c87`; unresolved multiset `a950fbb41ea7ba35abf2a25e6e1a081c44279c535df6a96a35e59c9b30f3b88a`.
-- Repaired source-environment export A/B: GLB **493,956 bytes**, SHA-256 `59d7e3b477bc5f2c28fc935874d52d39b33e2d182cd1af90544aaa73bb05131f`; report **6,574 bytes**, `2bf265a8e9684c39a09afc035725029aa33cb50465ff62c92c76e6bf4f080978`.
+- Repaired source-environment A/B and isolated installed-wheel export: GLB **493,956 bytes**, SHA-256 `59d7e3b477bc5f2c28fc935874d52d39b33e2d182cd1af90544aaa73bb05131f`; report **6,574 bytes**, `2bf265a8e9684c39a09afc035725029aa33cb50465ff62c92c76e6bf4f080978`. Every output is byte-identical.
 - Immediate Blender 5.2.0 audit: **1,671,003 bytes**, SHA-256 `66c2092628b912972adbfda2cae6271871a138e230988f920b0f9daf6028d68f`; 1600×1200, -58 degrees, `--unlit-base-color`, studio-light scale 0.
-- Focused exporter/coverage tests currently pass **25/25**. Full-suite, reproducible-wheel, isolated-install, review, merge, and release receipts remain pending and are not implied by this checkpoint.
+- Verification: focused exporter/coverage tests **25/25**; full suite **284/284**; changed-file Ruff format/check, Python compilation, and diff validation pass.
+- Reproducible release: two pinned-epoch builds plus a final exact-commit rebuild are byte-identical at **255,656 bytes**, SHA-256 `98713fd06510f095321be72ae6acc100cc565a1e9fa605ce254e02afec1d5306`. A fresh environment installed 2.40.0 and reproduced the exact five-observation GLB/report.
+- [Self-review](https://github.com/deucebucket/infamous-xpp-textures/pull/103#pullrequestreview-5002940687) rechecked the display/unassigned invariants and found one documentation problem: the first draft repeated the wheel hash inside README package metadata. Commit `e950a729` removed that self-referential claim before merge; CHANGELOG and TOOL-INVENTORY keep the external artifact receipt.
 
 ### The bug and hard boundary
 
-The union correctly separates the two display-assigned maps (`C/N`) from the complete compatible shader-bound set (`A/C/N/S`). The exporter incorrectly compared all four anchor maps against the two-name display set and failed closed with `material coverage union component drifted from the export`. The repair validates the display set against `C/N`, independently checks the compatible full-range set, embeds all four retail maps, and keeps `A/S` explicitly unassigned instead of inventing PBR roles.
+The union correctly separates the two display-assigned maps (`C/N`) from the complete compatible shader-bound set (`A/C/N/S`). The old exporter incorrectly compared all four anchor maps against the two-name display set and failed closed with `material coverage union component drifted from the export`. Version 2.40 validates the display set against `C/N`, independently checks the bounded, unique, sorted compatible full-range set, embeds all four retail maps, and keeps `A/S` explicitly unassigned instead of inventing PBR roles. Missing, incomplete, duplicate, unsorted, or incompatible lists still fail closed.
 
 This render proves one diagnostic head component with exact UV and retail display material coverage on 212 faces. It does not prove the remaining 192 face assignments, complete Zeke assembly, hair/head alignment, original normals/tangents, eyes/teeth/glasses, rigging, 4x maps, authored PBR, RPCS3 repack/replacement gameplay, or native-decomp import. No emulator was launched and no protected profile or NPUA reference changed.
 
